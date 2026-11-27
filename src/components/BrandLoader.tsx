@@ -1,9 +1,13 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const BrandLoader = ({ onDone }: { onDone: () => void; duration?: number }) => {
+/** Idêntico ao BrandLoader original do "Central de Funis" (your-tech-solution) —
+ * cores e animação fixas, propositalmente fora do tema do ManyChat da 29. */
+export default function BrandLoader({ onDone }: { onDone: () => void }) {
   const [counter, setCounter] = useState(0);
-  const rafRef = useRef<number>();
+  const rafRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     const duration = 2500;
@@ -32,19 +36,19 @@ const BrandLoader = ({ onDone }: { onDone: () => void; duration?: number }) => {
     <AnimatePresence mode="wait">
       <motion.div
         className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
-        style={{ backgroundColor: "hsl(var(--primary))" }}
+        style={{ backgroundColor: "#FF3C00" }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
       >
         <div className="relative">
-          <div className="text-7xl md:text-8xl lg:text-9xl font-bold font-sans text-primary-foreground tabular-nums relative z-10">
+          <div className="text-7xl md:text-8xl lg:text-9xl font-bold font-sans text-white tabular-nums relative z-10">
             {counter.toString().padStart(2, "0")}
           </div>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-primary-foreground/20">
+        <div className="absolute bottom-0 left-0 right-0 h-[3px] bg-white/20">
           <motion.div
-            className="h-full origin-left bg-primary-foreground"
+            className="h-full origin-left bg-white"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: counter / 29 }}
             transition={{ duration: 0.1, ease: "linear" }}
@@ -53,6 +57,4 @@ const BrandLoader = ({ onDone }: { onDone: () => void; duration?: number }) => {
       </motion.div>
     </AnimatePresence>
   );
-};
-
-export default BrandLoader;
+}
