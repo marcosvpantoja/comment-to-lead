@@ -138,3 +138,40 @@ Os valores abaixo são o ponto de partida e podem ser ajustados.
 ### Riscos e limites
 
 - O limite por endereço não impede um ataque distribuído em muitos endereços. Reduz o risco, não o elimina.
+
+## História 5: painel de métricas da entrega 1
+
+**Como** gestor da PME, **quero** ver onde as pessoas desistem, quantas concluem e se os lembretes recuperam alguém, **para** decidir a entrega 2 com dados e não com palpite.
+
+**Depende de:** histórias 1 e 2.
+
+### Critérios de aceite
+
+| # | Dado | Quando | Então |
+|---|---|---|---|
+| 1 | Existem sessões de um funil | O gestor abre o painel | Para cada pergunta, o painel mostra quantas pessoas chegaram e quantas saíram, e separa quem abriu e não respondeu nada |
+| 2 | Existem sessões abertas e concluídas | O gestor abre o painel | A taxa de conclusão é sessões concluídas sobre sessões abertas, com o período padrão de quatro semanas |
+| 3 | Pessoas concluíram depois de lembretes | O gestor abre o painel | O painel mostra conclusões sem lembrete e depois do primeiro, do segundo e do terceiro, atribuindo cada conclusão ao último lembrete enviado antes dela |
+| 4 | Existem leads concluídos desde julho | O gestor abre o painel | Leads por mês aparecem com o histórico anterior à entrega, mantendo a linha de base |
+| 5 | Qualquer número tem menos de 30 casos | O painel o mostra | O valor absoluto aparece ao lado do percentual e a amostra é marcada como pequena |
+| 6 | Existem sessões sem `?ref` | O painel calcula o abandono | Elas entram no abandono e na conclusão, e ficam fora do efeito dos lembretes |
+| 7 | O gestor escolhe outro período | Troca o filtro | Todas as métricas se recalculam para o período |
+| 8 | A entrega ainda não completou o período escolhido | O painel mostra dados | Ele avisa desde quando há dados de sessão, em vez de tratar a falta como zero |
+| 9 | A pessoa não está logada | Acessa o painel | O acesso é negado (história 4) |
+
+### Decisões desta história
+
+- **Atribuição ao último lembrete.** É uma regra simples e declarada, não uma prova. Alternativas: comparar com um grupo sem lembrete, que exigiria deixar de recuperar quem pode ser recuperado, o que a necessidade comercial não aceita.
+- **Marca de amostra pequena abaixo de 30 casos.** O valor é um ponto de partida. Com cerca de dois leads por dia e 96% deles em um único funil, as outras perguntas e funis terão números pequenos por muito tempo.
+
+### Limites reconhecidos
+
+- **O efeito dos lembretes é correlação.** A pessoa pode concluir sozinha logo depois de um lembrete. O painel mede associação, não prova causa.
+- **A métrica principal continua fora do painel.** "Conversas comerciais por semana" depende de registrar a resposta da abordagem, que ocorre fora do sistema (decisão da estratégia). O painel mostra as métricas de apoio e de proteção.
+- **Sem dados de sessão antes da entrega.** O abandono começa a ser medido do dia em que a entrega entra no ar. A hipótese de abandono continua sem dado até lá.
+
+### Fora desta história
+
+- Custo por lead.
+- Comparação por automação além do funil.
+- Registro de resposta e de primeiro contato no CRM.

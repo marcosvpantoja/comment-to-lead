@@ -41,3 +41,5 @@ Registro cronológico. Cada mudança traz antes, depois, motivo e fonte.
 | Segunda história | Aberta | Lembrete que respeita o estado da pessoa | Depende da sessão e corrige o que hoje é mais visível: lembrete para quem já concluiu |
 | Conteúdo da lista de abandonos | Não definido | @ com link, pergunta e tempo, motivo de o lembrete não ter saído e respostas parciais | Ajuda o time a decidir quem chamar. Custo: expõe dado pessoal parcial no painel |
 | Limite de tentativas no login | Dívida da entrega 2 | Entra na entrega 1 | A lista de abandonos passa a mostrar respostas parciais atrás de uma senha única sem limite de tentativas |
+| Conteúdo do painel de métricas | Só abandono por pergunta | Abandono por pergunta, taxa de conclusão, efeito dos lembretes e leads por mês | Cobre a primeira entrega escolhida, as duas métricas de proteção e o efeito da recuperação |
+| Atribuição de conclusões a lembretes | Não definida | Atribuir ao último lembrete enviado antes da conclusão | Regra simples e declarada. Grupo de comparação sem lembrete descartado: deixaria de recuperar quem pode ser recuperado. Limite: é correlação |
