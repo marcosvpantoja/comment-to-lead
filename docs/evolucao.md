@@ -18,3 +18,5 @@ Registro cronológico. Cada mudança traz antes, depois, motivo e fonte.
 | Ordem das entregas | Aberta | Medir (entrega 1) antes de corrigir (entrega 2) | Corrigir sem linha de base deixaria a melhoria sem prova; mexer no formulário ao vivo exige comparação |
 | Funcionamento esclarecido | Chat descrito como conversa | Chat é formulário em webview; DMs são disparos sem análise de resposta | Esclarecimento do dono do produto; limita onde a métrica principal pode ser medida |
 
+| Dados de quem abandona | Lead só gravado ao concluir; abandono só contado | Guardar quem abandona, identificado pelo @ do Instagram que já vem no link, para recuperação | Necessidade comercial relatada pelo dono do produto (28/11/2026). O link só sai pela automação, então o @ já é conhecido; contato novo não é pedido |
+| Recuperação | Fora do escopo (disparo ativo e abordagem fora do sistema) | Reenvio automático da DM com o link, até duas vezes, com intervalo | Escolha do dono do produto. Tensão registrada: aumenta volume de mensagens ativas e o risco à conta do Instagram (dor "medo de a conta cair" da persona); a janela de mensagens da Meta ainda precisa ser confirmada |
