@@ -36,3 +36,6 @@ Registro cronológico. Cada mudança traz antes, depois, motivo e fonte.
 | Momento da sessão | Aberto | Criar a sessão quando a página carrega no navegador da pessoa, antes de qualquer resposta | Mede a perda entre receber o link e começar. Alternativas: criar na primeira resposta (não mede quem abriu e saiu) |
 | Visitas de robôs de prévia | Sem tratamento | Só criar sessão quando a tela abre no navegador | Evita inflar o abandono com aberturas que não são de pessoas. Sem lista de robôs, mais simples de explicar |
 | Primeira história | Aberta | Registrar o progresso do formulário | É a base dos lembretes condicionais, da lista de abandonos e da medição |
+| Texto do lembrete | Igual para todos | Modelo de retomada com campos, citando a pergunta em que a pessoa parou | Usa a sessão e fica previsível. IA redigindo cada mensagem descartada para a entrega 1: ganho incerto com poucos leads, risco de texto inadequado e sem linha de base |
+| Hipótese de IA | Aberta | IA para personalizar lembretes fica como experimento da entrega 2, contra o modelo, medido pela taxa de retomada | Evita IA sem evidência de ganho e dá critério de sucesso ao teste |
+| Segunda história | Aberta | Lembrete que respeita o estado da pessoa | Depende da sessão e corrige o que hoje é mais visível: lembrete para quem já concluiu |
