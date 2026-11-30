@@ -38,6 +38,7 @@ A tensão com "medir antes de corrigir" fica registrada: a recuperação passa a
 | 7 | Sem palavra de saída (PARAR) | Palavra de saída; qualquer resposta cancela | O volume por pessoa é baixo (mensagem inicial mais três). **Risco aceito**, ver abaixo |
 | 8 | **Retomar da última pergunta respondida**, com as respostas parciais guardadas na sessão | Recomeçar do início; retomar só se passou pouco tempo | Faz o lembrete levar a pessoa de volta ao ponto do abandono. Custo: guarda respostas parciais, o que pesa na LGPD |
 | 9 | **Apagar respostas parciais após 7 dias**, mantendo só o registro anônimo de abandono por pergunta | 30 dias; sem prazo definido | Cobre os lembretes (até 24 horas) e dá alguns dias à abordagem manual. Limite reconhecido: o time tem 7 dias, não 30, para recuperar quem escapou da automação |
+| 10 | **Lembrete só vale após 15 minutos sem atividade na sessão**; se a pessoa ainda está ativa, é pulado e reavaliado depois | 5 minutos; 1 hora | Poucas perguntas levam poucos minutos, e 15 parados indicam saída da tela. 5 minutos arriscaria interromper quem pensa numa resposta; 1 hora perderia o momento de interesse e a janela |
 
 ## Diagrama
 
@@ -74,7 +75,7 @@ flowchart LR
 |---|---|---|
 | Janela de 24 horas da Meta | Mensagem fora da janela é barrada ou prejudica a conta | Verificar no envio; adiantar; o que não couber vai para a lista manual |
 | Lembrete adiantado cai em qualquer horário | Mensagem de madrugada incomoda | Registrado; a medição mostra se a conclusão cai nesses casos |
-| Horário contado do toque, não do abandono | O lembrete pode chegar com a pessoa ainda preenchendo o formulário | Pular o lembrete se houve atividade recente na sessão. Valor do limite em aberto |
+| Horário contado do toque, não do abandono | O lembrete pode chegar com a pessoa ainda preenchendo o formulário | Decisão 10: pular o lembrete se houve atividade nos últimos 15 minutos |
 | Sem recusa explícita | A pessoa só pode bloquear ou denunciar, o que pesa na reputação da conta, e a LGPD prevê direito de oposição | **Aceito pelo dono do produto**; reconsiderar se aparecerem reclamações |
 | Visitas sem `?ref` | Sem contato conhecido, não há recuperação | Contam só na métrica de abandono, sem lembrete |
 | Respostas parciais guardadas | Dados pessoais de quem não concluiu | Decisão 9: apagar após 7 dias, mantendo só o registro anônimo |
@@ -88,7 +89,6 @@ Fraquezas conhecidas e visíveis no código público. A correção do segredo do
 
 ## Pontos em aberto
 
-- Quanto tempo de inatividade na sessão faz o lembrete valer (para não interromper quem ainda preenche).
 - Conteúdo dos lembretes atuais, que passam a falar do formulário inacabado.
 - Como o apagamento após 7 dias será verificado.
 - Janela por outras interações: uma resposta da pessoa reabre as 24 horas, e o cálculo de adiantamento precisa usar sempre a última.
