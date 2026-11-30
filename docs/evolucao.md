@@ -28,3 +28,4 @@ Registro cronológico. Cada mudança traz antes, depois, motivo e fonte.
 | Limite de mensagens | Dois reenvios novos somados aos follow-ups | Reenvios dentro do limite de três follow-ups | Mantém o teto por pessoa; o dono do produto usou o limite como argumento para dispensar a recusa |
 | Recusa de mensagens | Palavra de saída proposta | Sem palavra de saída | Decisão do dono do produto: volume baixo por pessoa. Risco aceito e registrado (LGPD e reputação da conta) |
 | Painel | Só números | Números mais lista de abandonos com motivo e pergunta | A lista é o plano B manual e mede quantos abandonos escapam da automação |
+| Retomada do formulário | Recomeço do zero ao reabrir | Retomar da última pergunta respondida, com respostas parciais na sessão | Faz o reenvio levar a pessoa ao ponto do abandono. Custo: dados pessoais parciais guardados, prazo de descarte ainda em aberto |

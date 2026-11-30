@@ -23,6 +23,7 @@ A tensão com "medir antes de corrigir" fica registrada: a recuperação passa a
 | 5 | Fila de reenvios no banco; o cron só dispara a função, com o **segredo no cabeçalho** | Manter o cron atual; fila externa | Reaproveita a fila existente, deixa registro de cada tentativa e corrige a fraqueza do segredo na querystring |
 | 6 | Painel com métricas e **lista de abandonos** (@, pergunta em que parou, tempo e motivo de não ter sido reenviado) | Só contagem; enviar abandono ao CRM | A lista é o plano B manual para quem escapa da automação e mede quantos escapam |
 | 7 | Sem palavra de saída (PARAR) | Palavra de saída; qualquer resposta cancela | O volume por pessoa é baixo (mensagem inicial mais três). **Risco aceito**, ver abaixo |
+| 8 | **Retomar da última pergunta respondida**, com as respostas parciais guardadas na sessão | Recomeçar do início; retomar só se passou pouco tempo | É o que faz o reenvio levar a pessoa de volta ao ponto do abandono. Custo: guarda respostas parciais, o que pesa na LGPD |
 
 ## Fluxo de dados
 
@@ -41,7 +42,8 @@ A tensão com "medir antes de corrigir" fica registrada: a recuperação passa a
 | Reenvio adiantado cai em qualquer horário | Mensagem de madrugada incomoda | Registrado; a medição mostra se a conclusão cai nesses casos |
 | Sem recusa explícita | A pessoa só pode bloquear ou denunciar, o que pesa na reputação da conta, e a LGPD prevê direito de oposição | **Aceito pelo dono do produto**; reconsiderar se aparecerem reclamações |
 | Visitas sem `?ref` | Sem contato conhecido, não há recuperação | Contam só na métrica de abandono, sem reenvio |
-| Estado do formulário na webview do Instagram | A webview pode perder a sessão ao fechar | Em aberto: decidir como retomar de onde parou |
+| Estado do formulário na webview do Instagram | A webview pode perder a sessão ao fechar | Decisão 8: a sessão ligada ao contato permite retomar |
+| Respostas parciais guardadas | Dados pessoais de quem não concluiu, sem prazo de descarte | Em aberto: definir por quanto tempo guardar e como apagar |
 
 ## Dívida técnica com prazo
 
@@ -53,5 +55,5 @@ Fraquezas conhecidas e visíveis no código público. A correção do segredo do
 ## Pontos em aberto
 
 - Confirmar se o produto exige que a pessoa responda por DM antes de receber o link. Isso decide se há janela de 24 horas aberta ou só a resposta privada ao comentário (válida por até 7 dias, uma mensagem).
-- Como retomar o formulário na webview.
+- Por quanto tempo guardar as respostas parciais de quem não concluiu e como apagá-las.
 - Conteúdo dos follow-ups atuais, que passam a falar do formulário inacabado.
