@@ -17,3 +17,5 @@
 
 1. A política passa a descrever: quais respostas do formulário são guardadas, para que (contato comercial e retomada do formulário), por quanto tempo (7 dias para respostas parciais) e como pedir a exclusão.
 2. O formulário ganha um link discreto para a política, sem clique obrigatório.
+
+**Confirmado em 28/11/2026:** o formulário ganha um link para a política no rodapé, sem aviso no chat e sem passo extra. As duas condições valem como requisito da entrega 1.

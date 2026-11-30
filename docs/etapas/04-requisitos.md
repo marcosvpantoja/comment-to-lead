@@ -175,3 +175,21 @@ Os valores abaixo são o ponto de partida e podem ser ajustados.
 - Custo por lead.
 - Comparação por automação além do funil.
 - Registro de resposta e de primeiro contato no CRM.
+
+## História 6: política de privacidade alcançável
+
+**Como** pessoa que responde o formulário, **quero** encontrar como meus dados são guardados **para** saber o que acontece com o que respondo.
+
+**Depende de:** história 1.
+
+### Critérios de aceite
+
+| # | Dado | Quando | Então |
+|---|---|---|---|
+| 1 | A política de privacidade é aberta | A pessoa a lê | Ela descreve as respostas do formulário guardadas, a finalidade (contato comercial e retomada), o prazo de 7 dias para respostas parciais e como pedir a exclusão |
+| 2 | A página do formulário é aberta | A pessoa rola até o fim | Há um link para a política no rodapé, sem clique obrigatório |
+| 3 | A pessoa usa o formulário | Responde as perguntas | O chat não mostra aviso próprio nem passo extra |
+
+### Riscos e limites
+
+- O aviso não aparece no momento da resposta. Risco aceito pelo dono do produto, ver `05-design-conversacional.md`.
