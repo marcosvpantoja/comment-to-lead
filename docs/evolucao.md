@@ -29,3 +29,4 @@ Registro cronológico. Cada mudança traz antes, depois, motivo e fonte.
 | Recusa de mensagens | Palavra de saída proposta | Sem palavra de saída | Decisão do dono do produto: volume baixo por pessoa. Risco aceito e registrado (LGPD e reputação da conta) |
 | Painel | Só números | Números mais lista de abandonos com motivo e pergunta | A lista é o plano B manual e mede quantos abandonos escapam da automação |
 | Retomada do formulário | Recomeço do zero ao reabrir | Retomar da última pergunta respondida, com respostas parciais na sessão | Faz o reenvio levar a pessoa ao ponto do abandono. Custo: dados pessoais parciais guardados, prazo de descarte ainda em aberto |
+| Retenção das respostas parciais | Sem prazo | Apagar após 7 dias; fica só o registro anônimo de abandono por pergunta | Reduz a exposição de dado pessoal. Alternativa de 30 dias descartada pelo dono do produto. Limite: o time tem 7 dias para a abordagem manual |
