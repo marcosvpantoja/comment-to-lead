@@ -82,10 +82,10 @@ flowchart LR
 
 ## Dívida técnica com prazo
 
-Fraquezas conhecidas e visíveis no código público. A correção do segredo do cron entra na entrega 1 (decisão 5). As outras duas ficam para a entrega 2:
+Fraquezas conhecidas e visíveis no código público. A correção do segredo do cron (decisão 5) e o limite de tentativas no login (história 4) entram na entrega 1, porque a lista de abandonos passa a expor respostas parciais atrás de uma senha única. Fica para a entrega 2:
 
-- Login por senha única sem limite de tentativas.
 - Envio do formulário sem validação, limite ou deduplicação no servidor.
+- Troca da senha única por contas individuais e autenticação em dois fatores.
 
 ## Pontos em aberto
 

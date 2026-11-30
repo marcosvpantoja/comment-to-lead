@@ -39,3 +39,5 @@ Registro cronológico. Cada mudança traz antes, depois, motivo e fonte.
 | Texto do lembrete | Igual para todos | Modelo de retomada com campos, citando a pergunta em que a pessoa parou | Usa a sessão e fica previsível. IA redigindo cada mensagem descartada para a entrega 1: ganho incerto com poucos leads, risco de texto inadequado e sem linha de base |
 | Hipótese de IA | Aberta | IA para personalizar lembretes fica como experimento da entrega 2, contra o modelo, medido pela taxa de retomada | Evita IA sem evidência de ganho e dá critério de sucesso ao teste |
 | Segunda história | Aberta | Lembrete que respeita o estado da pessoa | Depende da sessão e corrige o que hoje é mais visível: lembrete para quem já concluiu |
+| Conteúdo da lista de abandonos | Não definido | @ com link, pergunta e tempo, motivo de o lembrete não ter saído e respostas parciais | Ajuda o time a decidir quem chamar. Custo: expõe dado pessoal parcial no painel |
+| Limite de tentativas no login | Dívida da entrega 2 | Entra na entrega 1 | A lista de abandonos passa a mostrar respostas parciais atrás de uma senha única sem limite de tentativas |

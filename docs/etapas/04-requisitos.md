@@ -79,3 +79,62 @@ Histórias escritas na ordem de dependência. Cada uma tem critérios de aceite 
 
 - Margem de segurança antes do fim da janela de 24 horas.
 - Texto do modelo de retomada e nome da pergunta usado no campo (nome interno ou pergunta por extenso).
+
+## História 3: lista de abandonos no painel
+
+**Como** quem aborda os leads, **quero** ver quem abandonou o formulário, onde parou e há quanto tempo, **para** chamar primeiro quem ainda está quente e recuperar quem escapou da automação.
+
+**Depende de:** histórias 1 e 2.
+
+### Critérios de aceite
+
+| # | Dado | Quando | Então |
+|---|---|---|---|
+| 1 | Existe uma sessão com contato, não concluída e sem atividade há mais de 15 minutos | O time abre a lista | A pessoa aparece com o @ do Instagram (com link para o perfil), a pergunta em que parou, há quanto tempo parou, o motivo de o lembrete não ter saído e as respostas parciais já dadas |
+| 2 | A pessoa conclui o formulário depois | O time atualiza a lista | Ela sai da lista e a sessão passa a "recuperado" ou "concluído" |
+| 3 | A sessão não tem contato (sem `?ref`) | O time abre a lista | Ela não aparece. Conta só na métrica de abandono |
+| 4 | A sessão passou de 7 dias sem conclusão | A limpeza roda | Ela sai da lista e as respostas parciais são apagadas |
+| 5 | Existem vários abandonos | O time abre a lista | A ordem padrão mostra primeiro quem parou há menos tempo |
+| 6 | Não há nenhum abandono | O time abre a lista | A tela mostra um estado vazio com explicação |
+| 7 | A pessoa não está logada | Alguém acessa a lista | O acesso é negado (ver história 4) |
+
+### Decisões desta história
+
+- **Todas as quatro informações aparecem na linha**, inclusive as respostas parciais. Elas ajudam a decidir quem vale abordar (faturamento e uso de IA pesam na abordagem). Custo reconhecido: expõem dado pessoal parcial a quem usa o painel, o que motivou a história 4.
+- **Ordem padrão por quem parou há menos tempo**, porque a dor relatada é o lead que esfria.
+
+### Fora desta história
+
+- Marcar na lista que o time já chamou a pessoa (registro de abordagem no sistema, fora do escopo).
+- Envio de mensagem pelo painel.
+
+### Pontos em aberto
+
+- Filtros e ordens alternativas, que só valem se o volume crescer (hoje cerca de dois leads por dia).
+
+## História 4: limite de tentativas no login do painel
+
+**Como** gestor da PME, **quero** que o painel bloqueie quem tenta adivinhar a senha **para** proteger as respostas parciais que a lista de abandonos passa a mostrar.
+
+**Por que está na entrega 1:** era dívida da entrega 2, mas a lista de abandonos passa a expor dado pessoal atrás de uma senha única. Motivo registrado na evolução.
+
+### Critérios de aceite
+
+Os valores abaixo são o ponto de partida e podem ser ajustados.
+
+| # | Dado | Quando | Então |
+|---|---|---|---|
+| 1 | Um endereço errou a senha cinco vezes em 15 minutos | Faz uma nova tentativa | O acesso é bloqueado por 15 minutos, mesmo com a senha correta |
+| 2 | O endereço está bloqueado | Tenta entrar | A mensagem não diz se a senha estava certa nem quanto falta para liberar |
+| 3 | O endereço acertou a senha antes do limite | Entra | O contador zera |
+| 4 | O bloqueio termina | Faz uma nova tentativa | O login volta a funcionar |
+| 5 | Há muitas falhas seguidas de endereços diferentes | O time consulta o registro | As tentativas ficam registradas, sem guardar a senha digitada |
+
+### Fora desta história
+
+- Troca da senha única por contas individuais e autenticação em dois fatores.
+- Esse segundo passo continua como dívida, agora com a razão de que a senha única protege dado pessoal.
+
+### Riscos e limites
+
+- O limite por endereço não impede um ataque distribuído em muitos endereços. Reduz o risco, não o elimina.
