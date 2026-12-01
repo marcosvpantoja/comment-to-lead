@@ -4,15 +4,17 @@ Situação em 27/11/2026. Os números são agregados; nenhum dado pessoal foi li
 
 ## O produto hoje
 
-Uma automação para Instagram com chat de qualificação, usada pela própria 29Tech para atrair PMEs com conteúdo. O fluxo tem cinco etapas:
+Uma automação para Instagram com formulário de qualificação, usada pela própria 29Tech para atrair PMEs com conteúdo. O fluxo tem cinco etapas:
 
 1. A pessoa comenta uma palavra-chave (ou responde a um story, ou envia uma DM).
-2. Recebe uma DM com o material prometido.
-3. O material só é liberado depois de um **questionário de qualificação** em formato de chat.
-4. Acessa o material.
+2. Recebe uma DM pedindo para seguir a conta, com um botão de confirmação. O toque no botão abre a janela de 24 horas da Meta.
+3. O sistema envia o link do material e até três follow-ups (o link e lembretes), em horários definidos por automação. O link abre um **formulário em formato de chat, dentro da webview do Instagram**. O material só é liberado depois dele.
+4. A pessoa acessa o material.
 5. Vê um convite para conhecer a empresa.
 
-As respostas do questionário seguem para uma planilha e para o CRM, onde o time decide quem abordar.
+As respostas do formulário seguem para uma planilha e para o CRM, onde o time decide quem abordar. A abordagem acontece fora do sistema. As DMs são disparos: o sistema não analisa a resposta da pessoa.
+
+Os lembretes saem sem saber se a pessoa já concluiu o formulário (achado na leitura do código, ver `03-arquitetura.md`).
 
 O repositório teve duas fases: a **v0** (Central de Funis, só o chat de qualificação, marcada com a tag `v0-central-de-funis`) e a **v1** (automação de Instagram completa, sucessora da v0).
 
