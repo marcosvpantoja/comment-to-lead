@@ -29,7 +29,8 @@ Na ordem:
 5. [`docs/etapas/03-arquitetura.md`](docs/etapas/03-arquitetura.md): o que o código já faz, dez decisões e o diagrama.
 6. [`docs/etapas/04-requisitos.md`](docs/etapas/04-requisitos.md): seis histórias com critérios de aceite.
 7. [`docs/etapas/05-design-conversacional.md`](docs/etapas/05-design-conversacional.md): privacidade e texto do lembrete.
-8. [`docs/evolucao.md`](docs/evolucao.md): todas as decisões, com antes, depois, motivo e fonte.
+8. [`docs/competencias.md`](docs/competencias.md): o que o estudo demonstra em cada papel e onde estão os limites.
+9. [`docs/evolucao.md`](docs/evolucao.md): todas as decisões, com antes, depois, motivo e fonte.
 
 ## Limites do estudo
 
