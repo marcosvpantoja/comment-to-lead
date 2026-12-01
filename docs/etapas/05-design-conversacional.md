@@ -62,7 +62,7 @@ Rascunhos. Cada quebra de linha vira uma mensagem separada.
 ```
 Lembrete 2
 O material continua te esperando.
-Você recebe {material} assim que terminar.
+Você recebe o material assim que terminar.
 [Continuar de onde parei]
 
 Lembrete 3
@@ -81,6 +81,17 @@ Se travou em alguma pergunta, responda esta mensagem.
 
 **Limite:** no código o link é gravado como um follow-up do tipo `link_message`, e o limite não está imposto em lugar nenhum. A contagem vale como regra de produto. A configuração real das automações ainda não foi verificada e pode ter outro número.
 
+### Nome do material
+
+**Decisão (01/12/2026):** o lembrete 2 diz sempre "o material", sem campo.
+
+| Alternativas descartadas | Motivo |
+|---|---|
+| Campo novo com o nome do material | Um campo a mais para preencher, e o dono do produto preferiu não adicionar configuração |
+| Nome da automação | O nome interno costuma ser técnico e pode sair estranho numa DM |
+
+**Limite:** o texto fica genérico para quem tiver vários funis com materiais diferentes. Hoje 96% dos leads vêm de um funil, então o efeito é pequeno.
+
 ### Quem responde ao lembrete 3
 
 **Decisão (01/12/2026):** o time responde pelo Instagram, com meta de mesmo dia útil. A mensagem cai na caixa de entrada da conta e a lista de abandonos mostra onde a pessoa parou.
@@ -94,5 +105,4 @@ Se travou em alguma pergunta, responda esta mensagem.
 
 ### Pontos em aberto da sequência
 
-- Qual campo da automação preenche `{material}`.
 - Confirmar o número real de lembretes configurados nas automações.
