@@ -31,11 +31,11 @@ A tensão com "medir antes de corrigir" fica registrada: a recuperação passa a
 |---|---|---|---|
 | 1 | Identificar quem abandona pelo identificador do Instagram que já vai no link (`?ref`) | Pedir contato no início do chat; os dois em camadas | O link só sai pela automação, então o contato já é conhecido. Não pede dado novo e não pesa na taxa de conclusão |
 | 2 | Tabela de **sessões** ligada ao contato: última pergunta respondida, respostas parciais, última atividade e estado (em andamento, concluído, recuperado) | Lead parcial na tabela de leads; eventos sem tabela de sessão | A tabela de leads continua só com quem concluiu, o que protege a planilha, o CRM e a taxa de conclusão. Os lembretes leem direto das sessões |
-| 3 | **Tornar os lembretes atuais condicionais**: consultam a sessão antes de sair e pulam se a pessoa concluiu | Criar reenvios novos e desligar os lembretes; manter os dois mecanismos | Não há mecanismo novo, o teto de mensagem inicial mais três follow-ups se mantém e o código muda pouco. Limite: o horário continua contado do toque no botão, não do abandono |
+| 3 | **Tornar os lembretes atuais condicionais**: consultam a sessão antes de sair e pulam se a pessoa concluiu | Criar reenvios novos e desligar os lembretes; manter os dois mecanismos | Não há mecanismo novo, o teto de três lembretes depois do link se mantém e o código muda pouco. Limite: o horário continua contado do toque no botão, não do abandono |
 | 4 | **Verificar a janela de 24 horas no envio** e adiantar o lembrete que cairia fora dela | Intervalo fixo; tentar enviar e deixar a Meta recusar | A janela conta da última mensagem da pessoa para a conta, não do abandono. Hoje nada a verifica |
 | 5 | Manter a **fila e o cron atuais**, mudando o segredo da querystring para o cabeçalho | Fila externa; manter o segredo na URL | A fila já tem trava, limite por hora e registro de falhas. Corrige uma fraqueza conhecida sem trocar de agendador |
 | 6 | Painel com métricas e **lista de abandonos** (@, pergunta em que parou, tempo e motivo de o lembrete não ter saído) | Só contagem; enviar abandono ao CRM | A lista é o plano B manual para quem escapa da automação e mede quantos escapam |
-| 7 | Sem palavra de saída (PARAR) | Palavra de saída; qualquer resposta cancela | O volume por pessoa é baixo (mensagem inicial mais três). **Risco aceito**, ver abaixo |
+| 7 | Sem palavra de saída (PARAR) | Palavra de saída; qualquer resposta cancela | O volume por pessoa é baixo (o link e até três lembretes). **Risco aceito**, ver abaixo |
 | 8 | **Retomar da última pergunta respondida**, com as respostas parciais guardadas na sessão | Recomeçar do início; retomar só se passou pouco tempo | Faz o lembrete levar a pessoa de volta ao ponto do abandono. Custo: guarda respostas parciais, o que pesa na LGPD |
 | 9 | **Apagar respostas parciais após 7 dias**, mantendo só o registro anônimo de abandono por pergunta | 30 dias; sem prazo definido | Cobre os lembretes (até 24 horas) e dá alguns dias à abordagem manual. Limite reconhecido: o time tem 7 dias, não 30, para recuperar quem escapou da automação |
 | 10 | **Lembrete só vale após 15 minutos sem atividade na sessão**; se a pessoa ainda está ativa, é pulado e reavaliado depois | 5 minutos; 1 hora | Poucas perguntas levam poucos minutos, e 15 parados indicam saída da tela. 5 minutos arriscaria interromper quem pensa numa resposta; 1 hora perderia o momento de interesse e a janela |
@@ -89,6 +89,6 @@ Fraquezas conhecidas e visíveis no código público. A correção do segredo do
 
 ## Pontos em aberto
 
-- Teto de follow-ups: com o link e três lembretes são quatro. Ver `05-design-conversacional.md`.
+- Confirmar na configuração das automações que o link é a mensagem inicial e que há no máximo três lembretes. Ver `05-design-conversacional.md`.
 - Como o apagamento após 7 dias será verificado.
 - Janela por outras interações: uma resposta da pessoa reabre as 24 horas, e o cálculo de adiantamento precisa usar sempre a última.

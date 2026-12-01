@@ -8,7 +8,7 @@ Uma automação para Instagram com formulário de qualificação, usada pela pr�
 
 1. A pessoa comenta uma palavra-chave (ou responde a um story, ou envia uma DM).
 2. Recebe uma DM pedindo para seguir a conta, com um botão de confirmação. O toque no botão abre a janela de 24 horas da Meta.
-3. O sistema envia o link do material e até três follow-ups (o link e lembretes), em horários definidos por automação. O link abre um **formulário em formato de chat, dentro da webview do Instagram**. O material só é liberado depois dele.
+3. O sistema envia o link do material e até três lembretes, em horários definidos por automação. O link abre um **formulário em formato de chat, dentro da webview do Instagram**. O material só é liberado depois dele.
 4. A pessoa acessa o material.
 5. Vê um convite para conhecer a empresa.
 

@@ -75,9 +75,11 @@ Se travou em alguma pergunta, responda esta mensagem.
 - A resposta da pessoa reabre a janela de 24 horas e passa a valer como nova atividade.
 - O lembrete 3 é o único ponto do fluxo em que a pessoa tem como dizer que não quer mais mensagens, ainda que sem palavra de saída.
 
-### Tensão com o teto de follow-ups
+### Teto de follow-ups
 
-A arquitetura define a mensagem inicial mais três follow-ups, e o link conta como follow-up no código. Com o link e três lembretes são quatro. A escolha de três lembretes só cabe no teto se o link for tratado como a mensagem inicial. Os dois modos de contar estão em aberto, e o limite real precisa ser confirmado na configuração das automações antes de virar requisito.
+**Decisão (01/12/2026):** o link é a mensagem inicial e o teto é de três lembretes depois dela. A arquitetura e as histórias usam essa contagem.
+
+**Limite:** no código o link é gravado como um follow-up do tipo `link_message`, e o limite não está imposto em lugar nenhum. A contagem vale como regra de produto. A configuração real das automações ainda não foi verificada e pode ter outro número.
 
 ### Quem responde ao lembrete 3
 
@@ -93,4 +95,4 @@ A arquitetura define a mensagem inicial mais três follow-ups, e o link conta co
 ### Pontos em aberto da sequência
 
 - Qual campo da automação preenche `{material}`.
-- Confirmar o teto real de follow-ups.
+- Confirmar o número real de lembretes configurados nas automações.

@@ -53,7 +53,7 @@ Histórias escritas na ordem de dependência. Cada uma tem critérios de aceite 
 | 3 | A sessão está "em andamento" com respostas parciais | O lembrete é enviado | O texto usa o modelo de retomada, cita a pergunta em que a pessoa parou e o link retoma de onde parou |
 | 4 | A pessoa não abriu o link (não há sessão) | O lembrete é enviado | O texto é o lembrete atual da automação |
 | 5 | O horário do lembrete cai depois do fim da janela de 24 horas | O envio é avaliado | O lembrete é adiantado para caber na janela, respeitando os 15 minutos de inatividade. Se não houver como, não é enviado e o motivo "janela fechada" fica registrado |
-| 6 | A pessoa já recebeu a mensagem inicial e três follow-ups | Qualquer novo envio seria feito | Nada é enviado, mesmo que a sessão continue em andamento |
+| 6 | A pessoa já recebeu o link e três lembretes | Qualquer novo envio seria feito | Nada é enviado, mesmo que a sessão continue em andamento |
 | 7 | Um lembrete não saiu por qualquer motivo | O time abre o painel | O caso aparece na lista de abandonos com o motivo e a pergunta em que parou |
 | 8 | O envio falha na Meta | O sistema tenta enviar | A falha é registrada como hoje e o lembrete não conta no limite de três |
 | 9 | Muitos envios ao mesmo tempo | O limite de 200 por hora é atingido | O restante espera a próxima hora, como hoje |
@@ -66,7 +66,7 @@ Histórias escritas na ordem de dependência. Cada uma tem critérios de aceite 
 ### Fora desta história
 
 - Palavra de saída (decisão 7 da arquitetura).
-- Lembretes novos além dos três follow-ups.
+- Lembretes novos além dos três.
 - Envio ativo a quem nunca tocou no botão de confirmação.
 
 ### Riscos e limites
