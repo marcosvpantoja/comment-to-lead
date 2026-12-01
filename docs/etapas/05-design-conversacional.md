@@ -19,3 +19,31 @@
 2. O formulário ganha um link discreto para a política, sem clique obrigatório.
 
 **Confirmado em 28/11/2026:** o formulário ganha um link para a política no rodapé, sem aviso no chat e sem passo extra. As duas condições valem como requisito da entrega 1.
+
+## Lembrete de retomada
+
+**Decisão (28/11/2026):** tom curto e direto, citando onde a pessoa parou.
+
+| Alternativas descartadas | Motivo |
+|---|---|
+| Mais pessoal, com o nome do atendente | Parece mais pessoal do que uma mensagem automática é |
+| Foco no benefício, sem citar a pergunta | Deixa de usar a sessão, que é o motivo de a retomada existir |
+
+### Modelo do primeiro lembrete (rascunho para revisão)
+
+Cada quebra de linha vira uma mensagem separada, como o sistema já faz. O botão acompanha a última linha.
+
+```
+Você parou na pergunta {número} de {total}.
+Falta pouco para liberar o material.
+[Continuar de onde parei]
+```
+
+- `{número}` e `{total}` vêm da sessão. A pergunta é citada pela posição, não pelo texto: evita repetir uma pergunta de faturamento ou de uso de IA numa DM.
+- O botão leva ao link com `?ref`, que retoma da última pergunta respondida (história 1, critério 5).
+- Quem não abriu o link continua com o texto atual do lembrete (história 2, critério 4).
+
+### Pontos em aberto
+
+- Texto do segundo e do terceiro lembretes. Repetir o primeiro não é recomendável, mas variar demais amplia o que precisa de revisão.
+- Se o rascunho fala com o tom da marca 29Tech.
