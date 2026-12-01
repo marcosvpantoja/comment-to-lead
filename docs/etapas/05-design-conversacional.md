@@ -45,5 +45,42 @@ Falta pouco para liberar o material.
 
 ### Pontos em aberto
 
-- Texto do segundo e do terceiro lembretes. Repetir o primeiro não é recomendável, mas variar demais amplia o que precisa de revisão.
 - Se o rascunho fala com o tom da marca 29Tech.
+
+## Sequência de três lembretes
+
+**Decisão (01/12/2026):** três lembretes de retomada, cada um com um ângulo diferente. O terceiro oferece ajuda.
+
+| # | Ângulo | Alternativas descartadas |
+|---|---|---|
+| 1 | Onde a pessoa parou | Foco no benefício; tom pessoal com atendente |
+| 2 | O que a pessoa ganha | Reduzir o esforço que falta (mostra mais as perguntas); aviso de material reservado (urgência sem prazo real é enganosa) |
+| 3 | Oferecer ajuda | Fechamento sem insistir |
+
+Rascunhos. Cada quebra de linha vira uma mensagem separada.
+
+```
+Lembrete 2
+O material continua te esperando.
+Você recebe {material} assim que terminar.
+[Continuar de onde parei]
+
+Lembrete 3
+Teve alguma dificuldade para terminar?
+Se travou em alguma pergunta, responda esta mensagem.
+[Continuar de onde parei]
+```
+
+- O lembrete 3 convida a pessoa a responder. Hoje o sistema não analisa respostas: a DM cai na caixa de entrada da conta e **alguém precisa ler e responder**. Sem isso, o convite promete uma ajuda que não chega.
+- A resposta da pessoa reabre a janela de 24 horas e passa a valer como nova atividade.
+- O lembrete 3 é o único ponto do fluxo em que a pessoa tem como dizer que não quer mais mensagens, ainda que sem palavra de saída.
+
+### Tensão com o teto de follow-ups
+
+A arquitetura define a mensagem inicial mais três follow-ups, e o link conta como follow-up no código. Com o link e três lembretes são quatro. A escolha de três lembretes só cabe no teto se o link for tratado como a mensagem inicial. Os dois modos de contar estão em aberto, e o limite real precisa ser confirmado na configuração das automações antes de virar requisito.
+
+### Pontos em aberto da sequência
+
+- Qual campo da automação preenche `{material}`.
+- Quem responde às mensagens do lembrete 3 e em quanto tempo.
+- Confirmar o teto real de follow-ups.

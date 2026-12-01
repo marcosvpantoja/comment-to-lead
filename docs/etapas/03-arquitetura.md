@@ -89,6 +89,6 @@ Fraquezas conhecidas e visíveis no código público. A correção do segredo do
 
 ## Pontos em aberto
 
-- Conteúdo dos lembretes atuais, que passam a falar do formulário inacabado.
+- Teto de follow-ups: com o link e três lembretes são quatro. Ver `05-design-conversacional.md`.
 - Como o apagamento após 7 dias será verificado.
 - Janela por outras interações: uma resposta da pessoa reabre as 24 horas, e o cálculo de adiantamento precisa usar sempre a última.
