@@ -79,8 +79,18 @@ Se travou em alguma pergunta, responda esta mensagem.
 
 A arquitetura define a mensagem inicial mais três follow-ups, e o link conta como follow-up no código. Com o link e três lembretes são quatro. A escolha de três lembretes só cabe no teto se o link for tratado como a mensagem inicial. Os dois modos de contar estão em aberto, e o limite real precisa ser confirmado na configuração das automações antes de virar requisito.
 
+### Quem responde ao lembrete 3
+
+**Decisão (01/12/2026):** o time responde pelo Instagram, com meta de mesmo dia útil. A mensagem cai na caixa de entrada da conta e a lista de abandonos mostra onde a pessoa parou.
+
+| Alternativas descartadas | Motivo |
+|---|---|
+| Aviso ao time quando chegar resposta | Funcionalidade nova, e hoje o sistema não analisa respostas |
+| Trocar o lembrete 3 por um sem convite | Perde o único ponto em que a pessoa pode explicar por que travou |
+
+**Limite reconhecido:** sem aviso, a meta de mesmo dia útil depende de alguém abrir a caixa de entrada. Não há medição do tempo de resposta. Se o volume de respostas crescer ou o prazo falhar, o aviso ao time volta como candidato à entrega 2.
+
 ### Pontos em aberto da sequência
 
 - Qual campo da automação preenche `{material}`.
-- Quem responde às mensagens do lembrete 3 e em quanto tempo.
 - Confirmar o teto real de follow-ups.
