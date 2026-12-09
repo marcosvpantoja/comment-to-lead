@@ -32,8 +32,9 @@ Na ordem:
 8. [`docs/etapas/06-hipotese-ia.md`](docs/etapas/06-hipotese-ia.md): hipótese de IA, critérios de sucesso e plano de avaliação.
 9. [`docs/etapas/07-plano-de-validacao.md`](docs/etapas/07-plano-de-validacao.md): como testar cada hipótese e o que decidiria.
 10. [`docs/etapas/08-entrega-2.md`](docs/etapas/08-entrega-2.md): itens da entrega 2, ordem e condições para entrar.
-11. [`docs/competencias.md`](docs/competencias.md): o que o estudo demonstra em cada papel e onde estão os limites.
-12. [`docs/evolucao.md`](docs/evolucao.md): todas as decisões, com antes, depois, motivo e fonte.
+11. [`docs/etapas/09-lancamento.md`](docs/etapas/09-lancamento.md): lançamento em duas fases, riscos e reversão.
+12. [`docs/competencias.md`](docs/competencias.md): o que o estudo demonstra em cada papel e onde estão os limites.
+13. [`docs/evolucao.md`](docs/evolucao.md): todas as decisões, com antes, depois, motivo e fonte.
 
 ## Limites do estudo
 
