@@ -67,7 +67,7 @@ A vitrine roda em `/design-system` (só em desenvolvimento). O código dos compo
 
 ## Logo
 
-Balão de comentário em Royal Blue com um ponto branco pequeno que vira um ponto lima maior: do comentário ao lead. Sem texto dentro. Arquivo em `public/logo.svg`, componente em `src/components/Logo.tsx`. A marca usa só formas e cores do sistema.
+Um "c" aberto em Royal Blue, de comentário, com um ponto Salmon orange na abertura: o lead que entra. Detalhes, versões e regras em [`../branding/branding-book.md`](../branding/branding-book.md). Arquivo em `public/logo.svg`, componente em `src/components/Logo.tsx`.
 
 ## Adaptação para web
 
