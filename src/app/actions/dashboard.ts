@@ -1,6 +1,7 @@
 "use server";
 
 import { supabaseAdmin } from "@/lib/supabase";
+import { isDemo, demoStats, demoMessages, demoLeadsBreakdown, demoTopFunnels, demoJourney } from "@/lib/demo";
 
 export type DashboardRangePreset = "today" | "yesterday" | "week" | "month" | "custom";
 
@@ -131,6 +132,7 @@ function bucketize(rows: { at: string }[], resolved: ResolvedRange): BreakdownPo
 }
 
 export async function getDashboardStats(input: DashboardRangeInput): Promise<DashboardStats> {
+  if (isDemo()) return demoStats;
   const supabase = supabaseAdmin();
   const { start, end } = resolveRange(input);
   const since = start.toISOString();
@@ -203,6 +205,7 @@ export async function getDashboardStats(input: DashboardRangeInput): Promise<Das
  * período selecionado, com granularidade adaptada (por hora no "hoje", por
  * dia em semana/mês). */
 export async function getMessagesBreakdown(input: DashboardRangeInput): Promise<BreakdownPoint[]> {
+  if (isDemo()) return demoMessages;
   const supabase = supabaseAdmin();
   const resolved = resolveRange(input);
 
@@ -220,6 +223,7 @@ export async function getMessagesBreakdown(input: DashboardRangeInput): Promise<
 /** Leads de formulário capturados dentro do período selecionado, mesma
  * granularidade adaptativa do gráfico de mensagens. */
 export async function getLeadsBreakdown(input: DashboardRangeInput): Promise<BreakdownPoint[]> {
+  if (isDemo()) return demoLeadsBreakdown;
   const supabase = supabaseAdmin();
   const resolved = resolveRange(input);
 
@@ -235,6 +239,7 @@ export async function getLeadsBreakdown(input: DashboardRangeInput): Promise<Bre
 
 /** Ranking dos formulários com mais leads dentro do período selecionado (top 5). */
 export async function getTopFunnels(input: DashboardRangeInput): Promise<FunnelRankPoint[]> {
+  if (isDemo()) return demoTopFunnels;
   const supabase = supabaseAdmin();
   const { start, end } = resolveRange(input);
 
@@ -272,6 +277,7 @@ const LEAD_JOURNEY_LIMIT = 50;
 export async function getLeadJourney(
   input: DashboardRangeInput,
 ): Promise<{ rows: LeadJourneyRow[]; total: number }> {
+  if (isDemo()) return demoJourney;
   const supabase = supabaseAdmin();
   const { start, end } = resolveRange(input);
 

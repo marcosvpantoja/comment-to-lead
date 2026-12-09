@@ -1,10 +1,12 @@
 "use server";
 
 import { supabaseAdmin } from "@/lib/supabase";
+import { isDemo } from "@/lib/demo";
 import { getMedia, getMediaById, getProfile, type IgMediaItem } from "@/lib/instagram";
 import type { Config } from "@/lib/types";
 
 export async function getConfig(): Promise<Config | null> {
+  if (isDemo()) return null;
   const supabase = supabaseAdmin();
   const { data } = await supabase
     .from("config")

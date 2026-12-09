@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase";
+import { isDemo, demoStore } from "@/lib/demo";
 import { pushLeadToSheets } from "@/lib/sheets";
 import type { Funnel, FunnelLead, FunnelLeadAnswers } from "@/lib/types";
 
@@ -43,6 +44,10 @@ async function uniqueSlug(base: string): Promise<string> {
 }
 
 export async function listFunnels(): Promise<Funnel[]> {
+  if (isDemo()) {
+    const s = demoStore();
+    return s.funnels.map((f) => ({ ...f, lead_count: s.leads.filter((l) => l.funnel_id === f.id).length }));
+  }
   const supabase = supabaseAdmin();
   const { data: funnels, error } = await supabase
     .from("funnels")
@@ -62,6 +67,7 @@ export async function listFunnels(): Promise<Funnel[]> {
 }
 
 export async function getFunnel(id: string): Promise<Funnel | null> {
+  if (isDemo()) return demoStore().funnels.find((f) => f.id === id) ?? null;
   const supabase = supabaseAdmin();
   const { data } = await supabase.from("funnels").select("*").eq("id", id).maybeSingle();
   return data as Funnel | null;
@@ -69,6 +75,7 @@ export async function getFunnel(id: string): Promise<Funnel | null> {
 
 /** Só formulários ativos — usado pela página pública /f/[slug]. */
 export async function getFunnelBySlug(slug: string): Promise<Funnel | null> {
+  if (isDemo()) return demoStore().funnels.find((f) => f.slug === slug && f.active) ?? null;
   const supabase = supabaseAdmin();
   const { data } = await supabase
     .from("funnels")
@@ -80,6 +87,7 @@ export async function getFunnelBySlug(slug: string): Promise<Funnel | null> {
 }
 
 export async function getFunnelLeads(funnelId: string): Promise<FunnelLead[]> {
+  if (isDemo()) return demoStore().leads.filter((l) => l.funnel_id === funnelId);
   const supabase = supabaseAdmin();
   const { data, error } = await supabase
     .from("funnel_leads")
@@ -103,6 +111,12 @@ function readAgent(formData: FormData) {
 }
 
 export async function createFunnel(formData: FormData) {
+  if (isDemo()) {
+    const name = String(formData.get("name") ?? "").trim() || "Formulário";
+    demoStore().funnels.unshift({ id: `f${Date.now()}`, name, slug: slugify(name), active: true, destination_url: String(formData.get("destination_url") ?? ""), agent_name: String(formData.get("agent_name") ?? "") || null, agent_company: String(formData.get("agent_company") ?? "") || null, agent_photo_url: null, created_at: new Date().toISOString(), updated_at: new Date().toISOString() });
+    revalidatePath("/funnels");
+    redirect("/funnels");
+  }
   const name = String(formData.get("name") ?? "").trim().slice(0, 120);
   const destinationUrl = String(formData.get("destination_url") ?? "").trim();
   if (!name) throw new Error("Informe o nome do formulário");
@@ -122,6 +136,17 @@ export async function createFunnel(formData: FormData) {
 }
 
 export async function updateFunnel(id: string, formData: FormData) {
+  if (isDemo()) {
+    const f = demoStore().funnels.find((x) => x.id === id);
+    if (f) {
+      f.name = String(formData.get("name") ?? f.name);
+      f.destination_url = String(formData.get("destination_url") ?? f.destination_url);
+      f.agent_name = String(formData.get("agent_name") ?? "") || null;
+      f.agent_company = String(formData.get("agent_company") ?? "") || null;
+    }
+    revalidatePath("/funnels");
+    redirect("/funnels");
+  }
   const name = String(formData.get("name") ?? "").trim().slice(0, 120);
   const destinationUrl = String(formData.get("destination_url") ?? "").trim();
   if (!name) throw new Error("Informe o nome do formulário");
@@ -145,6 +170,12 @@ export async function updateFunnel(id: string, formData: FormData) {
 }
 
 export async function toggleFunnel(id: string, active: boolean) {
+  if (isDemo()) {
+    const f = demoStore().funnels.find((x) => x.id === id);
+    if (f) f.active = active;
+    revalidatePath("/funnels");
+    return;
+  }
   const supabase = supabaseAdmin();
   await supabase.from("funnels").update({ active }).eq("id", id);
   revalidatePath("/funnels");
@@ -152,6 +183,12 @@ export async function toggleFunnel(id: string, active: boolean) {
 }
 
 export async function deleteFunnel(id: string) {
+  if (isDemo()) {
+    const s = demoStore();
+    s.funnels = s.funnels.filter((f) => f.id !== id);
+    revalidatePath("/funnels");
+    return;
+  }
   const supabase = supabaseAdmin();
   await supabase.from("funnels").delete().eq("id", id);
   revalidatePath("/funnels");
@@ -169,6 +206,10 @@ export async function submitFunnelLead(
   answers: FunnelLeadAnswers,
   contactId: string | null,
 ) {
+  if (isDemo()) {
+    demoStore().leads.unshift({ id: `l${Date.now()}`, funnel_id: funnelId, contact_id: null, nome: answers.nome, empresa: answers.empresa, faturamento: answers.faturamento, email: answers.email, ia: answers.ia, whatsapp: answers.whatsapp, created_at: new Date().toISOString() });
+    return;
+  }
   const supabase = supabaseAdmin();
 
   let linkedContactId: string | null = null;

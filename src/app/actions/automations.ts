@@ -3,10 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase";
+import { isDemo, demoStore, demoAutomationStats } from "@/lib/demo";
 import type { Automation } from "@/lib/types";
 import type { MatchType } from "@/lib/match";
 
 export async function listAutomations(): Promise<Automation[]> {
+  if (isDemo()) return demoStore().automations;
   const supabase = supabaseAdmin();
   const { data, error } = await supabase
     .from("automations")
@@ -23,6 +25,7 @@ export interface AutomationStats {
 
 /** Comentários respondidos e cliques no botão (opt-in), por automação — pra mostrar no card. */
 export async function getAutomationStats(): Promise<Record<string, AutomationStats>> {
+  if (isDemo()) return demoAutomationStats;
   const supabase = supabaseAdmin();
   const { data, error } = await supabase
     .from("queue")
@@ -41,6 +44,7 @@ export async function getAutomationStats(): Promise<Record<string, AutomationSta
 }
 
 export async function getAutomation(id: string): Promise<Automation | null> {
+  if (isDemo()) return demoStore().automations.find((a) => a.id === id) ?? null;
   const supabase = supabaseAdmin();
   const { data } = await supabase
     .from("automations")
@@ -153,6 +157,12 @@ async function syncFollowups(automationId: string, reminders: ReminderInput[]) {
 }
 
 export async function createAutomation(formData: FormData) {
+  if (isDemo()) {
+    const v = parseAutomationForm(formData);
+    demoStore().automations.unshift({ ...v, id: `a${Date.now()}`, created_at: new Date().toISOString(), updated_at: new Date().toISOString(), followups: [] } as unknown as Automation);
+    revalidatePath("/automations");
+    redirect("/automations");
+  }
   const supabase = supabaseAdmin();
   const values = parseAutomationForm(formData);
   const { data, error } = await supabase
@@ -168,6 +178,14 @@ export async function createAutomation(formData: FormData) {
 }
 
 export async function updateAutomation(id: string, formData: FormData) {
+  if (isDemo()) {
+    const v = parseAutomationForm(formData);
+    const list = demoStore().automations;
+    const i = list.findIndex((a) => a.id === id);
+    if (i >= 0) list[i] = { ...list[i], ...v } as unknown as Automation;
+    revalidatePath("/automations");
+    redirect("/automations");
+  }
   const supabase = supabaseAdmin();
   const values = parseAutomationForm(formData);
   const { error } = await supabase
@@ -182,6 +200,12 @@ export async function updateAutomation(id: string, formData: FormData) {
 }
 
 export async function deleteAutomation(id: string) {
+  if (isDemo()) {
+    const s = demoStore();
+    s.automations = s.automations.filter((a) => a.id !== id);
+    revalidatePath("/automations");
+    return;
+  }
   const supabase = supabaseAdmin();
   await supabase.from("automations").delete().eq("id", id);
   revalidatePath("/automations");
@@ -189,6 +213,12 @@ export async function deleteAutomation(id: string) {
 }
 
 export async function toggleAutomation(id: string, active: boolean) {
+  if (isDemo()) {
+    const a = demoStore().automations.find((x) => x.id === id);
+    if (a) a.active = active;
+    revalidatePath("/automations");
+    return;
+  }
   const supabase = supabaseAdmin();
   await supabase.from("automations").update({ active }).eq("id", id);
   revalidatePath("/automations");
