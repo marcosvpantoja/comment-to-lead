@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .claude/
+
+# clasp (Apps Script): identifica o script do usuário
+.clasp.json

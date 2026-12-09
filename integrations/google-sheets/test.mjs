@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 
-const code = readFileSync(new URL("./Code.gs", import.meta.url), "utf8");
+const code = readFileSync(new URL("./apps-script/Code.gs", import.meta.url), "utf8");
 const lib = new Function(`${code}; return { upsertLead_, COLUMNS };`)();
 
 function fakeSheet() {

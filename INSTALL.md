@@ -14,7 +14,7 @@ Cada pessoa instala a própria cópia: o código vem do GitHub, o banco é um pr
 | Conta no [Meta for Developers](https://developers.facebook.com) | App que conecta ao Instagram | Grátis |
 | Conta **profissional** do Instagram (comercial ou criador) | A conta que recebe os comentários | Grátis |
 | Chave do [Groq](https://console.groq.com) | Botão "Escrever com IA" | Opcional |
-| Google Apps Script | Copiar leads para uma planilha | Opcional |
+| Conta do Google | Planilha de leads, criada pelo agente com o `clasp`; você só aprova | Opcional |
 
 ## Para experimentar sem configurar nada
 
@@ -130,7 +130,7 @@ Entre no painel, abra o *Dashboard* e use **Conectar Instagram**. Autorize a con
 
 ### 7. Planilha de leads (opcional)
 
-Siga `integrations/google-sheets/README.md`. É opcional: sem planilha, os leads ficam no banco e no painel. Teste a regra de atualização com `npm run test:sheets`.
+**O agente cria a planilha e o script; o usuário só aprova.** Siga `integrations/google-sheets/README.md`: o agente usa o `clasp` para criar a planilha no Google Drive com o Apps Script ligado a ela, publicar e testar. O usuário ativa a API do Apps Script (um botão), aprova o login e autoriza o script uma vez. É opcional: sem planilha, os leads ficam no banco e no painel.
 
 ### 8. Conferir tudo
 
@@ -158,7 +158,7 @@ Se um agente (como o Claude Code) instalar por você, ele deve seguir este arqui
 | 4 | Prepara o texto de `supabase/cron.sql` com os valores | Cola e roda no SQL Editor |
 | 5 | Conduz a tabela de 5.1 a 5.7, valida o webhook com `curl` | Cria o app na Meta, copia ID e chave, cadastra o webhook |
 | 6 | — | Conecta o Instagram no painel |
-| 7 | Conduz `integrations/google-sheets/README.md`, se o usuário quiser planilha | Cola o script e copia a URL |
+| 7 | Cria a planilha e o Apps Script com o `clasp`, publica, testa e grava `GOOGLE_SHEETS_ENDPOINT` (`integrations/google-sheets/README.md`) | Ativa a API do Apps Script, aprova o login e autoriza o script |
 | 8 | `npm run check -- --app <url> --meta` e relata | — |
 
 Regras para o agente:
