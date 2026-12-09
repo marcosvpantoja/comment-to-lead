@@ -10,6 +10,7 @@ const PUBLIC_PREFIXES = [
   "/api/cron",
   "/api/track",
   "/f",
+  ...(process.env.NODE_ENV !== "production" ? ["/design-system"] : []),
 ];
 
 export async function proxy(req: NextRequest) {
