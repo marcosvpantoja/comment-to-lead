@@ -6,6 +6,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight, Search, SlidersHorizontal } from "lucide-react";
+export { Pause, Play, Trash2 } from "lucide-react";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -97,17 +98,17 @@ export function Tag({ children, className, small }: { children: ReactNode; class
   );
 }
 
-/** Botão circular só com emoji, na cor do cartão. */
-export function EmojiButton({ emoji, label, ...p }: ComponentProps<"button"> & { emoji: string; label: string }) {
+/** Botão circular escuro com ícone linear, igual ao ArrowButton. Para ações em formulário. */
+export function IconButton({ icon, label, ...p }: ComponentProps<"button"> & { icon: ReactNode; label: string }) {
   return (
     <button
       type="submit"
       aria-label={label}
       title={label}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current text-lg leading-none transition-opacity hover:opacity-60"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105"
       {...p}
     >
-      <span aria-hidden="true">{emoji}</span>
+      {icon}
     </button>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Automation } from "@/lib/types";
-import { ArrowButton, Body, buttonClass, CardStack, EmojiButton, H1, Surface, Tag } from "@/components/ds";
+import { ArrowButton, Body, buttonClass, CardStack, H1, IconButton, Pause, Play, Surface, Tag, Trash2 } from "@/components/ds";
 
 type Action = () => void | Promise<void>;
 export type AutomationStats = Record<string, { comments: number; clicks: number }>;
@@ -59,12 +59,12 @@ export default function AutomationsView({
                   <div className="ml-auto flex items-center gap-2">
                     {toggleFor && (
                       <form action={toggleFor(a)}>
-                        <EmojiButton emoji={a.active ? "⏸️" : "▶️"} label={a.active ? "Pausar" : "Ativar"} />
+                        <IconButton icon={a.active ? <Pause size={20} strokeWidth={1.5} /> : <Play size={20} strokeWidth={1.5} />} label={a.active ? "Pausar" : "Ativar"} />
                       </form>
                     )}
                     {deleteFor && (
                       <form action={deleteFor(a)}>
-                        <EmojiButton emoji="🗑️" label="Excluir" />
+                        <IconButton icon={<Trash2 size={20} strokeWidth={1.5} />} label="Excluir" />
                       </form>
                     )}
                     <ArrowButton href={`/automations/${a.id}`} label={`Editar ${a.name}`} />
