@@ -22,10 +22,11 @@ Cada pessoa instala a própria cópia: o código vem do GitHub, o banco é um pr
 git clone https://github.com/marcosvpantoja/comment-to-lead.git
 cd comment-to-lead
 npm install
+npm run setup
 npm run dev
 ```
 
-Abra `http://localhost:3000`. Sem banco configurado, o sistema entra em **modo demonstração**: dados fictícios em memória, que somem ao reiniciar. Entre com a senha que o `npm run setup` mostrar, ou, sem `.env.local`, a página de login não terá senha válida: rode antes `npm run setup`. O modo demonstração **só liga fora de produção** e quando `NEXT_PUBLIC_SUPABASE_URL` está vazia.
+Abra `http://localhost:3000` e entre com a `ADMIN_PASSWORD` que o `npm run setup` imprimiu. Sem banco configurado, o sistema entra em **modo demonstração**: dados fictícios em memória, que somem ao reiniciar. Esse modo só liga fora de produção e quando `NEXT_PUBLIC_SUPABASE_URL` está vazia.
 
 ## Passo a passo
 
