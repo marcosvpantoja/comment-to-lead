@@ -9,6 +9,8 @@
  */
 
 var SHEET_NAME = "Leads";
+// Versão do script. O npm run check mostra a publicada; mude ao alterar o código.
+var VERSION = "1.0.0";
 
 // Coluna da planilha -> campo enviado pelo sistema. A ordem define as colunas.
 var COLUMNS = [
@@ -43,7 +45,7 @@ function doPost(e) {
 
 // Teste rápido: abrir a URL do web app no navegador deve mostrar {"ok":true,...}.
 function doGet() {
-  return json_({ ok: true, service: "comment-to-lead", sheet: SHEET_NAME });
+  return json_({ ok: true, service: "comment-to-lead", version: VERSION, sheet: SHEET_NAME });
 }
 
 function getSheet_() {

@@ -82,7 +82,7 @@ if (process.env.GOOGLE_SHEETS_ENDPOINT) {
   try {
     const r = await fetch(process.env.GOOGLE_SHEETS_ENDPOINT, { redirect: "follow" });
     const j = await r.json().catch(() => null);
-    j?.ok ? ok("Apps Script responde") : bad("Apps Script não respondeu como esperado", "veja integrations/google-sheets/README.md");
+    j?.ok ? ok(`Apps Script responde (versão ${j.version ?? "desconhecida"})`) : bad("Apps Script não respondeu como esperado", "veja integrations/google-sheets/README.md");
   } catch (e) {
     bad(`Apps Script inacessível (${e.message})`);
   }

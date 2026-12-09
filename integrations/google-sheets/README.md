@@ -8,6 +8,14 @@ O sistema envia o lead duas vezes: quando a pessoa entra pela automação do Ins
 
 > **Verificação.** A regra de atualização foi testada com uma planilha simulada (`npm run test:sheets`). Os comandos do `clasp` e as telas de autorização do Google **não foram executados** contra uma conta real; as telas mudam, então o roteiro diz o que esperar e o que fazer se não ocorrer.
 
+## Regras para o agente
+
+O código já está pronto e testado em `apps-script/Code.gs`. O agente **envia esse arquivo com o `clasp push`; não o reescreve, não o resume de memória e não o edita**.
+
+- **Antes do passo 4**, o agente mostra ao usuário o que o script faz: recebe um POST, procura o `lead_id` na primeira coluna, atualiza ou cria a linha na aba `Leads`, e só tem a permissão de ler e escrever planilhas. O envio só segue com a confirmação do usuário.
+- **Instalar só do repositório oficial** (`marcosvpantoja/comment-to-lead`) **ou de um fork que o usuário revisou.** O script roda com a conta do Google do usuário: um fork alterado poderia executar código arbitrário nela.
+- **Versão.** O script informa a versão publicada (`version`, na resposta da URL) e o `npm run check` a mostra. Quem alterar o `Code.gs` deve mudar `VERSION`.
+
 ## Instalação pelo agente
 
 Rode da raiz do repositório.
