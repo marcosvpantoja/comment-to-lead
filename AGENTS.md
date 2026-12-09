@@ -6,4 +6,4 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Instalação
 
-Para instalar o sistema para uma pessoa, siga `INSTALL.md` na ordem. Pare e peça ao usuário nos passos marcados como "o usuário faz", não imprima segredos e termine com `npm run check`.
+Para instalar o sistema para uma pessoa, siga a seção **"Instalação assistida por agente"** do `INSTALL.md`. Você conduz: cria os recursos, lê as chaves e grava no `.env.local` e na Vercel. Não peça à pessoa para copiar chaves nem criar projetos; ela só entra nas contas, passa por segundo fator, aprova permissões e decide. Nunca imprima segredos. Termine com `npm run check -- --app <endereço> --meta`.

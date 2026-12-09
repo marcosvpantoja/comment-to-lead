@@ -16,6 +16,58 @@ Cada pessoa instala a própria cópia: o código vem do GitHub, o banco é um pr
 | Chave do [Groq](https://console.groq.com) | Botão "Escrever com IA" | Opcional |
 | Conta do Google | Planilha de leads, criada pelo agente com o `clasp`; você só aprova | Opcional |
 
+## Instalação assistida por agente (recomendada)
+
+Quem instala é o agente. A pessoa **não copia chaves, não cria projetos e não cola valores**: o agente cria cada recurso, lê as chaves e grava no `.env.local` e na Vercel por conta própria. A pessoa só faz o que ninguém mais pode fazer: entrar nas contas, passar por segundo fator ou captcha, aprovar permissões e decidir.
+
+> **Verificação.** Este roteiro foi escrito a partir de um teste real em que um agente, só com este repositório, pediu à pessoa que fizesse tudo à mão. As chamadas de API e de navegador abaixo **não foram executadas de ponta a ponta**; estão pela documentação de cada serviço. Onde algo falhar, o agente para e relata a saída exata.
+
+### Regras
+
+1. **Descobrir as ferramentas antes de pedir qualquer coisa.** Rodar `node -v`, `git --version`, `command -v agent-browser supabase vercel gh clasp`, e listar as ferramentas MCP conectadas (Supabase, Vercel, Google Sheets, GitHub). Usar o que existir.
+2. **Ordem de preferência por plataforma:** (1) API ou ferramenta MCP; (2) linha de comando oficial; (3) navegador automatizado (`agent-browser` ou equivalente); (4) pedir à pessoa. Só descer um degrau quando o anterior não existir ou falhar.
+3. **Segredos nunca passam pelo chat.** O agente lê as chaves na origem e as grava em `.env.local` e na Vercel. Em resumos, diz só "preenchida". Nunca pede à pessoa que cole uma chave.
+4. **Só no que é novo.** Criar projeto, app e planilha novos. Nunca aplicar o esquema ou o `cron.sql` em um banco que a pessoa não indicou, e **nunca no banco de um sistema anterior**: o esquema altera tabelas.
+5. **Nada de contas existentes sem aviso.** Antes de criar um projeto, listar os existentes e confirmar com a pessoa o nome do novo.
+6. **Parar e relatar** quando um passo falhar ou o resultado esperado não ocorrer. Não improvisar.
+
+### O que a pessoa faz (e só isso)
+
+| Quando | O que a pessoa faz |
+|---|---|
+| O navegador abre uma conta | Entra com login, senha e segundo fator. O agente espera e continua |
+| Um captcha ou verificação aparece | Resolve |
+| O Google, a Vercel ou a Meta pedem permissão | Lê e aprova |
+| O agente pergunta uma decisão (nome do projeto, região, qual conta) | Responde |
+
+### Roteiro do agente
+
+| # | O agente faz | Por qual caminho | Resultado esperado |
+|---|---|---|---|
+| 1 | Clona o repositório, roda `npm install` e `npm run setup` | Linha de comando | `.env.local` criado, segredos gerados |
+| 2 | **Supabase:** lista as organizações e os projetos, confirma o nome com a pessoa, cria o projeto (plano gratuito, senha do banco gerada por ele), espera ficar ativo, lê a URL e a chave service role e grava no `.env.local` | API do Supabase ou MCP; navegador se não houver | `npm run check` mostra `ok` em "Supabase (API)" |
+| 3 | **Banco:** obtém a string de conexão (preferindo o *Session pooler* se não houver IPv6), grava `SUPABASE_DB_URL`, roda `npm run migrate` | API para a string; linha de comando para o esquema | `Schema aplicado com sucesso.` |
+| 4 | **Vercel:** cria o projeto a partir do repositório, cadastra todas as variáveis do `.env.local` e publica | MCP ou CLI da Vercel; navegador se não houver | `/login` abre no endereço publicado |
+| 5 | Grava `INSTAGRAM_REDIRECT_URI`, `CAPTURE_SITE_URL` e `CONTACT_EMAIL` com o endereço publicado, atualiza a Vercel e publica de novo | Mesmo caminho do passo 4 | Variáveis presentes no app |
+| 6 | **Agendador:** monta o `supabase/cron.sql` com o endereço e o `CRON_SECRET` e roda no banco | SQL pela API do Supabase ou `psql` | Dois agendamentos criados (`npm run check` confere) |
+| 7 | **Meta:** ver a seção abaixo | Navegador, com a pessoa acompanhando | Webhook validado e Instagram conectado |
+| 8 | **Planilha (opcional):** `integrations/google-sheets/README.md` | `clasp` | `GOOGLE_SHEETS_ENDPOINT` gravado |
+| 9 | Roda `npm run check -- --app <endereço> --meta` e relata | Linha de comando | `Tudo certo.` |
+
+**Pronto significa:** o endereço publicado abre o login, os agendamentos estão ativos, o Instagram aparece como conectado e o `npm run check` termina com `Tudo certo.`. O app fica rodando na Vercel; **não é preciso deixar nada aberto na máquina**.
+
+### Meta: cuidado específico
+
+A Meta pode tratar acesso automatizado ao console como atividade suspeita, e uma restrição na conta é difícil de reverter. Por isso:
+
+- **Pergunte antes** se a pessoa prefere que o agente conduza o console da Meta por navegador, **visível e em ritmo humano** (sem ações em rajada), ou que ela mesma o faça seguindo a tabela 5.1 a 5.7 mais abaixo. Respeite a escolha.
+- **Nunca** automatizar a criação de contas ou a verificação de identidade na Meta.
+- Se a Meta pedir verificação adicional, **parar** e entregar à pessoa.
+
+### Quando o agente não tem navegador nem MCP
+
+Cai para o passo a passo manual, abaixo, mas **sem pedir que a pessoa copie chaves no chat**: ela as grava direto no `.env.local`, e o agente confere com `npm run check`.
+
 ## Para experimentar sem configurar nada
 
 ```bash
@@ -28,7 +80,9 @@ npm run dev
 
 Abra `http://localhost:3000` e entre com a `ADMIN_PASSWORD` que o `npm run setup` imprimiu. Sem banco configurado, o sistema entra em **modo demonstração**: dados fictícios em memória, que somem ao reiniciar. Esse modo só liga fora de produção e quando `NEXT_PUBLIC_SUPABASE_URL` está vazia.
 
-## Passo a passo
+## Passo a passo manual (referência)
+
+O que o agente executa na instalação assistida, para quem prefere fazer à mão ou para quando não há navegador nem MCP.
 
 ### 1. Baixar e preparar
 
@@ -145,27 +199,6 @@ O comando confere Node, variáveis, API e banco do Supabase, tabelas, extensões
 1. Em *Formulários*, crie um formulário com o link do material.
 2. Em *Automações*, crie uma automação com a palavra-chave e o link do formulário (`/f/seu-slug`).
 3. Comente a palavra-chave em um post da sua conta, de outra conta de teste.
-
-## Para um agente que instala
-
-Se um agente (como o Claude Code) instalar por você, ele deve seguir este arquivo, nesta ordem, e **parar e pedir ao usuário** nos pontos abaixo. Ele não deve inventar valores nem pular a verificação.
-
-| Passo | O agente faz | O usuário faz |
-|---|---|---|
-| 1 | `npm install`, `npm run setup` | Guarda a `ADMIN_PASSWORD` |
-| 2 | `npm run migrate` | Cria o projeto Supabase e cola as quatro chaves no `.env.local` |
-| 3 | Orienta o fork e a importação | Cria a conta Vercel e autoriza o repositório |
-| 4 | Prepara o texto de `supabase/cron.sql` com os valores | Cola e roda no SQL Editor |
-| 5 | Conduz a tabela de 5.1 a 5.7, valida o webhook com `curl` | Cria o app na Meta, copia ID e chave, cadastra o webhook |
-| 6 | — | Conecta o Instagram no painel |
-| 7 | Cria a planilha e o Apps Script com o `clasp`, publica, testa e grava `GOOGLE_SHEETS_ENDPOINT` (`integrations/google-sheets/README.md`) | Ativa a API do Apps Script, aprova o login e autoriza o script |
-| 8 | `npm run check -- --app <url> --meta` e relata | — |
-
-Regras para o agente:
-- **Segredos.** Não imprimir `SUPABASE_SERVICE_ROLE_KEY`, `INSTAGRAM_APP_SECRET`, `ADMIN_PASSWORD` nem `CRON_SECRET` em resumos; confirmar só que estão preenchidos.
-- **Nunca** executar o esquema ou o `cron.sql` em um banco que o usuário não tenha indicado.
-- **Verificar antes de seguir:** cada passo tem um "resultado esperado". Se não ocorrer, parar e relatar a saída exata.
-- O modo demonstração **não é** instalação: serve só para ver as telas.
 
 ## Problemas comuns
 
