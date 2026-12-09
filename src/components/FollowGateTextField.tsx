@@ -30,7 +30,7 @@ export default function FollowGateTextField({
           <button
             type="button"
             onClick={() => setEditing((v) => !v)}
-            className="text-xs font-medium text-brand hover:underline"
+            className="text-sm font-normal underline-offset-4 hover:underline"
           >
             {editing ? "Usar texto padrão" : "Personalizar pra essa automação"}
           </button>

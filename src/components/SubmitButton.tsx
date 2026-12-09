@@ -15,7 +15,7 @@ export default function SubmitButton({
     <button
       type="submit"
       disabled={pending}
-      className="brand-gradient self-start rounded-lg px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+      className="inline-flex h-12 items-center justify-center self-start rounded-full bg-ink px-6 text-base font-normal text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-40"
     >
       {pending ? pendingLabel : label}
     </button>

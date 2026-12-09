@@ -16,9 +16,9 @@ export default async function PublicFunnelPage({
 
   if (!funnel) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-white px-6 text-center">
-        <h1 className="text-2xl font-semibold text-[hsl(0,0%,4%)]">Formulário não encontrado</h1>
-        <p className="text-[hsl(0,0%,33%)]">Este link não existe ou foi desativado.</p>
+      <main className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
+        <h1 className="text-4xl font-light tracking-tight">Formulário não encontrado</h1>
+        <p className="text-base font-light text-foreground/60">Este link não existe ou foi desativado.</p>
       </main>
     );
   }

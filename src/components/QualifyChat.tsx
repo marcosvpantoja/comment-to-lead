@@ -201,10 +201,10 @@ export default function QualifyChat({
   return (
     <div
       className="fixed inset-0 flex items-center justify-center overflow-hidden sm:p-6"
-      style={{ backgroundColor: "#FF3C00", height: "100dvh" }}
+      style={{ backgroundColor: "var(--tone-lilac)", height: "100dvh" }}
     >
-      <div className="flex h-full w-full max-w-lg flex-col overflow-hidden bg-[hsl(28,40%,97%)] shadow-2xl sm:h-[80vh] sm:max-h-[680px] sm:rounded-[28px]">
-        <div className="flex items-center gap-3 border-b border-[hsl(24,25%,90%)] bg-white px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-4">
+      <div className="flex h-full w-full max-w-lg flex-col overflow-hidden bg-surface sm:h-[80vh] sm:max-h-[680px] sm:rounded-[32px]">
+        <div className="flex items-center gap-3 px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-5">
           <div className="relative h-11 w-11 shrink-0">
             {agent.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- URL configurada por funil, domínio livre
@@ -213,20 +213,29 @@ export default function QualifyChat({
                 alt={agent.name ?? "Atendente"}
                 width={44}
                 height={44}
-                className="h-11 w-11 rounded-full object-cover shadow-sm"
+                className="h-11 w-11 rounded-full object-cover"
               />
             ) : (
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FF3C00] text-sm font-semibold text-white shadow-sm">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--tone-blue)] text-base font-light text-white">
                 {(agent.name ?? "A").trim().charAt(0).toUpperCase()}
               </span>
             )}
-            <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-[#22c55e] ring-2 ring-white" />
+            <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-[var(--tone-lime)] ring-2 ring-white" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-[hsl(20,14%,15%)]">{agent.name ?? "Atendimento"}</p>
-            <p className="text-xs text-[hsl(20,10%,45%)]">
+            <p className="text-base font-normal">{agent.name ?? "Atendimento"}</p>
+            <p className="text-xs font-light text-foreground/50">
               {agent.company ? `${agent.company} · ` : ""}online agora
             </p>
+          </div>
+        </div>
+
+        <div className="px-5 pb-2" aria-hidden="true">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-field">
+            <div
+              className="h-full rounded-full bg-ink transition-all duration-500"
+              style={{ width: `${Math.min(100, Math.round((stepIndex / steps.length) * 100))}%` }}
+            />
           </div>
         </div>
 
@@ -237,21 +246,21 @@ export default function QualifyChat({
           {bubbles.map((b, i) => (
             <div
               key={i}
-              className={`max-w-[85%] animate-fade-in rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+              className={`max-w-[85%] animate-fade-in rounded-[24px] px-5 py-3 text-base font-light leading-relaxed ${
                 b.from === "bot"
-                  ? "self-start rounded-bl-md bg-white text-[hsl(20,14%,15%)] shadow-sm"
-                  : "self-end rounded-br-md bg-[hsl(22,90%,92%)] text-[hsl(18,60%,22%)]"
+                  ? "self-start rounded-bl-md bg-field"
+                  : "self-end rounded-br-md bg-ink text-white"
               }`}
             >
               {b.text}
             </div>
           ))}
           {typing && (
-            <div className="flex gap-1 self-start rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-sm">
+            <div className="flex gap-1 self-start rounded-[24px] rounded-bl-md bg-field px-5 py-4">
               {[0, 1, 2].map((d) => (
                 <span
                   key={d}
-                  className="h-2 w-2 animate-bounce rounded-full bg-[hsl(20,10%,65%)]"
+                  className="h-2 w-2 animate-bounce rounded-full bg-foreground/40"
                   style={{ animationDelay: `${d * 0.15}s` }}
                 />
               ))}
@@ -260,14 +269,14 @@ export default function QualifyChat({
         </div>
 
         {showInput && (
-          <div className="border-t border-[hsl(24,25%,90%)] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             {step.type === "options" ? (
               <div className="flex flex-wrap gap-2">
                 {step.options!.map((opt) => (
                   <button
                     key={opt}
                     onClick={() => submitAnswer(opt)}
-                    className="rounded-full border border-[hsl(24,25%,88%)] bg-[hsl(28,40%,97%)] px-4 py-2 text-[15px] text-[hsl(20,14%,20%)] transition-colors hover:border-[#FF3C00] hover:text-[#FF3C00]"
+                    className="rounded-full border border-foreground/40 px-5 py-3 text-base font-light transition-colors hover:bg-ink hover:text-white"
                   >
                     {opt}
                   </button>
@@ -289,15 +298,14 @@ export default function QualifyChat({
                   placeholder={step.placeholder}
                   maxLength={step.type === "tel" ? 15 : 200}
                   required
-                  className="min-w-0 flex-1 rounded-full border border-[hsl(24,25%,88%)] bg-[hsl(28,40%,97%)] px-5 py-3 text-base text-[hsl(20,14%,15%)] placeholder:text-[hsl(20,10%,55%)] focus:outline-none focus:ring-2 focus:ring-[#FF3C00]/40"
+                  className="h-12 min-w-0 flex-1 rounded-full bg-field px-5 text-base font-light placeholder:text-foreground/40 focus-visible:outline-2 focus-visible:outline-brand"
                 />
                 <button
                   type="submit"
                   aria-label="Enviar resposta"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:opacity-90"
-                  style={{ backgroundColor: "#FF3C00" }}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors hover:bg-black"
                 >
-                  <Send size={18} />
+                  <Send size={18} strokeWidth={1.5} />
                 </button>
               </form>
             )}

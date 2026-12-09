@@ -3,7 +3,7 @@ const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? "contato@example.com";
 export default function ExclusaoDeDadosPage() {
   return (
     <main className="mx-auto max-w-2xl p-6 text-sm leading-relaxed text-gray-700">
-      <h1 className="mb-4 text-2xl font-bold text-black">Exclusão de Dados</h1>
+      <h1 className="mb-4 text-4xl font-light tracking-tight">Exclusão de Dados</h1>
 
       <p className="mb-4">
         Se você interagiu com a automação (comentou uma palavra-chave,

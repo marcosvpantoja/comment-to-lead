@@ -38,10 +38,10 @@ export default function RankBars({
             onMouseEnter={() => setHovered(i)}
             onMouseLeave={() => setHovered(null)}
           >
-            <span className={`${labelWidthClass} shrink-0 truncate text-sm text-foreground/70`}>
+            <span className={`${labelWidthClass} shrink-0 truncate text-base font-light`}>
               {d.label}
             </span>
-            <div className="h-4 min-w-0 flex-1 rounded-full bg-foreground/[0.06]">
+            <div className="h-4 min-w-0 flex-1 rounded-full bg-field">
               <div
                 className={`h-full rounded-full transition-colors ${
                   d.color ? "" : isHovered ? "bg-brand-hover" : "bg-brand"
@@ -53,7 +53,7 @@ export default function RankBars({
                 }}
               />
             </div>
-            <span className="w-8 shrink-0 text-right text-sm font-semibold text-foreground">
+            <span className="w-8 shrink-0 text-right text-base font-normal text-foreground">
               {d.value}
             </span>
           </div>

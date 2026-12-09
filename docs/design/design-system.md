@@ -94,4 +94,6 @@ A referência é um app móvel com barra de navegação flutuante. Por ser um si
 ## Limites desta versão
 
 - Os componentes não têm estado. Aba, campo e busca na vitrine são estáticos.
-- **Telas já no design system:** barra lateral, login, formulários e automações. Faltam o painel, o formulário em chat e as telas de criar e editar.
+- **Todas as telas já usam o design system:** barra lateral, login, dashboard, automações, formulários, formulário em chat, criar e editar, políticas. Conferidas com dados fictícios em `/design-system/telas` (dashboard, chat, formulários e automações, criar). **Nenhuma foi testada com dados reais nem com o banco.**
+- **A miniatura da mídia** na lista de automações foi removida; o cartão não tem lugar para ela.
+- **Faltam estados de erro e carregamento** e a revisão de acessibilidade.

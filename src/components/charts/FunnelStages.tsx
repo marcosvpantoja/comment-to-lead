@@ -25,20 +25,20 @@ export default function FunnelStages({ stages }: { stages: StageData[] }) {
 
         return (
           <div key={s.step} className="flex items-center gap-3">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-foreground/[0.06] text-xs font-semibold text-foreground/60">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-field text-xs font-normal text-foreground/60">
               {s.step}
             </span>
             <div className="min-w-0 flex-1">
               <div className="mb-1 flex items-center justify-between gap-2">
-                <span className="truncate text-sm text-foreground/70">{s.label}</span>
-                <span className="shrink-0 text-sm font-semibold text-foreground">
+                <span className="truncate text-base font-light">{s.label}</span>
+                <span className="shrink-0 text-base font-normal text-foreground">
                   {s.value !== null ? s.value : "—"}
                 </span>
               </div>
-              <div className="h-3 w-full rounded-full bg-foreground/[0.06]">
+              <div className="h-3 w-full rounded-full bg-field">
                 {s.value !== null ? (
                   <div
-                    className="h-full rounded-full bg-brand transition-all"
+                    className="h-full rounded-full bg-ink transition-all"
                     style={{ width: `${widthPct}%` }}
                   />
                 ) : (
@@ -48,7 +48,7 @@ export default function FunnelStages({ stages }: { stages: StageData[] }) {
               {s.note && <p className="mt-1 text-xs text-foreground/40">{s.note}</p>}
             </div>
             {conversion !== null && (
-              <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">
+              <span className="shrink-0 rounded-full border border-current px-3 py-0.5 text-xs font-light text-brand">
                 {conversion}%
               </span>
             )}

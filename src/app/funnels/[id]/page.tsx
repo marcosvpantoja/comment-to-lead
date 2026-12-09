@@ -20,13 +20,13 @@ export default async function EditFunnelPage({
   return (
     <AppShell>
       <header className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight">Editar formulário</h1>
-        <p className="mt-1 text-sm text-foreground/60">{funnel.name}</p>
+        <h1 className="text-5xl font-light leading-[1.05] tracking-tight">Editar formulário</h1>
+        <p className="mt-2 text-base font-light text-foreground/60">{funnel.name}</p>
       </header>
 
       <div className="max-w-2xl">
-        <div className="mb-5 flex items-center gap-2 rounded-xl border border-border bg-surface p-4 shadow-sm">
-          <code className="min-w-0 flex-1 truncate rounded-md bg-foreground/[0.04] px-3 py-2 text-xs text-foreground/70">
+        <div className="mb-5 flex items-center gap-2 rounded-[32px] border border-border bg-surface p-5">
+          <code className="min-w-0 flex-1 truncate rounded-full bg-field px-4 py-2 text-xs font-light">
             /f/{funnel.slug}
           </code>
           <CopyLinkButton slug={funnel.slug} />
@@ -40,7 +40,7 @@ export default async function EditFunnelPage({
           {leads.length === 0 ? (
             <p className="text-sm text-foreground/50">Nenhum lead ainda.</p>
           ) : (
-            <div className="overflow-x-auto rounded-lg border border-border">
+            <div className="overflow-x-auto rounded-[24px] border border-border">
               <table className="w-full text-left text-sm">
                 <thead className="bg-foreground/[0.04] text-xs uppercase text-foreground/50">
                   <tr>

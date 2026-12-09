@@ -47,13 +47,13 @@ export default function BarChart({
               aria-label={`${d.label}: ${formatValue(d.value)}`}
             >
               {isHovered && (
-                <div className="pointer-events-none absolute bottom-full z-10 mb-1.5 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-xs shadow-lg">
-                  <span className="font-semibold text-background">{formatValue(d.value)}</span>
+                <div className="pointer-events-none absolute bottom-full z-10 mb-1.5 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs">
+                  <span className="font-normal text-background">{formatValue(d.value)}</span>
                   <span className="ml-1.5 text-background/60">{d.label}</span>
                 </div>
               )}
               <div
-                className={`w-full max-w-[22px] rounded-t-[4px] transition-colors ${
+                className={`w-full max-w-[22px] rounded-t-full transition-colors ${
                   isHovered ? "bg-brand-hover" : "bg-brand"
                 }`}
                 style={{ height: `${d.value > 0 ? Math.max(heightPct, 3) : 0}%` }}

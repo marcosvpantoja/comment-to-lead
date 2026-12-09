@@ -39,7 +39,7 @@ export default function MediaPicker({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <label className="flex w-fit items-center gap-2 rounded-lg border border-border p-2 text-xs has-[:checked]:border-brand has-[:checked]:bg-brand/5">
+        <label className="flex w-fit items-center gap-2 rounded-[24px] border border-border p-2 text-xs has-[:checked]:border-ink has-[:checked]:bg-field">
           <input
             type="radio"
             name={showDetail ? undefined : "specific_media_id"}
@@ -55,7 +55,7 @@ export default function MediaPicker({
           type="button"
           onClick={handleRefresh}
           disabled={isPending}
-          className="flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-1 text-xs font-medium text-brand transition-colors hover:bg-brand/20 disabled:opacity-60"
+          className="flex items-center gap-1 rounded-full bg-field px-4 py-1.5 text-sm font-normal transition-colors hover:bg-border disabled:opacity-60"
         >
           {isPending ? "Atualizando..." : "↻ Atualizar posts"}
         </button>
@@ -71,12 +71,12 @@ export default function MediaPicker({
         </p>
       ) : showDetail ? (
         selectedItem ? (
-          <div className="flex flex-col items-center gap-3 rounded-lg border border-border p-4">
+          <div className="flex flex-col items-center gap-3 rounded-[24px] border border-border p-4">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={selectedItem.thumbnail_url ?? selectedItem.media_url}
               alt={selectedItem.caption ?? "post"}
-              className="h-56 w-56 rounded-lg object-cover sm:h-72 sm:w-72"
+              className="h-56 w-56 rounded-[24px] object-cover sm:h-72 sm:w-72"
             />
             {selectedItem.caption && (
               <p className="line-clamp-2 max-w-sm text-center text-xs text-foreground/60">
@@ -88,7 +88,7 @@ export default function MediaPicker({
                 href={selectedItem.permalink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-medium text-brand hover:underline"
+                className="text-sm font-normal underline-offset-4 hover:underline"
               >
                 Ver no Instagram ↗
               </a>
@@ -99,7 +99,7 @@ export default function MediaPicker({
                 type="button"
                 onClick={() => pick(activeList[activeIndex - 1].id)}
                 disabled={activeIndex <= 0}
-                className="rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand transition-colors hover:bg-brand/20 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-field px-4 py-1.5 text-sm font-normal transition-colors hover:bg-border disabled:cursor-not-allowed disabled:opacity-40"
               >
                 ← Anterior
               </button>
@@ -114,14 +114,14 @@ export default function MediaPicker({
                 type="button"
                 onClick={() => pick(activeList[activeIndex + 1].id)}
                 disabled={activeIndex === -1 || activeIndex >= activeList.length - 1}
-                className="rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand transition-colors hover:bg-brand/20 disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-full bg-field px-4 py-1.5 text-sm font-normal transition-colors hover:bg-border disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Próximo →
               </button>
             </div>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-2 rounded-lg border border-border p-4 text-center">
+          <div className="flex flex-col items-center gap-2 rounded-[24px] border border-border p-4 text-center">
             <p className="text-xs text-foreground/50">
               Não foi possível carregar a prévia deste post (pode não estar entre os posts mais
               recentes buscados).
@@ -154,13 +154,13 @@ export default function MediaPicker({
 
           <label
             htmlFor="tab-feed"
-            className="mr-1 inline-block cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium text-foreground/50 peer-checked/feed:bg-brand/10 peer-checked/feed:text-brand"
+            className="mr-1 inline-block cursor-pointer rounded-[24px] px-3 py-1.5 text-sm font-medium text-foreground/50 peer-checked/feed:bg-ink peer-checked/feed:text-white"
           >
             Feed
           </label>
           <label
             htmlFor="tab-reels"
-            className="inline-block cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium text-foreground/50 peer-checked/reels:bg-brand/10 peer-checked/reels:text-brand"
+            className="inline-block cursor-pointer rounded-[24px] px-3 py-1.5 text-sm font-medium text-foreground/50 peer-checked/reels:bg-ink peer-checked/reels:text-white"
           >
             Reels
           </label>
@@ -172,7 +172,7 @@ export default function MediaPicker({
             {feedMedia.map((m) => (
               <label
                 key={m.id}
-                className="flex flex-col items-center gap-1.5 rounded-lg border border-border p-2 text-xs has-[:checked]:border-brand has-[:checked]:bg-brand/5"
+                className="flex flex-col items-center gap-1.5 rounded-[24px] border border-border p-2 text-xs has-[:checked]:border-ink has-[:checked]:bg-field"
               >
                 <input
                   type="radio"
@@ -186,7 +186,7 @@ export default function MediaPicker({
                 <img
                   src={m.thumbnail_url ?? m.media_url}
                   alt={m.caption ?? "post"}
-                  className="h-16 w-16 rounded-md object-cover"
+                  className="h-16 w-16 rounded-xl object-cover"
                 />
               </label>
             ))}
@@ -199,7 +199,7 @@ export default function MediaPicker({
             {reelsMedia.map((m) => (
               <label
                 key={m.id}
-                className="flex flex-col items-center gap-1.5 rounded-lg border border-border p-2 text-xs has-[:checked]:border-brand has-[:checked]:bg-brand/5"
+                className="flex flex-col items-center gap-1.5 rounded-[24px] border border-border p-2 text-xs has-[:checked]:border-ink has-[:checked]:bg-field"
               >
                 <input
                   type="radio"
@@ -213,7 +213,7 @@ export default function MediaPicker({
                 <img
                   src={m.thumbnail_url ?? m.media_url}
                   alt={m.caption ?? "post"}
-                  className="h-16 w-16 rounded-md object-cover"
+                  className="h-16 w-16 rounded-xl object-cover"
                 />
               </label>
             ))}

@@ -52,7 +52,7 @@ export default function AiAssistButton({
       onClick={handleClick}
       disabled={loading}
       title={error ?? undefined}
-      className="flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-1 text-xs font-medium text-brand transition-colors hover:bg-brand/20 disabled:opacity-60"
+      className="flex items-center gap-1 rounded-full bg-field px-4 py-1.5 text-sm font-normal transition-colors hover:bg-border disabled:opacity-60"
     >
       {loading ? "Gerando..." : error ? "Tentar de novo" : "✨ Escrever com IA"}
     </button>

@@ -22,8 +22,8 @@ export default async function EditAutomationPage({
   return (
     <AppShell>
       <header className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight">Editar automação</h1>
-        <p className="mt-1 text-sm text-foreground/60">{automation.name}</p>
+        <h1 className="text-5xl font-light leading-[1.05] tracking-tight">Editar automação</h1>
+        <p className="mt-2 text-base font-light text-foreground/60">{automation.name}</p>
       </header>
       <div className="max-w-2xl">
         <AutomationForm automation={automation} media={media} action={action} />

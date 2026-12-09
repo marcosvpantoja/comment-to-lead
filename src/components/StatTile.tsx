@@ -1,18 +1,23 @@
+import { TONE, type Tone } from "@/components/ds";
+
+/** Indicador. Sem `tone`, superfície clara; com `tone`, cartão de cor chapada. */
 export default function StatTile({
   label,
   value,
-  accent,
+  tone,
 }: {
   label: string;
   value: string | number;
-  accent?: boolean;
+  tone?: Tone;
 }) {
+  const t = tone ? TONE[tone] : null;
   return (
-    <div className="rounded-xl border border-border bg-surface p-4 shadow-sm">
-      <p className="text-sm text-foreground/60">{label}</p>
-      <p className={`mt-1 text-3xl font-semibold ${accent ? "text-brand" : "text-foreground"}`}>
-        {value}
-      </p>
+    <div
+      className={`rounded-[32px] p-5 ${t ? "" : "border border-border bg-surface"}`}
+      style={t ? { background: t.bg, color: t.fg } : undefined}
+    >
+      <p className={`text-sm font-light ${t ? "opacity-80" : "text-foreground/60"}`}>{label}</p>
+      <p className="mt-2 text-4xl font-light tracking-tight">{value}</p>
     </div>
   );
 }

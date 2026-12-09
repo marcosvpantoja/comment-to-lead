@@ -14,8 +14,8 @@ export interface ReminderDraft {
 }
 
 const inputClass =
-  "rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20";
-const labelClass = "text-sm font-medium text-foreground/70";
+  "rounded-[24px] bg-field px-5 py-3 text-base font-light outline-none transition-colors placeholder:text-foreground/40 focus-visible:outline-2 focus-visible:outline-brand";
+const labelClass = "text-xs font-normal text-foreground/50";
 
 function makeKey() {
   return Math.random().toString(36).slice(2);
@@ -53,7 +53,7 @@ export default function RemindersEditor({ initial }: { initial: ReminderDraft[] 
       {reminders.map((r, i) => {
         const targetId = `reminder_text_${r.key}`;
         return (
-          <div key={r.key} className="flex flex-col gap-2 rounded-lg border border-border p-3">
+          <div key={r.key} className="flex flex-col gap-2 rounded-[24px] border border-border p-4">
             <div className="flex items-center justify-between">
               <span className={labelClass}>Lembrete {i + 1}</span>
               <button
@@ -138,7 +138,7 @@ export default function RemindersEditor({ initial }: { initial: ReminderDraft[] 
       <button
         type="button"
         onClick={addReminder}
-        className="self-start rounded-full bg-brand/10 px-3 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand/20"
+        className="inline-flex h-10 self-start items-center rounded-full bg-field px-5 text-sm font-normal transition-colors hover:bg-border"
       >
         + Adicionar lembrete
       </button>

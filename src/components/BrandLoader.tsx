@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 /** Idêntico ao BrandLoader original do "Central de Funis" (your-tech-solution) —
- * cores e animação fixas, propositalmente fora do tema do ManyChat da 29. */
+ * animação mantida; cores agora do design system. */
 export default function BrandLoader({ onDone }: { onDone: () => void }) {
   const [counter, setCounter] = useState(0);
   const rafRef = useRef<number | undefined>(undefined);
@@ -36,12 +36,12 @@ export default function BrandLoader({ onDone }: { onDone: () => void }) {
     <AnimatePresence mode="wait">
       <motion.div
         className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden"
-        style={{ backgroundColor: "#FF3C00" }}
+        style={{ backgroundColor: "var(--tone-blue)" }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
       >
         <div className="relative">
-          <div className="text-7xl md:text-8xl lg:text-9xl font-bold font-sans text-white tabular-nums relative z-10">
+          <div className="text-7xl md:text-8xl lg:text-9xl font-light font-sans text-white tabular-nums relative z-10">
             {counter.toString().padStart(2, "0")}
           </div>
         </div>

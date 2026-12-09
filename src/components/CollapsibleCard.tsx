@@ -17,15 +17,15 @@ export default function CollapsibleCard({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <section className="mb-6 rounded-xl border border-border bg-surface p-5 shadow-sm">
+    <section className="mb-6 rounded-[32px] border border-border bg-surface p-6">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center justify-between gap-3 text-left"
       >
         <div>
-          <h2 className="text-sm font-semibold text-foreground/80">{title}</h2>
-          {description && <p className="mt-0.5 text-xs text-foreground/50">{description}</p>}
+          <h2 className="text-2xl font-light tracking-tight">{title}</h2>
+          {description && <p className="mt-1 text-sm font-light text-foreground/50">{description}</p>}
         </div>
         <ChevronDown
           size={18}

@@ -3,7 +3,7 @@ const CONTACT_EMAIL = process.env.CONTACT_EMAIL ?? "contato@example.com";
 export default function PrivacidadePage() {
   return (
     <main className="mx-auto max-w-2xl p-6 text-sm leading-relaxed text-gray-700">
-      <h1 className="mb-4 text-2xl font-bold text-black">Política de Privacidade</h1>
+      <h1 className="mb-4 text-4xl font-light tracking-tight">Política de Privacidade</h1>
 
       <p className="mb-4">
         Este aplicativo automatiza respostas no Instagram: quando alguém
@@ -12,7 +12,7 @@ export default function PrivacidadePage() {
         nome da conta do Instagram conectada.
       </p>
 
-      <h2 className="mb-2 mt-6 text-lg font-semibold text-black">
+      <h2 className="mb-2 mt-6 text-2xl font-light tracking-tight">
         Quais dados coletamos
       </h2>
       <p className="mb-4">
@@ -24,7 +24,7 @@ export default function PrivacidadePage() {
         configuradas pelo dono da conta.
       </p>
 
-      <h2 className="mb-2 mt-6 text-lg font-semibold text-black">
+      <h2 className="mb-2 mt-6 text-2xl font-light tracking-tight">
         Como usamos esses dados
       </h2>
       <p className="mb-4">
@@ -34,7 +34,7 @@ export default function PrivacidadePage() {
         ou usamos esses dados para publicidade.
       </p>
 
-      <h2 className="mb-2 mt-6 text-lg font-semibold text-black">
+      <h2 className="mb-2 mt-6 text-2xl font-light tracking-tight">
         Onde os dados ficam armazenados
       </h2>
       <p className="mb-4">
@@ -43,7 +43,7 @@ export default function PrivacidadePage() {
         diretamente pelo navegador.
       </p>
 
-      <h2 className="mb-2 mt-6 text-lg font-semibold text-black">
+      <h2 className="mb-2 mt-6 text-2xl font-light tracking-tight">
         Exclusão de dados
       </h2>
       <p className="mb-4">
@@ -54,7 +54,7 @@ export default function PrivacidadePage() {
         .
       </p>
 
-      <h2 className="mb-2 mt-6 text-lg font-semibold text-black">Contato</h2>
+      <h2 className="mb-2 mt-6 text-2xl font-light tracking-tight">Contato</h2>
       <p>
         Dúvidas sobre esta política podem ser enviadas para{" "}
         <a
