@@ -1,12 +1,10 @@
 import Link from "next/link";
 import type { Funnel } from "@/lib/types";
-import { ArrowButton, Body, buttonClass, CardStack, H1, Surface, Tag, Caption } from "@/components/ds";
+import { ArrowButton, Body, buttonClass, CardStack, H1, IconButton, Pause, Play, Surface, Tag, Trash2, Caption } from "@/components/ds";
 import CopyButton from "@/components/CopyButton";
 import CopyLinkButton from "@/components/CopyLinkButton";
 
 type Action = () => void | Promise<void>;
-
-const linkAction = "rounded-full px-3 py-2 text-sm underline-offset-4 hover:underline";
 
 export default function FunnelsView({
   funnels,
@@ -53,25 +51,33 @@ export default function FunnelsView({
         </Surface>
       ) : (
         <CardStack
+          compact
           items={funnels.map((f) => ({
             title: f.name,
             aside: f.active ? "ativo" : "inativo",
-            children: (
-              <>
-                <Tag>{f.lead_count ?? 0} leads</Tag>
-                <Tag>/f/{f.slug}</Tag>
-                <CopyLinkButton slug={f.slug} />
+            actions: (
+              <div className="flex items-center gap-2">
                 {toggleFor && (
                   <form action={toggleFor(f)}>
-                    <button type="submit" className={linkAction}>{f.active ? "Desativar" : "Ativar"}</button>
+                    <IconButton
+                      icon={f.active ? <Pause size={20} strokeWidth={1.5} /> : <Play size={20} strokeWidth={1.5} />}
+                      label={f.active ? "Desativar" : "Ativar"}
+                    />
                   </form>
                 )}
                 {deleteFor && (
                   <form action={deleteFor(f)}>
-                    <button type="submit" className={linkAction}>Excluir</button>
+                    <IconButton icon={<Trash2 size={20} strokeWidth={1.5} />} label="Excluir" />
                   </form>
                 )}
-                <span className="ml-auto"><ArrowButton href={`/funnels/${f.id}`} label={`Abrir ${f.name}`} /></span>
+                <ArrowButton href={`/funnels/${f.id}`} label={`Abrir ${f.name}`} />
+              </div>
+            ),
+            children: (
+              <>
+                <Tag small>{f.lead_count ?? 0} leads</Tag>
+                <Tag small>/f/{f.slug}</Tag>
+                <CopyLinkButton slug={f.slug} />
               </>
             ),
           }))}
