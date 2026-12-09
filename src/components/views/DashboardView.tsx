@@ -7,6 +7,7 @@ import type {
   getTopFunnels,
   getLeadJourney,
 } from "@/app/actions/dashboard";
+import FlashNotice from "@/components/FlashNotice";
 import StatTile from "@/components/StatTile";
 import CollapsibleCard from "@/components/CollapsibleCard";
 import BarChart from "@/components/charts/BarChart";
@@ -151,14 +152,14 @@ export default function DashboardView({
       </header>
 
       {conectado && (
-        <p className="mb-4 rounded-[24px] bg-[var(--tone-lime)] px-5 py-3 text-base font-light text-ink">
+        <FlashNotice param="conectado" className="mb-4 rounded-[24px] bg-[var(--tone-lime)] px-5 py-3 text-base font-light text-ink">
           Instagram conectado com sucesso!
-        </p>
+        </FlashNotice>
       )}
       {erro && (
-        <p className="mb-4 rounded-[24px] bg-[var(--tone-orange)] px-5 py-3 text-base font-light text-white">
+        <FlashNotice param="erro" className="mb-4 rounded-[24px] bg-[var(--tone-orange)] px-5 py-3 text-base font-light text-white">
           Não deu pra conectar o Instagram. Tenta de novo.
-        </p>
+        </FlashNotice>
       )}
 
       <section className="mb-6 rounded-[32px] border border-border bg-surface p-6">
