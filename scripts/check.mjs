@@ -13,7 +13,7 @@ if (existsSync(envFile)) {
 }
 
 const REQUIRED = [
-  "NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_ANON_KEY", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_DB_URL",
+  "NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_DB_URL",
   "ADMIN_PASSWORD", "SESSION_SECRET", "CRON_SECRET",
   "INSTAGRAM_APP_ID", "INSTAGRAM_APP_SECRET", "INSTAGRAM_REDIRECT_URI", "META_WEBHOOK_VERIFY_TOKEN",
   "CONTACT_EMAIL", "CAPTURE_SITE_URL",
@@ -32,6 +32,22 @@ console.log("\nVariáveis obrigatórias");
 for (const k of REQUIRED) process.env[k] ? ok(k) : bad(k, "preencha no .env.local (e na Vercel)");
 console.log("\nVariáveis opcionais");
 for (const k of OPTIONAL) console.log(`  ${process.env[k] ? "ok  " : "vazia"} ${k}`);
+
+console.log("\nSupabase (API)");
+if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  try {
+    const r = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/config?select=id&limit=1`, {
+      headers: { apikey: process.env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}` },
+    });
+    if (r.ok) ok("URL e chave service role aceitas");
+    else if (r.status === 404) bad("API respondeu, mas a tabela config não existe", "rode: npm run migrate");
+    else bad(`API respondeu ${r.status}`, "confira NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (a chave service_role, não a anon)");
+  } catch (e) {
+    bad(`API inacessível (${e.message})`, "confira NEXT_PUBLIC_SUPABASE_URL");
+  }
+} else {
+  bad("URL ou chave service role vazias");
+}
 
 console.log("\nBanco");
 if (process.env.SUPABASE_DB_URL) {
@@ -59,6 +75,46 @@ if (process.env.SUPABASE_DB_URL) {
   }
 } else {
   bad("SUPABASE_DB_URL vazia");
+}
+
+console.log("\nPlanilha (opcional)");
+if (process.env.GOOGLE_SHEETS_ENDPOINT) {
+  try {
+    const r = await fetch(process.env.GOOGLE_SHEETS_ENDPOINT, { redirect: "follow" });
+    const j = await r.json().catch(() => null);
+    j?.ok ? ok("Apps Script responde") : bad("Apps Script não respondeu como esperado", "veja integrations/google-sheets/README.md");
+  } catch (e) {
+    bad(`Apps Script inacessível (${e.message})`);
+  }
+} else {
+  console.log("  vazia GOOGLE_SHEETS_ENDPOINT (leads só no banco)");
+}
+
+if (process.argv.includes("--meta") && process.env.SUPABASE_DB_URL) {
+  console.log("\nMeta / Instagram");
+  const c = new Client({ connectionString: process.env.SUPABASE_DB_URL });
+  try {
+    await c.connect();
+    const { rows } = await c.query("select ig_user_id, ig_username, access_token, token_expires_at from config where id = true");
+    const cfg = rows[0];
+    if (!cfg?.access_token) {
+      bad("nenhuma conta conectada", "no painel, Dashboard > Conectar Instagram");
+    } else {
+      const G = "https://graph.instagram.com/v25.0";
+      const me = await fetch(`${G}/me?fields=user_id,username&access_token=${encodeURIComponent(cfg.access_token)}`);
+      me.ok ? ok(`token válido para @${cfg.ig_username}`) : bad(`token recusado pela Meta (${me.status})`, "reconecte pelo Dashboard");
+      const days = cfg.token_expires_at ? Math.round((new Date(cfg.token_expires_at) - Date.now()) / 86400000) : null;
+      days === null ? bad("sem data de expiração do token") : days > 7 ? ok(`token expira em ${days} dias (renovado toda semana pelo agendador)`) : bad(`token expira em ${days} dias`, "confira o agendamento refresh-instagram-token-weekly");
+      const sub = await fetch(`${G}/${cfg.ig_user_id}/subscribed_apps?access_token=${encodeURIComponent(cfg.access_token)}`);
+      const sj = await sub.json().catch(() => ({}));
+      const fields = (sj.data ?? []).flatMap((a) => a.subscribed_fields ?? []);
+      ["comments", "messages"].forEach((f) => fields.includes(f) ? ok(`webhook assinado: ${f}`) : bad(`webhook não assinado: ${f}`, "reconecte pelo Dashboard, que assina os eventos"));
+    }
+  } catch (e) {
+    bad(`falha ao checar a Meta (${e.message})`);
+  } finally {
+    await c.end().catch(() => {});
+  }
 }
 
 const appArg = process.argv.indexOf("--app");
