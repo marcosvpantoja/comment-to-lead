@@ -39,36 +39,37 @@ export default function AutomationsView({
         </Surface>
       ) : (
         <CardStack
+          compact
           items={automations.map((a) => {
             const st = stats[a.id] ?? { comments: 0, clicks: 0 };
             const rate = st.comments > 0 ? Math.round((st.clicks / st.comments) * 100) : null;
             return {
               title: a.name,
               aside: a.active ? "ativa" : "pausada",
+              actions: (
+                <div className="flex items-center gap-2">
+                  {toggleFor && (
+                    <form action={toggleFor(a)}>
+                      <IconButton compact icon={a.active ? <Pause size={18} strokeWidth={1.5} /> : <Play size={18} strokeWidth={1.5} />} label={a.active ? "Pausar" : "Ativar"} />
+                    </form>
+                  )}
+                  {deleteFor && (
+                    <form action={deleteFor(a)}>
+                      <IconButton compact icon={<Trash2 size={18} strokeWidth={1.5} />} label="Excluir" />
+                    </form>
+                  )}
+                  <ArrowButton href={`/automations/${a.id}`} label={`Editar ${a.name}`} compact />
+                </div>
+              ),
               children: (
                 <>
-                  <div className="mb-4 mt-1 flex basis-full flex-wrap gap-1.5">
-                    {a.trigger_comment && <Tag small>Comentário</Tag>}
-                    {a.trigger_story_reply && <Tag small>Story</Tag>}
-                    {a.trigger_dm && <Tag small>DM</Tag>}
-                    {a.keywords.slice(0, 3).map((k) => <Tag small key={k}>{k}</Tag>)}
-                    <Tag small>{st.comments} comentários</Tag>
-                    <Tag small>{st.clicks} cliques</Tag>
-                    {rate !== null && <Tag small>{rate}% de clique</Tag>}
-                  </div>
-                  <div className="ml-auto flex items-center gap-2">
-                    {toggleFor && (
-                      <form action={toggleFor(a)}>
-                        <IconButton icon={a.active ? <Pause size={20} strokeWidth={1.5} /> : <Play size={20} strokeWidth={1.5} />} label={a.active ? "Pausar" : "Ativar"} />
-                      </form>
-                    )}
-                    {deleteFor && (
-                      <form action={deleteFor(a)}>
-                        <IconButton icon={<Trash2 size={20} strokeWidth={1.5} />} label="Excluir" />
-                      </form>
-                    )}
-                    <ArrowButton href={`/automations/${a.id}`} label={`Editar ${a.name}`} />
-                  </div>
+                  {a.trigger_comment && <Tag small>Comentário</Tag>}
+                  {a.trigger_story_reply && <Tag small>Story</Tag>}
+                  {a.trigger_dm && <Tag small>DM</Tag>}
+                  {a.keywords.slice(0, 3).map((k) => <Tag small key={k}>{k}</Tag>)}
+                  <Tag small>{st.comments} comentários</Tag>
+                  <Tag small>{st.clicks} cliques</Tag>
+                  {rate !== null && <Tag small>{rate}% de clique</Tag>}
                 </>
               ),
             };

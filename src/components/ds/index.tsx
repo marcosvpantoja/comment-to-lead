@@ -71,14 +71,17 @@ export function Button({ variant, className, ...p }: ButtonProps) {
 }
 
 /** Botão circular escuro com seta, canto dos cartões. */
-export function ArrowButton({ href, label }: { href: string; label: string }) {
+export function ArrowButton({ href, label, compact }: { href: string; label: string; compact?: boolean }) {
   return (
     <Link
       href={href}
       aria-label={label}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105"
+      className={cx(
+        "flex shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105",
+        compact ? "h-10 w-10" : "h-11 w-11",
+      )}
     >
-      <ArrowRight size={20} strokeWidth={1.5} />
+      <ArrowRight size={compact ? 18 : 20} strokeWidth={1.5} />
     </Link>
   );
 }
@@ -99,13 +102,13 @@ export function Tag({ children, className, small }: { children: ReactNode; class
 }
 
 /** Botão circular escuro com ícone linear, igual ao ArrowButton. Para ações em formulário. */
-export function IconButton({ icon, label, ...p }: ComponentProps<"button"> & { icon: ReactNode; label: string }) {
+export function IconButton({ icon, label, compact, ...p }: ComponentProps<"button"> & { icon: ReactNode; label: string; compact?: boolean }) {
   return (
     <button
       type="submit"
       aria-label={label}
       title={label}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105"
+      className={cx("flex shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105", compact ? "h-10 w-10" : "h-11 w-11")}
       {...p}
     >
       {icon}
@@ -169,44 +172,65 @@ export function Surface({ children, className, dark }: { children: ReactNode; cl
   );
 }
 
-/** Cartão de cor chapada. Em pilha, cada um entra por baixo do seguinte. */
+/** Cartão de cor chapada. Em pilha, cada um entra por baixo do seguinte.
+ * `compact` reduz o espaço; `actions` fica na linha do título, à direita. */
 export function ToneCard({
   tone,
   title,
   aside,
+  actions,
   children,
   stacked,
   last,
   zIndex,
+  compact,
 }: {
   tone: Tone;
   title: string;
   aside?: ReactNode;
+  actions?: ReactNode;
   children?: ReactNode;
   stacked?: boolean;
   last?: boolean;
   zIndex?: number;
+  compact?: boolean;
 }) {
   const t = TONE[tone];
   return (
     <div
       style={{ background: t.bg, color: t.fg, zIndex }}
-      className={cx("relative rounded-t-[32px] px-6 pt-6", stacked && "-mt-8", last ? "rounded-b-[32px] pb-6" : "pb-12")}
+      className={cx(
+        "relative rounded-t-[32px]",
+        compact ? "px-5 pt-4" : "px-6 pt-6",
+        stacked && (compact ? "-mt-6" : "-mt-8"),
+        last ? cx("rounded-b-[32px]", compact ? "pb-4" : "pb-6") : compact ? "pb-9" : "pb-12",
+      )}
     >
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="text-3xl font-light leading-tight tracking-tight">{title}</h3>
-        {aside && <span className="shrink-0 pt-1 text-sm opacity-80">{aside}</span>}
+      <div className="flex items-center justify-between gap-4">
+        <h3 className={cx("min-w-0 font-light leading-tight tracking-tight", compact ? "truncate text-2xl" : "text-3xl")}>
+          {title}
+        </h3>
+        <div className="flex shrink-0 items-center gap-3">
+          {aside && <span className="text-sm opacity-80">{aside}</span>}
+          {actions}
+        </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">{children}</div>
+      {children && <div className={cx("flex flex-wrap items-center gap-2", compact ? "mt-2" : "mt-3")}>{children}</div>}
     </div>
   );
 }
 
-export function CardStack({ items }: { items: Omit<Parameters<typeof ToneCard>[0], "stacked" | "last" | "zIndex" | "tone">[] }) {
+export function CardStack({
+  items,
+  compact,
+}: {
+  items: Omit<Parameters<typeof ToneCard>[0], "stacked" | "last" | "zIndex" | "tone" | "compact">[];
+  compact?: boolean;
+}) {
   return (
     <div className="flex flex-col">
       {items.map((it, i) => (
-        <ToneCard key={i} {...it} tone={TONE_CYCLE[i % TONE_CYCLE.length]} stacked={i > 0} last={i === items.length - 1} zIndex={i + 1} />
+        <ToneCard key={i} {...it} compact={compact} tone={TONE_CYCLE[i % TONE_CYCLE.length]} stacked={i > 0} last={i === items.length - 1} zIndex={i + 1} />
       ))}
     </div>
   );
