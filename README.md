@@ -30,8 +30,9 @@ Na ordem:
 6. [`docs/etapas/04-requisitos.md`](docs/etapas/04-requisitos.md): seis histórias com critérios de aceite.
 7. [`docs/etapas/05-design-conversacional.md`](docs/etapas/05-design-conversacional.md): privacidade e texto do lembrete.
 8. [`docs/etapas/06-hipotese-ia.md`](docs/etapas/06-hipotese-ia.md): hipótese de IA, critérios de sucesso e plano de avaliação.
-9. [`docs/competencias.md`](docs/competencias.md): o que o estudo demonstra em cada papel e onde estão os limites.
-10. [`docs/evolucao.md`](docs/evolucao.md): todas as decisões, com antes, depois, motivo e fonte.
+9. [`docs/etapas/07-plano-de-validacao.md`](docs/etapas/07-plano-de-validacao.md): como testar cada hipótese e o que decidiria.
+10. [`docs/competencias.md`](docs/competencias.md): o que o estudo demonstra em cada papel e onde estão os limites.
+11. [`docs/evolucao.md`](docs/evolucao.md): todas as decisões, com antes, depois, motivo e fonte.
 
 ## Limites do estudo
 
