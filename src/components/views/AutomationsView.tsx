@@ -50,15 +50,15 @@ export default function AutomationsView({
                 <div className="flex items-center gap-2">
                   {toggleFor && (
                     <form action={toggleFor(a)}>
-                      <IconButton compact icon={a.active ? <Pause size={18} strokeWidth={1.5} /> : <Play size={18} strokeWidth={1.5} />} label={a.active ? "Pausar" : "Ativar"} />
+                      <IconButton icon={a.active ? <Pause size={20} strokeWidth={1.5} /> : <Play size={20} strokeWidth={1.5} />} label={a.active ? "Pausar" : "Ativar"} />
                     </form>
                   )}
                   {deleteFor && (
                     <form action={deleteFor(a)}>
-                      <IconButton compact icon={<Trash2 size={18} strokeWidth={1.5} />} label="Excluir" />
+                      <IconButton icon={<Trash2 size={20} strokeWidth={1.5} />} label="Excluir" />
                     </form>
                   )}
-                  <ArrowButton href={`/automations/${a.id}`} label={`Editar ${a.name}`} compact />
+                  <ArrowButton href={`/automations/${a.id}`} label={`Editar ${a.name}`} />
                 </div>
               ),
               children: (

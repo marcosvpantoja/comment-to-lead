@@ -71,17 +71,17 @@ export function Button({ variant, className, ...p }: ButtonProps) {
 }
 
 /** Botão circular escuro com seta, canto dos cartões. */
-export function ArrowButton({ href, label, compact }: { href: string; label: string; compact?: boolean }) {
+export function ArrowButton({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
       aria-label={label}
       className={cx(
         "flex shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105",
-        compact ? "h-10 w-10" : "h-11 w-11",
+        "h-11 w-11",
       )}
     >
-      <ArrowRight size={compact ? 18 : 20} strokeWidth={1.5} />
+      <ArrowRight size={20} strokeWidth={1.5} />
     </Link>
   );
 }
@@ -92,7 +92,7 @@ export function Tag({ children, className, small }: { children: ReactNode; class
     <span
       className={cx(
         "inline-flex items-center rounded-full border border-current font-light",
-        small ? "h-7 px-3 text-xs" : "h-9 px-4 text-sm",
+        small ? "h-8 px-3.5 text-[13px]" : "h-9 px-4 text-sm",
         className,
       )}
     >
@@ -102,13 +102,13 @@ export function Tag({ children, className, small }: { children: ReactNode; class
 }
 
 /** Botão circular escuro com ícone linear, igual ao ArrowButton. Para ações em formulário. */
-export function IconButton({ icon, label, compact, ...p }: ComponentProps<"button"> & { icon: ReactNode; label: string; compact?: boolean }) {
+export function IconButton({ icon, label, ...p }: ComponentProps<"button"> & { icon: ReactNode; label: string }) {
   return (
     <button
       type="submit"
       aria-label={label}
       title={label}
-      className={cx("flex shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105", compact ? "h-10 w-10" : "h-11 w-11")}
+      className={cx("flex shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105", "h-11 w-11")}
       {...p}
     >
       {icon}
@@ -201,13 +201,13 @@ export function ToneCard({
       style={{ background: t.bg, color: t.fg, zIndex }}
       className={cx(
         "relative rounded-t-[32px]",
-        compact ? "px-5 pt-4" : "px-6 pt-6",
-        stacked && (compact ? "-mt-6" : "-mt-8"),
-        last ? cx("rounded-b-[32px]", compact ? "pb-4" : "pb-6") : compact ? "pb-9" : "pb-12",
+        compact ? "px-6 pt-5" : "px-6 pt-6",
+        stacked && (compact ? "-mt-7" : "-mt-8"),
+        last ? cx("rounded-b-[32px]", compact ? "pb-5" : "pb-6") : compact ? "pb-11" : "pb-12",
       )}
     >
       <div className="flex items-center justify-between gap-4">
-        <h3 className={cx("min-w-0 font-light leading-tight tracking-tight", compact ? "truncate text-2xl" : "text-3xl")}>
+        <h3 className={cx("min-w-0 font-light leading-tight tracking-tight", compact ? "truncate text-[26px]" : "text-3xl")}>
           {title}
         </h3>
         <div className="flex shrink-0 items-center gap-3">
@@ -215,7 +215,7 @@ export function ToneCard({
           {actions}
         </div>
       </div>
-      {children && <div className={cx("flex flex-wrap items-center gap-2", compact ? "mt-2" : "mt-3")}>{children}</div>}
+      {children && <div className={cx("flex flex-wrap items-center gap-2", compact ? "mt-3" : "mt-3")}>{children}</div>}
     </div>
   );
 }
