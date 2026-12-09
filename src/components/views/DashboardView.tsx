@@ -138,6 +138,9 @@ export default function DashboardView({
   preset, customMonth, customYear, periodLabel, breakdownDescription,
   stats, messages, leadsBreakdown, topFunnels, leadJourney,
 }: DashboardViewProps) {
+  // Blocos sem dado no período não aparecem: um gráfico zerado só ocupa espaço.
+  const hasMessages = messages.some((d) => d.value > 0);
+  const hasLeads = leadsBreakdown.some((d) => d.value > 0);
   return (
     <>
       <header className="mb-8">
@@ -224,6 +227,7 @@ export default function DashboardView({
         />
       </Card>
 
+      {leadJourney.rows.length > 0 && (
       <CollapsibleCard
         title="Jornada dos leads"
         description={
@@ -233,9 +237,6 @@ export default function DashboardView({
         }
         defaultOpen={false}
       >
-        {leadJourney.rows.length === 0 ? (
-          <p className="text-sm text-foreground/50">Nenhum contato capturado via automação no período.</p>
-        ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs font-normal text-foreground/50">
@@ -270,25 +271,29 @@ export default function DashboardView({
               </tbody>
             </table>
           </div>
-        )}
       </CollapsibleCard>
+      )}
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card title="Mensagens enviadas" description={breakdownDescription}>
-          <BarChart data={messages} />
-        </Card>
-        <Card title="Leads capturados" description={breakdownDescription}>
-          <BarChart data={leadsBreakdown} />
-        </Card>
-      </div>
+      {(hasMessages || hasLeads) && (
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {hasMessages && (
+            <Card title="Mensagens enviadas" description={breakdownDescription}>
+              <BarChart data={messages} />
+            </Card>
+          )}
+          {hasLeads && (
+            <Card title="Leads capturados" description={breakdownDescription}>
+              <BarChart data={leadsBreakdown} />
+            </Card>
+          )}
+        </div>
+      )}
 
-      <Card title="Formulários com mais leads" description={`Top 5 — ${periodLabel}`}>
-        {topFunnels.length === 0 ? (
-          <p className="text-sm text-foreground/50">Nenhum lead capturado no período.</p>
-        ) : (
+      {topFunnels.length > 0 && (
+        <Card title="Formulários com mais leads" description={`Top 5 — ${periodLabel}`}>
           <RankBars data={topFunnels.map((f) => ({ label: f.name, value: f.value }))} />
-        )}
-      </Card>
+        </Card>
+      )}
     </>
   );
 }

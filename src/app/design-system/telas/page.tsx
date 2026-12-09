@@ -25,9 +25,9 @@ const automations = [
 ] as unknown as Automation[];
 const stats = { a: { comments: 420, clicks: 138 }, b: { comments: 96, clicks: 31 }, c: { comments: 0, clicks: 0 } };
 
-export default async function Telas({ searchParams }: { searchParams: Promise<{ tela?: string }> }) {
+export default async function Telas({ searchParams }: { searchParams: Promise<{ tela?: string; vazio?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();
-  const { tela } = await searchParams;
+  const { tela, vazio } = await searchParams;
   async function noop() {
     "use server";
   }
@@ -58,9 +58,9 @@ export default async function Telas({ searchParams }: { searchParams: Promise<{ 
           periodLabel="essa semana"
           breakdownDescription="Essa semana, por dia"
           stats={{ automationsActive: 3, automationsTotal: 4, formsActive: 2, formsTotal: 3, commentsAnswered: 516, clicks: 169, leadsViaForms: 41, conversionRate: 33, contactsViaAutomations: 516, capturePageVisits: 88 } as never}
-          messages={["seg","ter","qua","qui","sex","sáb","dom"].map((label, i) => ({ label, value: [40, 62, 31, 80, 54, 12, 20][i] })) as never}
-          leadsBreakdown={["seg","ter","qua","qui","sex","sáb","dom"].map((label, i) => ({ label, value: [5, 9, 3, 12, 8, 1, 3][i] })) as never}
-          topFunnels={[{ name: "Guia de IA", value: 28 }, { name: "Checklist", value: 9 }, { name: "Planilha", value: 4 }] as never}
+          messages={["seg","ter","qua","qui","sex","sáb","dom"].map((label, i) => ({ label, value: vazio ? 0 : [40, 62, 31, 80, 54, 12, 20][i] })) as never}
+          leadsBreakdown={["seg","ter","qua","qui","sex","sáb","dom"].map((label, i) => ({ label, value: vazio ? 0 : [5, 9, 3, 12, 8, 1, 3][i] })) as never}
+          topFunnels={(vazio ? [] : [{ name: "Guia de IA", value: 28 }, { name: "Checklist", value: 9 }, { name: "Planilha", value: 4 }]) as never}
           leadJourney={{ total: 0, rows: [] } as never}
         />
       ) : tela === "automacoes" ? (
