@@ -22,7 +22,7 @@ export default function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className="flex shrink-0 items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground/70 transition-colors hover:bg-foreground/5"
+      className="flex h-9 shrink-0 items-center gap-2 rounded-full bg-field px-4 text-sm font-light transition-colors hover:bg-border"
     >
       <CopyIcon />
       {copied ? "Copiado!" : label}

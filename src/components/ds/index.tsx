@@ -191,20 +191,29 @@ export function CardStack({ items }: { items: Omit<Parameters<typeof ToneCard>[0
 }
 
 /* ---------- Navegação flutuante escura ---------- */
-export function NavBar({ items }: { items: { href: string; label: string; icon: ReactNode; active?: boolean }[] }) {
+export function NavBar({
+  items,
+}: {
+  items: { href?: string; label: string; icon: ReactNode; active?: boolean; action?: () => void | Promise<void> }[];
+}) {
   return (
     <nav className="fixed inset-x-0 bottom-4 z-50 mx-auto flex w-[min(92vw,28rem)] items-center justify-between rounded-full bg-ink px-4 py-3 text-white shadow-none">
-      {items.map((i) => (
-        <Link
-          key={i.href}
-          href={i.href}
-          aria-current={i.active ? "page" : undefined}
-          className={cx("flex min-w-14 flex-col items-center gap-1 text-[11px] font-light", i.active ? "text-white" : "text-white/50 hover:text-white/80")}
-        >
-          {i.icon}
-          {i.label}
-        </Link>
-      ))}
+      {items.map((i) => {
+        const cls = cx("flex min-w-14 flex-col items-center gap-1 text-[11px] font-light", i.active ? "text-white" : "text-white/50 hover:text-white/80");
+        if (i.action) {
+          return (
+            <form key={i.label} action={i.action}>
+              <button type="submit" className={cls}>{i.icon}{i.label}</button>
+            </form>
+          );
+        }
+        return (
+          <Link key={i.label} href={i.href ?? "#"} aria-current={i.active ? "page" : undefined} className={cls}>
+            {i.icon}
+            {i.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

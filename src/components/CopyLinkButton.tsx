@@ -17,7 +17,7 @@ export default function CopyLinkButton({ slug }: { slug: string }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="flex shrink-0 items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground/70 transition-colors hover:bg-foreground/5"
+      className="flex h-9 shrink-0 items-center gap-2 rounded-full border border-current px-4 text-sm font-light transition-opacity hover:opacity-70"
     >
       <CopyIcon />
       {copied ? "Copiado!" : "Copiar link"}
