@@ -44,3 +44,6 @@ next-env.d.ts
 
 # clasp (Apps Script): identifica o script do usuário
 .clasp.json
+
+# CLI do Supabase
+supabase/.temp/

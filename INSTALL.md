@@ -20,7 +20,7 @@ Cada pessoa instala a própria cópia: o código vem do GitHub, o banco é um pr
 
 Quem instala é o agente. A pessoa **não copia chaves, não cria projetos e não cola valores**: o agente cria cada recurso, lê as chaves e grava no `.env.local` e na Vercel por conta própria. A pessoa só faz o que ninguém mais pode fazer: entrar nas contas, passar por segundo fator ou captcha, aprovar permissões e decidir.
 
-> **Verificação.** Este roteiro foi escrito a partir de um teste real em que um agente, só com este repositório, pediu à pessoa que fizesse tudo à mão. As chamadas de API e de navegador abaixo **não foram executadas de ponta a ponta**; estão pela documentação de cada serviço. Onde algo falhar, o agente para e relata a saída exata.
+> **Verificação.** Este roteiro foi revisado depois de uma instalação real, de ponta a ponta (código, Supabase, Vercel, agendador, webhook, planilha e Instagram conectado, com `npm run check` em `Tudo certo.`). As correções dessa instalação estão incorporadas abaixo. Os nomes de menu da Meta e do Google mudam: confira na tela e, onde algo falhar, pare e relate a saída exata.
 
 ### Regras
 
@@ -31,12 +31,22 @@ Quem instala é o agente. A pessoa **não copia chaves, não cria projetos e nã
 5. **Nada de contas existentes sem aviso.** Antes de criar um projeto, listar os existentes e confirmar com a pessoa o nome do novo.
 6. **Nunca criar repositório, fork ou conta no GitHub** (nem em nome da pessoa), a menos que ela peça. A publicação sai da pasta local ou, se a pessoa já for dona do repositório, do repositório que já existe.
 7. **Parar e relatar** quando um passo falhar ou o resultado esperado não ocorrer. Não improvisar.
+8. **Segredos também não vão para a saída dos comandos.** Filtros mal escritos (`grep`, `jq`, `cat`) já imprimiram a chave secreta do app da Meta na sessão. Ao ler uma chave, grave-a direto no destino (`.env.local`, `vercel env add` com a entrada padrão) sem exibi-la, e não deixe rascunhos com segredos em arquivos soltos. Se uma chave aparecer na tela, avise a pessoa e redefina-a.
+9. **Nunca reaproveitar o app, o projeto ou o webhook de um sistema anterior**, nem trocar o webhook ou a URI de redirecionamento que ele usa. Isso desliga o sistema que a pessoa já tem. Se o único app da Meta disponível for o antigo, **pare e pergunte**.
+10. **Ler o endereço real, não supor.** Nomes de projeto não garantem o domínio: `*.vercel.app` curtos já estão tomados e a Vercel acrescenta um sufixo. Leia o domínio de produção do projeto (`vercel project inspect` ou o MCP) antes de montar `INSTAGRAM_REDIRECT_URI`, o `cron.sql` e o webhook.
+11. **Combine o nome do projeto antes de criar** e use exatamente o combinado, no Supabase e na Vercel.
 
 ### Como publicar
 
 **Sem GitHub.** O agente publica a pasta baixada com `vercel link` e `vercel deploy --prod` (ou pelo MCP da Vercel) e cadastra as variáveis com `vercel env add` (ou pelo MCP). Ele **não pergunta** sobre GitHub e **não cria** repositório nem fork.
 
 Para atualizar depois: `git pull` e `vercel deploy --prod`.
+
+**A Vercel pode bloquear o deploy pelo autor do commit.** Se o e-mail do último commit for um `noreply` de alguém que não é a conta da Vercel, a publicação sai como `BLOCKED`. Contornos: conectar o GitHub da pessoa à Vercel (*Settings > Authentication*), ou publicar de uma cópia sem a pasta `.git`.
+
+**`vercel link` grava `VERCEL_OIDC_TOKEN` no `.env.local`.** Não cadastre essa variável na Vercel ao copiar as demais.
+
+**Cadastro de variáveis sem expor segredo.** O MCP da Vercel não lê arquivos locais, então use a linha de comando com entrada padrão: `printf '%s' "$VALOR" | vercel env add NOME production`. Isso exige que a pessoa já tenha entrado na CLI. **Antes**, cheque a sessão com limite de tempo (`timeout 15 vercel whoami`): a CLI fica parada esperando login, sem avisar.
 
 **Se a pessoa já é dona do repositório** (o `git remote get-url origin` aponta para a conta dela, como no caso do autor do projeto), o agente **usa esse repositório existente**: liga a Vercel a ele, e cada `git push` republica sozinho. Nunca cria outro repositório nem fork. Ele confirma com a pessoa qual dos dois caminhos prefere: ligar a Vercel ao repositório existente, ou publicar da pasta local.
 
@@ -58,7 +68,7 @@ Para atualizar depois: `git pull` e `vercel deploy --prod`.
 | 1 | Clona o repositório, roda `npm install` e `npm run setup` | Linha de comando | `.env.local` criado, segredos gerados |
 | 2 | **Supabase:** lista as organizações e os projetos, confirma o nome com a pessoa, cria o projeto (plano gratuito, senha do banco gerada por ele), espera ficar ativo, lê a URL e a chave service role e grava no `.env.local` | API do Supabase ou MCP; navegador se não houver | `npm run check` mostra `ok` em "Supabase (API)" |
 | 3 | **Banco:** obtém a string de conexão (preferindo o *Session pooler* se não houver IPv6), grava `SUPABASE_DB_URL`, roda `npm run migrate` | API para a string; linha de comando para o esquema | `Schema aplicado com sucesso.` |
-| 4 | **Vercel:** cria o projeto a partir da pasta local, cadastra todas as variáveis do `.env.local` e publica | MCP ou CLI da Vercel; navegador se não houver | `/login` abre no endereço publicado |
+| 4 | **Vercel:** cria o projeto a partir da pasta local, cadastra todas as variáveis do `.env.local` (menos `VERCEL_OIDC_TOKEN`) e publica. Lê o **domínio real** do projeto | MCP ou CLI da Vercel; navegador se não houver | `/login` abre no endereço publicado |
 | 5 | Grava `INSTAGRAM_REDIRECT_URI`, `CAPTURE_SITE_URL` e `CONTACT_EMAIL` com o endereço publicado, atualiza a Vercel e publica de novo | Mesmo caminho do passo 4 | Variáveis presentes no app |
 | 6 | **Agendador:** monta o `supabase/cron.sql` com o endereço e o `CRON_SECRET` e roda no banco | SQL pela API do Supabase ou `psql` | Dois agendamentos criados (`npm run check` confere) |
 | 7 | **Meta:** ver a seção abaixo | Navegador, com a pessoa acompanhando | Webhook validado e Instagram conectado |
@@ -71,9 +81,13 @@ Para atualizar depois: `git pull` e `vercel deploy --prod`.
 
 A Meta pode tratar acesso automatizado ao console como atividade suspeita, e uma restrição na conta é difícil de reverter. Por isso:
 
+- **Pare antes de criar app novo se a pessoa tiver um portfólio empresarial.** Um app novo só oferece o "login unificado", que exige portfólio, e o "Login do Facebook" é obsoleto e pede permissões que o código não usa. O produto **Login do Instagram** só aparece em apps antigos. Se ao conectar a Meta responder "Sua conta está restrita agora", **pare e relate**: não tente de novo nem por outro caminho.
 - **Pergunte antes** se a pessoa prefere que o agente conduza o console da Meta por navegador, **visível e em ritmo humano** (sem ações em rajada), ou que ela mesma o faça seguindo a tabela 5.1 a 5.7 mais abaixo. Respeite a escolha.
 - **Nunca** automatizar a criação de contas ou a verificação de identidade na Meta.
 - Se a Meta pedir verificação adicional, **parar** e entregar à pessoa.
+- **Termos da Plataforma:** o botão "Criar aplicativo" aceita os Termos em nome da pessoa. Peça que ela o clique.
+- **Chave secreta:** no app do Instagram, "Mostrar" vira "Redefinir" e gera uma chave nova. Se ela foi redefinida, grave a nova no `.env.local` e na Vercel e publique de novo.
+- **Login e conexão do Instagram:** o agente pode levar o navegador até a tela de consentimento; a pessoa só digita a senha e aprova.
 
 ### Quando o agente não tem navegador nem MCP
 
@@ -185,7 +199,7 @@ curl "https://seu-app.vercel.app/api/webhook?hub.mode=subscribe&hub.verify_token
 
 Deve responder `ok123`. Qualquer outra resposta indica `META_WEBHOOK_VERIFY_TOKEN` diferente entre o `.env.local` e a Vercel, ou publicação desatualizada.
 
-**Dúvida a confirmar:** se o app em modo de desenvolvimento atende contas sem papel no app, ou se isso exige a revisão da Meta. O guia assume uso na sua própria conta.
+**Dúvida a confirmar:** se o app em modo de desenvolvimento atende contas sem papel no app, ou se isso exige a revisão da Meta. **Ainda não foi testado**: o guia assume uso na sua própria conta, com a conta como testadora ou administradora.
 
 ### 6. Conectar o Instagram
 
@@ -218,9 +232,14 @@ O comando confere Node, variáveis, API e banco do Supabase, tabelas, extensões
 | `npm run migrate` não conecta | Conexão direta do Supabase sem IPv6 | Usar o *Session pooler* em `SUPABASE_DB_URL` |
 | `supabaseUrl is required` em produção | Variáveis não cadastradas na Vercel, ou publicação anterior às variáveis | Cadastrar e publicar de novo |
 | Webhook não valida na Meta | `META_WEBHOOK_VERIFY_TOKEN` diferente nos dois lados | Igualar e publicar de novo |
+| Deploy `BLOCKED` na Vercel | E-mail `noreply` do autor do commit | Conectar o GitHub à Vercel ou publicar de uma cópia sem `.git` |
 | Lembretes não saem | `cron.sql` não foi rodado, ou `<APP_URL>` e `<CRON_SECRET>` errados | `npm run check` mostra os agendamentos |
 | "Conexão com o Instagram caiu" | Token revogado pela Meta ou expirado | Reconectar pelo Dashboard |
 | Login recusa a senha | `ADMIN_PASSWORD` da Vercel diferente do `.env.local` | Igualar e publicar de novo |
+
+## Resto de instalação para limpar
+
+Ao terminar, o agente remove ou ignora: `supabase/.temp/`, rascunhos com senha do banco ou URL do script, deploys antigos do Apps Script, a linha de teste na planilha e a aba vazia `Página1`. `.vercel/` e `.clasp.json` já são ignorados pelo Git.
 
 ## Limites conhecidos
 

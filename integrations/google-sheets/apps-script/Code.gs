@@ -10,7 +10,7 @@
 
 var SHEET_NAME = "Leads";
 // Versão do script. O npm run check mostra a publicada; mude ao alterar o código.
-var VERSION = "1.0.0";
+var VERSION = "1.0.1";
 
 // Coluna da planilha -> campo enviado pelo sistema. A ordem define as colunas.
 var COLUMNS = [
@@ -64,6 +64,12 @@ function upsertLead_(sheet, payload) {
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, width).setValues([COLUMNS.map(function (c) { return c[0]; })]);
   }
+  // Texto puro nestas colunas: sem isso o Sheets converte IDs longos em notação
+  // científica (e o upsert por lead_id deixa de casar) e tira o "+" do WhatsApp.
+  ["lead_id", "WhatsApp", "Instagram"].forEach(function (name) {
+    var col = COLUMNS.map(function (c) { return c[0]; }).indexOf(name) + 1;
+    sheet.getRange(1, col, Math.max(sheet.getMaxRows(), 2), 1).setNumberFormat("@");
+  });
 
   var last = sheet.getLastRow();
   var ids = last > 1 ? sheet.getRange(2, 1, last - 1, 1).getValues() : [];

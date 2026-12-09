@@ -34,7 +34,7 @@ Rode da raiz do repositório.
 **Lead de teste:**
 
 ```bash
-curl -sL -X POST "<URL>" -H "Content-Type: application/json" \
+curl -sL "<URL>" -H "Content-Type: application/json" \
   -d '{"lead_id":"teste-instalacao","fase":"Formulário","nome":"Teste","origem":"instalacao"}'
 ```
 
@@ -45,6 +45,10 @@ Deve responder `{"ok":true}`.
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
 | `User has not enabled the Apps Script API` | Passo 1 não feito | O usuário ativa a API e o agente repete o passo 3 |
+| `clasp login` bloqueado pelo Google | O Google recusa login em navegador automatizado | A pessoa faz o login no **navegador dela**; o agente só espera |
+| `clasp create` falha por "API não ativada" | A API do Apps Script está desligada | A pessoa a ativa em script.google.com/home/usersettings; depois repetir |
+| O primeiro deploy sai inútil, sem `webapp` | `clasp create` **sobrescreve** o `appsscript.json` (remove `webapp` e escopos) | Antes do `push`, rodar `git checkout integrations/google-sheets/apps-script/appsscript.json` |
+| `curl -X POST` devolve HTML | O Apps Script responde com redirecionamento | Usar `curl -sL -d '...'` (sem `-X POST`), que segue o redirecionamento como POST |
 | `clasp create` falha por permissão | `login` feito com outra conta | `npx @google/clasp logout` e repetir o passo 2 |
 | A URL pede login do Google | Publicação sem acesso "Qualquer pessoa" | Conferir `webapp.access` em `appsscript.json` e repetir `push` e `deploy` |
 | A URL responde HTML de erro | Falta autorizar o script | Repetir o passo 6 |
