@@ -29,7 +29,7 @@ Quem instala é o agente. A pessoa **não copia chaves, não cria projetos e nã
 3. **Segredos nunca passam pelo chat.** O agente lê as chaves na origem e as grava em `.env.local` e na Vercel. Em resumos, diz só "preenchida". Nunca pede à pessoa que cole uma chave.
 4. **Só no que é novo.** Criar projeto, app e planilha novos. Nunca aplicar o esquema ou o `cron.sql` em um banco que a pessoa não indicou, e **nunca no banco de um sistema anterior**: o esquema altera tabelas.
 5. **Nada de contas existentes sem aviso.** Antes de criar um projeto, listar os existentes e confirmar com a pessoa o nome do novo.
-6. **Nunca criar repositório, fork ou conta no GitHub** (nem em nome da pessoa), a menos que ela peça. A publicação sai da pasta local.
+6. **Nunca criar repositório, fork ou conta no GitHub** (nem em nome da pessoa), a menos que ela peça. A publicação sai da pasta local ou, se a pessoa já for dona do repositório, do repositório que já existe.
 7. **Parar e relatar** quando um passo falhar ou o resultado esperado não ocorrer. Não improvisar.
 
 ### Como publicar
@@ -38,7 +38,9 @@ Quem instala é o agente. A pessoa **não copia chaves, não cria projetos e nã
 
 Para atualizar depois: `git pull` e `vercel deploy --prod`.
 
-*Quem quiser atualização automática pode, por conta própria, fazer um fork e ligar a Vercel a ele. Isso é decisão da pessoa; o agente só ajuda se ela pedir.*
+**Se a pessoa já é dona do repositório** (o `git remote get-url origin` aponta para a conta dela, como no caso do autor do projeto), o agente **usa esse repositório existente**: liga a Vercel a ele, e cada `git push` republica sozinho. Nunca cria outro repositório nem fork. Ele confirma com a pessoa qual dos dois caminhos prefere: ligar a Vercel ao repositório existente, ou publicar da pasta local.
+
+*Quem não é dono e quiser atualização automática pode, por conta própria, fazer um fork. Isso é decisão da pessoa; o agente só ajuda se ela pedir.*
 
 ### O que a pessoa faz (e só isso)
 
