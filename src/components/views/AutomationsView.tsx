@@ -1,11 +1,9 @@
 import Link from "next/link";
 import type { Automation } from "@/lib/types";
-import { ArrowButton, Body, buttonClass, CardStack, H1, Surface, Tag } from "@/components/ds";
+import { ArrowButton, Body, buttonClass, CardStack, EmojiButton, H1, Surface, Tag } from "@/components/ds";
 
 type Action = () => void | Promise<void>;
 export type AutomationStats = Record<string, { comments: number; clicks: number }>;
-
-const linkAction = "rounded-full px-3 py-2 text-sm underline-offset-4 hover:underline";
 
 export default function AutomationsView({
   automations,
@@ -49,24 +47,28 @@ export default function AutomationsView({
               aside: a.active ? "ativa" : "pausada",
               children: (
                 <>
-                  {a.trigger_comment && <Tag>Comentário</Tag>}
-                  {a.trigger_story_reply && <Tag>Story</Tag>}
-                  {a.trigger_dm && <Tag>DM</Tag>}
-                  {a.keywords.slice(0, 3).map((k) => <Tag key={k}>{k}</Tag>)}
-                  <Tag>{st.comments} comentários</Tag>
-                  <Tag>{st.clicks} cliques</Tag>
-                  {rate !== null && <Tag>{rate}% de clique</Tag>}
-                  {toggleFor && (
-                    <form action={toggleFor(a)}>
-                      <button type="submit" className={linkAction}>{a.active ? "Pausar" : "Ativar"}</button>
-                    </form>
-                  )}
-                  {deleteFor && (
-                    <form action={deleteFor(a)}>
-                      <button type="submit" className={linkAction}>Excluir</button>
-                    </form>
-                  )}
-                  <span className="ml-auto"><ArrowButton href={`/automations/${a.id}`} label={`Editar ${a.name}`} /></span>
+                  <div className="mb-4 mt-1 flex basis-full flex-wrap gap-1.5">
+                    {a.trigger_comment && <Tag small>Comentário</Tag>}
+                    {a.trigger_story_reply && <Tag small>Story</Tag>}
+                    {a.trigger_dm && <Tag small>DM</Tag>}
+                    {a.keywords.slice(0, 3).map((k) => <Tag small key={k}>{k}</Tag>)}
+                    <Tag small>{st.comments} comentários</Tag>
+                    <Tag small>{st.clicks} cliques</Tag>
+                    {rate !== null && <Tag small>{rate}% de clique</Tag>}
+                  </div>
+                  <div className="ml-auto flex items-center gap-2">
+                    {toggleFor && (
+                      <form action={toggleFor(a)}>
+                        <EmojiButton emoji={a.active ? "⏸️" : "▶️"} label={a.active ? "Pausar" : "Ativar"} />
+                      </form>
+                    )}
+                    {deleteFor && (
+                      <form action={deleteFor(a)}>
+                        <EmojiButton emoji="🗑️" label="Excluir" />
+                      </form>
+                    )}
+                    <ArrowButton href={`/automations/${a.id}`} label={`Editar ${a.name}`} />
+                  </div>
                 </>
               ),
             };

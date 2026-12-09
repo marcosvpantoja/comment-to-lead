@@ -83,11 +83,32 @@ export function ArrowButton({ href, label }: { href: string; label: string }) {
 }
 
 /* ---------- Pílula com contorno ---------- */
-export function Tag({ children, className }: { children: ReactNode; className?: string }) {
+export function Tag({ children, className, small }: { children: ReactNode; className?: string; small?: boolean }) {
   return (
-    <span className={cx("inline-flex h-9 items-center rounded-full border border-current px-4 text-sm font-light", className)}>
+    <span
+      className={cx(
+        "inline-flex items-center rounded-full border border-current font-light",
+        small ? "h-7 px-3 text-xs" : "h-9 px-4 text-sm",
+        className,
+      )}
+    >
       {children}
     </span>
+  );
+}
+
+/** Botão circular só com emoji, na cor do cartão. */
+export function EmojiButton({ emoji, label, ...p }: ComponentProps<"button"> & { emoji: string; label: string }) {
+  return (
+    <button
+      type="submit"
+      aria-label={label}
+      title={label}
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-current text-lg leading-none transition-opacity hover:opacity-60"
+      {...p}
+    >
+      <span aria-hidden="true">{emoji}</span>
+    </button>
   );
 }
 
