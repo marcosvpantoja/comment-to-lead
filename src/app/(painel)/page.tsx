@@ -8,7 +8,6 @@ import {
   type DashboardRangePreset,
 } from "@/app/actions/dashboard";
 import { getConfig, getIgConnectionStatus } from "@/app/actions/config";
-import AppShell from "@/components/AppShell";
 import DashboardView from "@/components/views/DashboardView";
 
 export const dynamic = "force-dynamic";
@@ -90,7 +89,7 @@ export default async function DashboardPage({
   const wasConnectedBefore = Boolean(config?.access_token);
 
   return (
-    <AppShell>
+    <>
       <DashboardView
         conectado={conectado}
         erro={erro}
@@ -110,6 +109,6 @@ export default async function DashboardPage({
         topFunnels={topFunnels}
         leadJourney={leadJourney}
       />
-    </AppShell>
+    </>
   );
 }

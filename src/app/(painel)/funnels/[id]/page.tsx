@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { getFunnel, getFunnelLeads, updateFunnel } from "@/app/actions/funnels";
-import AppShell from "@/components/AppShell";
 import FunnelForm from "@/components/FunnelForm";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import { Section } from "@/components/form-ui";
@@ -18,7 +17,7 @@ export default async function EditFunnelPage({
   const action = updateFunnel.bind(null, id);
 
   return (
-    <AppShell>
+    <>
       <header className="mb-8">
         <h1 className="text-5xl font-light leading-[1.05] tracking-tight">Editar formulário</h1>
         <p className="mt-2 text-base font-light text-foreground/60">{funnel.name}</p>
@@ -73,6 +72,6 @@ export default async function EditFunnelPage({
           )}
         </Section>
       </div>
-    </AppShell>
+    </>
   );
 }

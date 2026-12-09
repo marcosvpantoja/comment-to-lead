@@ -102,19 +102,7 @@ export function Tag({ children, className, small }: { children: ReactNode; class
 }
 
 /** Botão circular escuro com ícone linear, igual ao ArrowButton. Para ações em formulário. */
-export function IconButton({ icon, label, ...p }: ComponentProps<"button"> & { icon: ReactNode; label: string }) {
-  return (
-    <button
-      type="submit"
-      aria-label={label}
-      title={label}
-      className={cx("flex shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform hover:scale-105", "h-11 w-11")}
-      {...p}
-    >
-      {icon}
-    </button>
-  );
-}
+export { IconButton } from "./IconButton";
 
 /* ---------- Abas em pílula (Learn new words | Review words) ---------- */
 export function Segmented({ items, active }: { items: string[]; active: string }) {

@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BarChart3, LayoutGrid, FileText, LogOut, Menu, X } from "lucide-react";
 import { logout } from "@/app/actions/session";
 import Logo from "@/components/Logo";
 import { navItemClass } from "@/components/ds";
+import { Spinner } from "@/components/Spinner";
 
 /** Mesma organização do sistema anterior: barra lateral (gaveta no celular),
  * Dashboard, Automações e Formulários, e Sair no rodapé. Só o visual mudou. */
@@ -14,6 +15,15 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMobile = () => setMobileOpen(false);
+  // Resposta imediata ao toque: marca o destino como "carregando" até a rota trocar.
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  useEffect(() => setPendingHref(null), [pathname]);
+  const go = (href: string, e: React.MouseEvent) => {
+    closeMobile();
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    const current = href === "/" ? pathname === "/" : pathname.startsWith(href);
+    if (!current) setPendingHref(href);
+  };
 
   const links = [
     { href: "/", label: "Dashboard", icon: <BarChart3 size={20} strokeWidth={1.5} />, active: pathname === "/" },
@@ -60,8 +70,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
           <nav className="flex flex-col gap-1" aria-label="Principal">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={closeMobile} aria-current={l.active ? "page" : undefined} className={navItemClass(l.active)}>
-                {l.icon}
+              <Link key={l.href} href={l.href} onClick={(e) => go(l.href, e)} aria-current={l.active ? "page" : undefined} aria-busy={pendingHref === l.href} className={navItemClass(pendingHref ? pendingHref === l.href : l.active)}>
+                {pendingHref === l.href ? <Spinner size={20} /> : l.icon}
                 {l.label}
               </Link>
             ))}
@@ -76,7 +86,8 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </form>
       </aside>
 
-      <main className="min-w-0 flex-1">
+      <main className={`min-w-0 flex-1 transition-opacity duration-150 ${pendingHref ? "opacity-60" : ""}`} aria-busy={pendingHref !== null}>
+        {pendingHref && <div className="fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-brand/20"><div className="h-full w-1/3 animate-[slide_1s_ease-in-out_infinite] bg-brand" /></div>}
         <div className="mx-auto max-w-5xl px-4 pb-32 pt-6 sm:px-6 md:px-8 md:pb-40 md:pt-10">{children}</div>
       </main>
     </div>
