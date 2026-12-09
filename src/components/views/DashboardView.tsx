@@ -7,6 +7,7 @@ import type {
   getTopFunnels,
   getLeadJourney,
 } from "@/app/actions/dashboard";
+import SelectField from "@/components/SelectField";
 import FlashNotice from "@/components/FlashNotice";
 import StatTile from "@/components/StatTile";
 import CollapsibleCard from "@/components/CollapsibleCard";
@@ -100,28 +101,18 @@ function RangeFilter({
           }`}
         >
           <input type="hidden" name="range" value="custom" />
-          <select
+          <SelectField
             name="month"
-            defaultValue={customMonth}
-            className="rounded-full bg-transparent px-2 py-1.5 text-sm outline-none"
-          >
-            {SHORT_MONTHS.map((m, i) => (
-              <option key={m} value={i + 1} className="bg-surface text-foreground">
-                {m}
-              </option>
-            ))}
-          </select>
-          <select
+            compact
+            defaultValue={String(customMonth)}
+            options={SHORT_MONTHS.map((m, i) => ({ value: String(i + 1), label: m }))}
+          />
+          <SelectField
             name="year"
-            defaultValue={customYear}
-            className="rounded-full bg-transparent px-2 py-1.5 text-sm outline-none"
-          >
-            {years.map((y) => (
-              <option key={y} value={y} className="bg-surface text-foreground">
-                {y}
-              </option>
-            ))}
-          </select>
+            compact
+            defaultValue={String(customYear)}
+            options={years.map((y) => ({ value: String(y), label: String(y) }))}
+          />
           <button
             type="submit"
             className="whitespace-nowrap rounded-full bg-surface px-4 py-1.5 text-sm font-normal text-ink transition-colors hover:bg-border"

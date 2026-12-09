@@ -76,7 +76,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </form>
       </aside>
 
-      <main className="min-h-0 min-w-0 flex-1 overflow-y-auto">
+      <main className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
         <div className="mx-auto max-w-5xl px-4 pb-32 pt-6 sm:px-6 md:px-8 md:pb-40 md:pt-10">{children}</div>
       </main>
     </div>

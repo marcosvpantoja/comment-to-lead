@@ -4,6 +4,7 @@ import { CommentIcon, DmIcon, StoryIcon } from "@/components/icons";
 import AiAssistButton from "@/components/AiAssistButton";
 import FollowGateTextField from "@/components/FollowGateTextField";
 import MediaPicker from "@/components/MediaPicker";
+import SelectField from "@/components/SelectField";
 import SubmitButton from "@/components/SubmitButton";
 import RemindersEditor, { type ReminderDraft } from "@/components/RemindersEditor";
 import { Section, Toggle, inputClass, labelClass } from "@/components/form-ui";
@@ -106,15 +107,15 @@ export default function AutomationForm({
         </label>
         <label className="flex flex-col gap-1.5">
           <span className={labelClass}>Tipo de match</span>
-          <select
+          <SelectField
             name="match_type"
             defaultValue={a?.match_type ?? "contains"}
-            className={inputClass}
-          >
-            <option value="contains">Contém a palavra</option>
-            <option value="exact">Exatamente a palavra</option>
-            <option value="any">Qualquer comentário/mensagem</option>
-          </select>
+            options={[
+              { value: "contains", label: "Contém a palavra" },
+              { value: "exact", label: "Exatamente a palavra" },
+              { value: "any", label: "Qualquer comentário/mensagem" },
+            ]}
+          />
         </label>
       </Section>
 
