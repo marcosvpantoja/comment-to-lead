@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import { Home, LayoutGrid, FileText, LogOut } from "lucide-react";
+import Logo, { LogoMark } from "@/components/Logo";
+import { navItemClass } from "@/components/ds";
 import {
   ArrowButton, Body, Bubble, Button, CardStack, Caption, Field, FlowNode, H1, H2, H3,
-  NavBar, Progress, SearchField, Segmented, SectionHeader, Surface, Tag, TONE, type Tone,
+  Progress, SearchField, Segmented, SectionHeader, Surface, Tag, TONE, type Tone,
 } from "@/components/ds";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ const PALETTE: { name: string; hex: string; tone: Tone | "field" }[] = [
 export default function DesignSystemPage() {
   if (process.env.NODE_ENV === "production") notFound();
   return (
-    <main className="mx-auto max-w-5xl px-4 pb-32 pt-10 sm:px-6">
+    <main className="mx-auto max-w-5xl px-4 pb-24 pt-10 sm:px-6">
       <H1>Design system</H1>
       <Body className="mt-3 max-w-xl text-foreground/60">
         Vitrine dos componentes do comment-to-lead, no estilo da referência. Regras em docs/design/design-system.md.
@@ -47,6 +48,16 @@ export default function DesignSystemPage() {
       </section>
 
       <section className="mt-16">
+        <SectionHeader index="B2" subject="Logo" about="Balão de comentário com um ponto pequeno que vira um ponto maior: do comentário ao lead. Azul e lima, sem texto dentro." />
+        <div className="flex flex-wrap items-center gap-8">
+          <Logo href="/design-system" size={48} />
+          <LogoMark size={96} />
+          <LogoMark size={32} />
+          <LogoMark size={16} />
+        </div>
+      </section>
+
+      <section className="mt-16">
         <SectionHeader index="C" subject="Botões e etiquetas" />
         <div className="flex flex-wrap items-center gap-3">
           <Button>Principal</Button>
@@ -58,6 +69,11 @@ export default function DesignSystemPage() {
           <Tag>26 leads</Tag>
         </div>
         <div className="mt-4"><Segmented items={["Aprender", "Revisar"]} active="Aprender" /></div>
+        <div className="mt-6 flex max-w-xs flex-col gap-1">
+          <span className={navItemClass(true)}>Painel</span>
+          <span className={navItemClass()}>Automações</span>
+          <span className={navItemClass()}>Formulários</span>
+        </div>
       </section>
 
       <section className="mt-16">
@@ -112,14 +128,6 @@ export default function DesignSystemPage() {
         </div>
       </section>
 
-      <NavBar
-        items={[
-          { href: "/design-system", label: "Painel", icon: <Home size={22} strokeWidth={1.5} />, active: true },
-          { href: "#", label: "Automações", icon: <LayoutGrid size={22} strokeWidth={1.5} /> },
-          { href: "#", label: "Formulários", icon: <FileText size={22} strokeWidth={1.5} /> },
-          { href: "#", label: "Sair", icon: <LogOut size={22} strokeWidth={1.5} /> },
-        ]}
-      />
     </main>
   );
 }

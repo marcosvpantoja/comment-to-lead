@@ -60,10 +60,18 @@ A vitrine roda em `/design-system` (só em desenvolvimento). O código dos compo
 | `SearchField`, `Field` | Campos em pílula cinza | Busca |
 | `Surface` | Superfície branca ou escura, cantos de 32 px | Cartões de persona |
 | `ToneCard`, `CardStack` | Cartão de cor chapada, empilhado | My collections |
-| `NavBar` | Barra flutuante escura em pílula, item ativo em branco | Barra inferior |
+| `navItemClass` | Item da barra lateral em pílula, ativo em Jet Black | Barra inferior da referência, adaptada para web |
 | `Progress` | Barra de progresso em pílula | Porcentagem por coleção |
 | `FlowNode` | Nó claro (passo), escuro (resultado), pílula (tela) | JTBD e user flow |
 | `Bubble` | Mensagem de chat do sistema e do lead | Tela de chat do app |
+
+## Logo
+
+Balão de comentário em Royal Blue com um ponto branco pequeno que vira um ponto lima maior: do comentário ao lead. Sem texto dentro. Arquivo em `public/logo.svg`, componente em `src/components/Logo.tsx`. A marca usa só formas e cores do sistema.
+
+## Adaptação para web
+
+A referência é um app móvel com barra de navegação flutuante. Por ser um sistema web, **não há menu flutuante**. A organização é a do sistema anterior: barra lateral com Dashboard, Automações e Formulários, Sair no rodapé e gaveta no celular. O visual da barra segue o sistema: itens em pílula, ativo em Jet Black.
 
 ## Mapa para as telas do produto
 
@@ -73,7 +81,7 @@ A vitrine roda em `/design-system` (só em desenvolvimento). O código dos compo
 | Formulário em chat | `Bubble`, `Field`, `Progress`, `Button` |
 | Painel de métricas | `Surface` claro e escuro, `Progress`, `Segmented` para o período |
 | Lista de abandonos | `Surface` por pessoa, `Tag` com a pergunta em que parou |
-| Navegação | `NavBar` fixa no rodapé |
+| Navegação | Barra lateral (gaveta no celular), como no sistema anterior, com `navItemClass` |
 
 ## O que a referência não cobre
 
@@ -86,5 +94,4 @@ A vitrine roda em `/design-system` (só em desenvolvimento). O código dos compo
 ## Limites desta versão
 
 - Os componentes não têm estado. Aba, campo e busca na vitrine são estáticos.
-- Os componentes só existem na vitrine. **Nenhuma tela do produto usa o design system ainda.**
-- O `NavBar` ocupa o rodapé e precisa de margem inferior na página.
+- **Telas já no design system:** barra lateral, login, formulários e automações. Faltam o painel, o formulário em chat e as telas de criar e editar.

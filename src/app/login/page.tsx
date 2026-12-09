@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LogoMark } from "@/components/Logo";
 import { login } from "./actions";
 import { Body, Button, Caption, Field, H2, Surface, Tag } from "@/components/ds";
 
@@ -13,7 +13,7 @@ export default async function LoginPage({
     <main className="flex min-h-screen items-center justify-center px-6">
       <div className="w-full max-w-sm">
         <Surface>
-          <Image src="/logo-29.png" alt="29" width={48} height={48} className="h-12 w-12 rounded-full object-cover" priority />
+          <LogoMark size={48} />
           <H2 className="mt-6">comment-to-lead</H2>
           <Body className="mt-2 text-foreground/60">
             Do comentário no Instagram ao lead qualificado.
