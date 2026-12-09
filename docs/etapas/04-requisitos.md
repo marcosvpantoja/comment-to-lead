@@ -49,7 +49,7 @@ Histórias escritas na ordem de dependência. Cada uma tem critérios de aceite 
 | # | Dado | Quando | Então |
 |---|---|---|---|
 | 1 | A sessão da pessoa está "concluído" | Chega o horário de um lembrete | O lembrete não é enviado e o motivo "já concluiu" fica registrado |
-| 2 | Houve atividade na sessão nos últimos 15 minutos | Chega o horário de um lembrete | O lembrete é adiado e reavaliado depois, sem consumir um dos três follow-ups |
+| 2 | Houve atividade na sessão nos últimos 15 minutos | Chega o horário de um lembrete | O lembrete é adiado e reavaliado depois, sem consumir um dos três lembretes |
 | 3 | A sessão está "em andamento" com respostas parciais | O lembrete é enviado | O texto usa o modelo de retomada, cita a pergunta em que a pessoa parou e o link retoma de onde parou |
 | 4 | A pessoa não abriu o link (não há sessão) | O lembrete é enviado | O texto é o lembrete atual da automação |
 | 5 | O horário do lembrete cai depois do fim da janela de 24 horas | O envio é avaliado | O lembrete é adiantado para caber na janela, respeitando os 15 minutos de inatividade. Se não houver como, não é enviado e o motivo "janela fechada" fica registrado |

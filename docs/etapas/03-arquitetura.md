@@ -9,7 +9,7 @@ A leitura do código corrigiu premissas do primeiro desenho.
 | Achado | Consequência |
 |---|---|
 | A resposta privada ao comentário leva um botão de confirmação. O toque da pessoa abre a janela de 24 horas e grava `last_user_reply_at` | Há janela aberta antes do link, contada a partir do toque |
-| No toque, o sistema agenda o link e os lembretes em horários acumulados (por exemplo 1h e 2h), definidos por automação | A "mensagem inicial mais três follow-ups" são o link e os lembretes. A recuperação não precisa de mecanismo novo |
+| No toque, o sistema agenda o link e os lembretes em horários acumulados (por exemplo 1h e 2h), definidos por automação | O link e até três lembretes são a sequência de mensagens. A recuperação não precisa de mecanismo novo |
 | A fila envia o lembrete sem saber se a pessoa já concluiu ou sequer abriu o formulário | Quem já preencheu recebe lembrete. É o primeiro ponto a corrigir |
 | `last_user_reply_at` é gravado, mas nenhum código o lê | Nada impede enviar fora da janela de 24 horas |
 | Já existe teto de 200 envios por hora, com cerca de 2 envios por segundo | A proteção de volume existe. Falta a de janela e a de estado |

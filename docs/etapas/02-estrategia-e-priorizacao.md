@@ -44,6 +44,10 @@ Escolhida entre quatro candidatos para ser a primeira coisa registrada: abandono
 | Pontuação de leads | Fora de escopo | Priorização não foi apontada como dor; o CRM já etiqueta qualificado ou não |
 | Disparo ativo de mensagens | Fora de escopo | Risco de bloqueio da conta e de política da Meta |
 
+## Revisão posterior
+
+Esta estratégia foi escrita antes da leitura do código e do pedido de recuperar quem abandona. O escopo da entrega 1 cresceu (sessões, lembretes condicionais, lista de abandonos e limite de tentativas no login) e a entrega 2 foi detalhada com condições. Valem `03-arquitetura.md`, `04-requisitos.md` e `08-entrega-2.md`. Motivos em `evolucao.md`.
+
 ## Tensão registrada
 
 O problema escolhido (contato falso, lead frio) é atacado só na entrega 2. A entrega 1 mostra o problema sem corrigi-lo, e a métrica principal segue sem medição no sistema. A escolha foi feita de forma consciente, para decidir a correção com dados.
