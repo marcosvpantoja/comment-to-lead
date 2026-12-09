@@ -38,7 +38,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {mobileOpen && <div className="fixed inset-0 z-30 bg-ink/40 md:hidden" onClick={closeMobile} aria-hidden="true" />}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-72 shrink-0 flex-col justify-between overflow-y-auto border-r border-border bg-background px-4 py-6 transition-transform duration-200 ease-in-out md:static md:w-64 md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 shrink-0 flex-col justify-between overflow-y-auto border-r border-border bg-background px-4 py-6 transition-transform duration-200 ease-in-out md:sticky md:top-0 md:h-screen md:w-64 md:translate-x-0 md:self-start ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -77,7 +77,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       <main className="min-w-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 md:px-8 md:py-10">{children}</div>
+        <div className="mx-auto max-w-5xl px-4 pb-32 pt-6 sm:px-6 md:px-8 md:pb-40 md:pt-10">{children}</div>
       </main>
     </div>
   );
