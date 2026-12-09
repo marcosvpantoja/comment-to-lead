@@ -1,6 +1,6 @@
 import { LogoMark } from "@/components/Logo";
 import { login } from "./actions";
-import { Body, Button, Caption, Field, H2, Surface, Tag } from "@/components/ds";
+import { Body, Button, Field, H2, Surface, Tag } from "@/components/ds";
 
 export default async function LoginPage({
   searchParams,
@@ -27,7 +27,6 @@ export default async function LoginPage({
             <Button type="submit">Entrar</Button>
           </form>
         </Surface>
-        <Caption className="mt-6 block text-center">29Tech</Caption>
       </div>
     </main>
   );

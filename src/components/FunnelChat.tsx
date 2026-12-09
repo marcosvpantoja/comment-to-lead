@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
 import QualifyChat from "@/components/QualifyChat";
-import BrandLoader from "@/components/BrandLoader";
 import { submitFunnelLead } from "@/app/actions/funnels";
 import type { Funnel, FunnelLeadAnswers } from "@/lib/types";
 
@@ -16,15 +14,15 @@ export default function FunnelChat({
   >;
   contactId: string | null;
 }) {
-  const [loadingGate, setLoadingGate] = useState(false);
-
-  function handleComplete(answers: FunnelLeadAnswers) {
-    void submitFunnelLead(funnel.id, funnel.name, answers, contactId);
-    setLoadingGate(true);
-  }
-
-  if (loadingGate) {
-    return <BrandLoader onDone={() => window.location.assign(funnel.destination_url)} />;
+  // O chat já mostra "Liberando o seu acesso…" antes de chamar esta função.
+  // Espera o lead ser gravado e só então leva a pessoa ao material, para a
+  // navegação não cancelar o envio. A gravação nunca lança.
+  async function handleComplete(answers: FunnelLeadAnswers) {
+    try {
+      await submitFunnelLead(funnel.id, funnel.name, answers, contactId);
+    } finally {
+      window.location.assign(funnel.destination_url);
+    }
   }
 
   return (
