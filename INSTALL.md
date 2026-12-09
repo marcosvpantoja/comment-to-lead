@@ -1,6 +1,6 @@
 # Instalação
 
-Cada pessoa instala a própria cópia: o código vem do GitHub, o banco é um projeto Supabase seu e o app é publicado na sua conta da Vercel. Nada passa por um servidor de terceiros.
+Cada pessoa instala a própria cópia: o código vem do GitHub, o banco é um projeto Supabase seu e o app é publicado na sua conta da Vercel. **Você não precisa de conta no GitHub** para instalar. Nada passa por um servidor de terceiros.
 
 > **Verificação.** Os comandos `npm run setup` e `npm run check` foram testados. Os passos das telas da Meta, da Supabase e da Vercel **não foram executados de ponta a ponta** neste repositório; as interfaces mudam, então confira os nomes dos menus. O guia marca onde há dúvida.
 
@@ -11,6 +11,7 @@ Cada pessoa instala a própria cópia: o código vem do GitHub, o banco é um pr
 | Node 20.9 ou superior e Git | Rodar e publicar o app | Grátis |
 | Conta no [Supabase](https://supabase.com) | Banco de dados e agendador | Plano gratuito (pausa projetos sem uso) |
 | Conta na [Vercel](https://vercel.com) | Hospedar o app com endereço público | Plano gratuito |
+| Conta no GitHub | Só se você quiser atualizações automáticas (fork) | Opcional |
 | Conta no [Meta for Developers](https://developers.facebook.com) | App que conecta ao Instagram | Grátis |
 | Conta **profissional** do Instagram (comercial ou criador) | A conta que recebe os comentários | Grátis |
 | Chave do [Groq](https://console.groq.com) | Botão "Escrever com IA" | Opcional |
@@ -29,7 +30,21 @@ Quem instala é o agente. A pessoa **não copia chaves, não cria projetos e nã
 3. **Segredos nunca passam pelo chat.** O agente lê as chaves na origem e as grava em `.env.local` e na Vercel. Em resumos, diz só "preenchida". Nunca pede à pessoa que cole uma chave.
 4. **Só no que é novo.** Criar projeto, app e planilha novos. Nunca aplicar o esquema ou o `cron.sql` em um banco que a pessoa não indicou, e **nunca no banco de um sistema anterior**: o esquema altera tabelas.
 5. **Nada de contas existentes sem aviso.** Antes de criar um projeto, listar os existentes e confirmar com a pessoa o nome do novo.
-6. **Parar e relatar** quando um passo falhar ou o resultado esperado não ocorrer. Não improvisar.
+6. **Perguntar uma vez, no início, como a pessoa quer atualizar o sistema** (ver "Como publicar"). É a única pergunta antes de começar.
+7. **Parar e relatar** quando um passo falhar ou o resultado esperado não ocorrer. Não improvisar.
+
+### Como publicar
+
+A Vercel não precisa de GitHub para publicar. **No início, o agente pergunta** à pessoa:
+
+> "Quer receber atualizações automáticas do sistema? Isso exige uma conta no GitHub e um fork, e a Vercel republica sozinha quando o fork é sincronizado. Se não, eu publico direto da pasta baixada e você atualiza quando quiser."
+
+| Escolha | O agente faz | Atualizar depois |
+|---|---|---|
+| **Sem GitHub (padrão se a pessoa não tiver preferência)** | Publica a pasta local com `vercel deploy --prod` (ou o MCP da Vercel), depois de ligar o projeto com `vercel link` | `git pull` e `vercel deploy --prod` |
+| **Com fork** | Cria o fork na conta da pessoa (`gh repo fork`, com aprovação dela), liga a Vercel ao fork | Sincronizar o fork; a Vercel republica |
+
+As variáveis de ambiente são cadastradas na Vercel da mesma forma nos dois casos (`vercel env add` ou o MCP).
 
 ### O que a pessoa faz (e só isso)
 
@@ -47,7 +62,7 @@ Quem instala é o agente. A pessoa **não copia chaves, não cria projetos e nã
 | 1 | Clona o repositório, roda `npm install` e `npm run setup` | Linha de comando | `.env.local` criado, segredos gerados |
 | 2 | **Supabase:** lista as organizações e os projetos, confirma o nome com a pessoa, cria o projeto (plano gratuito, senha do banco gerada por ele), espera ficar ativo, lê a URL e a chave service role e grava no `.env.local` | API do Supabase ou MCP; navegador se não houver | `npm run check` mostra `ok` em "Supabase (API)" |
 | 3 | **Banco:** obtém a string de conexão (preferindo o *Session pooler* se não houver IPv6), grava `SUPABASE_DB_URL`, roda `npm run migrate` | API para a string; linha de comando para o esquema | `Schema aplicado com sucesso.` |
-| 4 | **Vercel:** cria o projeto a partir do repositório, cadastra todas as variáveis do `.env.local` e publica | MCP ou CLI da Vercel; navegador se não houver | `/login` abre no endereço publicado |
+| 4 | **Vercel:** cria o projeto (da pasta local ou do fork, conforme a escolha), cadastra todas as variáveis do `.env.local` e publica | MCP ou CLI da Vercel; navegador se não houver | `/login` abre no endereço publicado |
 | 5 | Grava `INSTAGRAM_REDIRECT_URI`, `CAPTURE_SITE_URL` e `CONTACT_EMAIL` com o endereço publicado, atualiza a Vercel e publica de novo | Mesmo caminho do passo 4 | Variáveis presentes no app |
 | 6 | **Agendador:** monta o `supabase/cron.sql` com o endereço e o `CRON_SECRET` e roda no banco | SQL pela API do Supabase ou `psql` | Dois agendamentos criados (`npm run check` confere) |
 | 7 | **Meta:** ver a seção abaixo | Navegador, com a pessoa acompanhando | Webhook validado e Instagram conectado |
@@ -123,7 +138,7 @@ As seções **Supabase (API)** e **Banco** devem mostrar `ok`: a primeira prova 
 
 ### 3. Publicar o app (Vercel)
 
-1. Suba o código para um repositório seu no GitHub (faça um fork do repositório original) e importe-o na Vercel.
+1. Publique o código. **Sem GitHub:** na pasta baixada, rode `npx vercel link` e `npx vercel deploy --prod`. **Com GitHub:** faça um fork do repositório e importe-o na Vercel.
 2. Em *Settings > Environment Variables*, cadastre **todas** as variáveis do `.env.local`.
 3. Publique. Anote o endereço, algo como `https://seu-app.vercel.app`.
 4. Volte ao `.env.local` e à Vercel e preencha:
@@ -215,4 +230,4 @@ O comando confere Node, variáveis, API e banco do Supabase, tabelas, extensões
 
 - O segredo do agendador vai na URL (`?secret=`), o que o deixa visível em logs. É dívida conhecida do estudo de caso (`docs/etapas/03-arquitetura.md`).
 - O painel usa uma senha única, sem limite de tentativas.
-- Não há atualização automática: para receber novas versões, sincronize o seu fork.
+- Não há atualização automática. Sem fork: `git pull` e `vercel deploy --prod`. Com fork: sincronize o fork.
