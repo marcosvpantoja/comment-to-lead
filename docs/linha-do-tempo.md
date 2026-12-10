@@ -3,11 +3,11 @@
 > Gerado por `npm run timeline` a partir do git. Não edite à mão: rode o script depois de criar a tag de uma versão nova.
 > As datas são as dos commits. Os números de arquivos e linhas comparam cada versão com a anterior.
 
-**9 versões · 70 commits · +32808 / −17085 linhas**
+**9 versões · 71 commits · +33609 / −17090 linhas**
 
 | Versão | Data | Commits | Arquivos | + linhas | − linhas | O que entrou |
 |---|---|---|---|---|---|---|
-| [`v0.9.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.9.0) | 2026-12-09 | 2 | 6 | 412 | 37 | README de produto, versionamento e rastros da evolução |
+| [`v0.9.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.9.0) | 2026-12-09 | 3 | 15 | 1213 | 42 | README de produto, versionamento e rastros da evolução |
 | [`v0.8.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.8.0) | 2026-12-09 | 3 | 10 | 177 | 1 | Integração com o Trello: um cartão por lead |
 | [`v0.7.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.7.0) | 2026-12-09 | 9 | 32 | 265 | 113 | Primeira instalação real: correções de layout, laço de respostas, IA e hora da planilha |
 | [`v0.6.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.6.0) | 2026-12-09 | 11 | 29 | 873 | 18 | Instalação assistida por agente, planilha pelo Apps Script e branding book |
@@ -19,10 +19,11 @@
 
 ## v0.9.0 · 2026-12-09
 
-README de produto, versionamento e rastros da evolução. Commit final: [`613e54b`](https://github.com/marcosvpantoja/comment-to-lead/commit/613e54b).
+README de produto, versionamento e rastros da evolução. Commit final: [`b5d7247`](https://github.com/marcosvpantoja/comment-to-lead/commit/b5d7247).
 
 | Quando | Commit | O que mudou |
 |---|---|---|
+| 2026-12-09 22:26 | [`b5d7247`](https://github.com/marcosvpantoja/comment-to-lead/commit/b5d7247) | Versão 0.9.0: versionamento, changelog, linha do tempo gerada do git e versão visível no app |
 | 2026-12-09 21:58 | [`613e54b`](https://github.com/marcosvpantoja/comment-to-lead/commit/613e54b) | README: índice, seções reorganizadas e animações (fluxo, arquitetura, instalação, números) |
 | 2026-12-09 21:50 | [`aee4517`](https://github.com/marcosvpantoja/comment-to-lead/commit/aee4517) | README de produto: animação no topo, uso local e MCP, números do sistema anterior |
 

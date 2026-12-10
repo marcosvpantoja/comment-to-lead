@@ -1,9 +1,9 @@
 {
   "repositorio": "https://github.com/marcosvpantoja/comment-to-lead",
   "total": {
-    "commits": 70,
-    "adicoes": 32808,
-    "remocoes": 17085
+    "commits": 71,
+    "adicoes": 33609,
+    "remocoes": 17090
   },
   "versoes": [
     {
@@ -436,12 +436,12 @@
     },
     {
       "versao": "v0.9.0",
-      "data": "2026-12-09T21:58:41-03:00",
-      "commit": "613e54b",
+      "data": "2026-12-09T22:26:20-03:00",
+      "commit": "b5d7247",
       "titulo": "README de produto, versionamento e rastros da evolução",
-      "arquivos": 6,
-      "adicoes": 412,
-      "remocoes": 37,
+      "arquivos": 15,
+      "adicoes": 1213,
+      "remocoes": 42,
       "commits": [
         {
           "hash": "aee4517",
@@ -452,6 +452,11 @@
           "hash": "613e54b",
           "data": "2026-12-09T21:58:41-03:00",
           "assunto": "README: índice, seções reorganizadas e animações (fluxo, arquitetura, instalação, números)"
+        },
+        {
+          "hash": "b5d7247",
+          "data": "2026-12-09T22:26:20-03:00",
+          "assunto": "Versão 0.9.0: versionamento, changelog, linha do tempo gerada do git e versão visível no app"
         }
       ]
     }

@@ -21,6 +21,7 @@ Para uso local, instalado por você e pronto para ser operado por agentes (MCP).
 8. [Estado e limites](#estado-e-limites)
 9. [Evolução e versões](#evolução-e-versões)
 10. [Estudo de caso](#estudo-de-caso)
+11. [Licença](#licença)
 
 ## O que é
 
@@ -160,6 +161,7 @@ O desenvolvimento deixa rastro em quatro lugares, e cada versão tem **tag e rel
 
 | Versão | Data | O que entrou |
 |---|---|---|
+| [`v0.9.1`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.9.1) | 2026-12-09 | Licença MIT |
 | [`v0.9.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.9.0) | 2026-12-09 | README de produto, versionamento e rastros da evolução |
 | [`v0.8.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.8.0) | 2026-12-09 | Integração com o Trello: um cartão por lead |
 | [`v0.7.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.7.0) | 2026-12-09 | Primeira instalação real e correções (laço de respostas, hora, layout) |
@@ -199,3 +201,7 @@ O repositório também documenta o raciocínio de produto, arquitetura e design 
 13. [`docs/design/design-system.md`](docs/design/design-system.md) e [`docs/branding/branding-book.md`](docs/branding/branding-book.md): design system e marca.
 
 </details>
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, copiar e modificar o código, mantendo o aviso de autoria. Os documentos do estudo de caso seguem a mesma licença.

@@ -4,6 +4,10 @@ Todas as mudanças relevantes do projeto, por versão, com a data do commit que 
 
 Versionamento: `0.x` enquanto a entrega 1 (sessões, lembretes condicionais, painel de abandono) estiver só especificada. A `1.0.0` será a primeira versão com ela implementada.
 
+## [0.9.1] · 2026-12-09
+
+- **Licença MIT** (`LICENSE`): qualquer pessoa pode usar, copiar e modificar o código, mantendo o aviso de autoria.
+
 ## [0.9.0] · 2026-12-09
 
 - README de produto com animações (fluxo, arquitetura, instalação e números do sistema anterior) e índice.
