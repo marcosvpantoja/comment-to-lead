@@ -42,7 +42,7 @@ function buildPrompt(kind: AiFieldKind, context: { name: string; keywords: strin
     case "reminder_text":
       return `${base} Escreva um lembrete curto pra pessoa que ainda não clicou no link enviado antes.`;
     case "public_replies":
-      return `${base} Escreva 3 variações curtas (uma por linha, sem numeração) de resposta pública pra um comentário no Instagram, avisando que a pessoa vai receber uma DM.`;
+      return `${base} Escreva UMA única resposta pública, em uma só linha, pra um comentário no Instagram, avisando que a pessoa vai receber uma DM. Não escreva variações nem mais de uma frase.`;
     case "follow_gate_text":
       return `${base} Escreva a DM de boas-vindas inteira: confirme que vai mandar o material e peça, como forma de agradecimento, pra pessoa seguir o perfil antes de tocar no botão abaixo.`;
   }
@@ -86,5 +86,7 @@ export async function generateFieldText(
     }
     throw new Error("Groq não retornou texto");
   }
+  // Resposta pública é uma linha só: se o modelo mandar mais, fica com a primeira.
+  if (kind === "public_replies") return text.split(/\r?\n/).map((l: string) => l.trim()).filter(Boolean)[0] ?? text;
   return text;
 }
