@@ -19,7 +19,8 @@ Para uso local, instalado por você e pronto para ser operado por agentes (MCP).
 6. [O que se conecta](#o-que-se-conecta)
 7. [Números do sistema anterior](#números-do-sistema-anterior)
 8. [Estado e limites](#estado-e-limites)
-9. [Estudo de caso](#estudo-de-caso)
+9. [Evolução e versões](#evolução-e-versões)
+10. [Estudo de caso](#estudo-de-caso)
 
 ## O que é
 
@@ -153,9 +154,32 @@ Detalhes em [`docs/etapas/00-diagnostico.md`](docs/etapas/00-diagnostico.md) e [
 - **Meta.** Automação de comentários e DMs exige cuidado: uma restrição de conta é difícil de reverter. O guia manda parar e relatar, e não improvisar, quando a Meta recusa algo.
 - **Segurança.** O painel usa uma senha única, sem limite de tentativas, e o segredo do agendador vai na URL. As dívidas técnicas estão em `docs/etapas/03-arquitetura.md` e em `INSTALL.md`.
 
+## Evolução e versões
+
+O desenvolvimento deixa rastro em quatro lugares, e cada versão tem **tag e release** no GitHub:
+
+| Versão | Data | O que entrou |
+|---|---|---|
+| [`v0.9.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.9.0) | 2026-12-09 | README de produto, versionamento e rastros da evolução |
+| [`v0.8.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.8.0) | 2026-12-09 | Integração com o Trello: um cartão por lead |
+| [`v0.7.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.7.0) | 2026-12-09 | Primeira instalação real e correções (laço de respostas, hora, layout) |
+| [`v0.6.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.6.0) | 2026-12-09 | Instalação assistida por agente, planilha e branding book |
+| [`v0.5.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.5.0) | 2026-12-09 | Design system, front completo e modo demonstração |
+| [`v0.4.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.4.0) | 2026-12-09 | Estudo de caso, parte 2 (IA, validação, entrega 2, lançamento) |
+| [`v0.3.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.3.0) | 2026-12-01 | Estudo de caso, parte 1 (diagnóstico à arquitetura) |
+| [`v0.2.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.2.0) | 2026-11-27 | Automação de Instagram completa |
+| [`v0.1.0`](https://github.com/marcosvpantoja/comment-to-lead/releases/tag/v0.1.0) | 2026-08-06 | Central de Funis |
+
+- [`CHANGELOG.md`](CHANGELOG.md): o que mudou em cada versão.
+- [`docs/linha-do-tempo.md`](docs/linha-do-tempo.md) e [`.json`](docs/linha-do-tempo.json): todos os commits, com data e hora, e o tamanho de cada versão (gerados do git por `npm run timeline`).
+- [`docs/evolucao.md`](docs/evolucao.md): as decisões, com antes, depois, motivo e fonte.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): como registrar cada mudança e publicar uma versão.
+
+O app mostra a versão e o commit publicados no rodapé do menu lateral.
+
 ## Estudo de caso
 
-O repositório também documenta o raciocínio de produto, arquitetura e design para evoluir o sistema. Cada mudança de rumo está registrada com o que era antes, o que ficou, o motivo e a fonte, em [`docs/evolucao.md`](docs/evolucao.md). A primeira versão era a Central de Funis, preservada na tag `v0-central-de-funis`.
+O repositório também documenta o raciocínio de produto, arquitetura e design para evoluir o sistema. Cada mudança de rumo está registrada em [`docs/evolucao.md`](docs/evolucao.md). A primeira versão era a Central de Funis, preservada na tag `v0-central-de-funis` (a mesma `v0.1.0`).
 
 <details>
 <summary>Ordem de leitura</summary>

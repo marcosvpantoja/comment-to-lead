@@ -1,6 +1,6 @@
 {
   "name": "comment-to-lead",
-  "version": "0.1.0",
+  "version": "0.9.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -11,7 +11,8 @@
     "migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
     "check": "node scripts/check.mjs",
     "test:sheets": "node integrations/google-sheets/test.mjs",
-    "trello:check": "node scripts/trello-check.mjs"
+    "trello:check": "node scripts/trello-check.mjs",
+    "timeline": "node scripts/timeline.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.8",

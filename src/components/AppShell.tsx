@@ -84,6 +84,11 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             Sair
           </button>
         </form>
+
+        <p className="mt-auto px-2 pt-8 text-xs font-light text-foreground/40" title="Versão publicada">
+          v{process.env.NEXT_PUBLIC_APP_VERSION}
+          {process.env.NEXT_PUBLIC_APP_COMMIT ? ` · ${process.env.NEXT_PUBLIC_APP_COMMIT}` : ""}
+        </p>
       </aside>
 
       <main className={`min-w-0 flex-1 transition-opacity duration-150 ${pendingHref ? "opacity-60" : ""}`} aria-busy={pendingHref !== null}>

@@ -1,0 +1,459 @@
+{
+  "repositorio": "https://github.com/marcosvpantoja/comment-to-lead",
+  "total": {
+    "commits": 70,
+    "adicoes": 32808,
+    "remocoes": 17085
+  },
+  "versoes": [
+    {
+      "versao": "v0.1.0",
+      "data": "2026-08-06T10:43:17-03:00",
+      "commit": "8f77c80",
+      "titulo": "Central de Funis: chat de qualificação antes do conteúdo final (alias: v0-central-de-funis)",
+      "arquivos": 144,
+      "adicoes": 18917,
+      "remocoes": 0,
+      "commits": [
+        {
+          "hash": "8f77c80",
+          "data": "2026-08-06T10:43:17-03:00",
+          "assunto": "Initial public release"
+        }
+      ]
+    },
+    {
+      "versao": "v0.2.0",
+      "data": "2026-11-27T15:13:32-03:00",
+      "commit": "ea6d202",
+      "titulo": "Automação de Instagram completa: comentário, DM, lembretes, formulário em chat e dashboard",
+      "arquivos": 213,
+      "adicoes": 9586,
+      "remocoes": 15935,
+      "commits": [
+        {
+          "hash": "ea6d202",
+          "data": "2026-11-27T15:13:32-03:00",
+          "assunto": "Snapshot v1: automação de Instagram + chat de qualificação (Next.js)"
+        }
+      ]
+    },
+    {
+      "versao": "v0.3.0",
+      "data": "2026-12-01T12:54:05-03:00",
+      "commit": "c9f39ba",
+      "titulo": "Estudo de caso, parte 1: diagnóstico, métricas, arquitetura, requisitos e design conversacional; projeto renomeado para comment-to-lead",
+      "arquivos": 12,
+      "adicoes": 709,
+      "remocoes": 26,
+      "commits": [
+        {
+          "hash": "7fc110b",
+          "data": "2026-11-30T07:01:03-03:00",
+          "assunto": "Docs do estudo de caso: diagnóstico, persona, métricas, estratégia e evolução"
+        },
+        {
+          "hash": "46b2079",
+          "data": "2026-11-30T07:02:18-03:00",
+          "assunto": "Evolução: abandono identificado pelo @ e reenvio automático"
+        },
+        {
+          "hash": "d5b9ccd",
+          "data": "2026-11-30T07:04:51-03:00",
+          "assunto": "Renomeia o projeto para comment-to-lead e registra decisões de reenvio"
+        },
+        {
+          "hash": "002d0fe",
+          "data": "2026-11-30T07:04:58-03:00",
+          "assunto": "Ajusta nome do pacote no lockfile"
+        },
+        {
+          "hash": "8242e58",
+          "data": "2026-11-30T07:09:55-03:00",
+          "assunto": "Etapa 3: arquitetura da entrega 1 e decisões de recuperação"
+        },
+        {
+          "hash": "4f53338",
+          "data": "2026-11-30T07:10:47-03:00",
+          "assunto": "Arquitetura: retomada do formulário"
+        },
+        {
+          "hash": "61f6dcf",
+          "data": "2026-11-30T07:11:50-03:00",
+          "assunto": "Arquitetura: retenção de 7 dias das respostas parciais"
+        },
+        {
+          "hash": "1526e2b",
+          "data": "2026-11-30T07:15:23-03:00",
+          "assunto": "Arquitetura: achados do código, lembretes condicionais e diagrama"
+        },
+        {
+          "hash": "c1a5930",
+          "data": "2026-11-30T07:16:28-03:00",
+          "assunto": "Arquitetura: inatividade de 15 minutos antes do lembrete"
+        },
+        {
+          "hash": "9cb909f",
+          "data": "2026-11-30T07:19:07-03:00",
+          "assunto": "Etapa 4: história de registro do progresso do formulário"
+        },
+        {
+          "hash": "45fb79f",
+          "data": "2026-11-30T08:04:52-03:00",
+          "assunto": "Etapa 4: história do lembrete condicional e decisão sobre IA"
+        },
+        {
+          "hash": "b236fdf",
+          "data": "2026-11-30T08:39:09-03:00",
+          "assunto": "Etapa 4: histórias da lista de abandonos e do limite de login"
+        },
+        {
+          "hash": "aa03d55",
+          "data": "2026-11-30T08:40:00-03:00",
+          "assunto": "Etapa 4: história do painel de métricas"
+        },
+        {
+          "hash": "9119f8d",
+          "data": "2026-11-30T08:42:32-03:00",
+          "assunto": "Etapa 5: aviso de privacidade"
+        },
+        {
+          "hash": "70c31f1",
+          "data": "2026-11-30T08:43:29-03:00",
+          "assunto": "Etapa 4 e 5: política alcançável e link no rodapé"
+        },
+        {
+          "hash": "4b300f9",
+          "data": "2026-12-01T12:34:09-03:00",
+          "assunto": "Etapa 5: lembrete de retomada"
+        },
+        {
+          "hash": "fe7dcff",
+          "data": "2026-12-01T12:34:56-03:00",
+          "assunto": "README do estudo de caso e ajuste do diagnóstico"
+        },
+        {
+          "hash": "5fbc097",
+          "data": "2026-12-01T12:45:24-03:00",
+          "assunto": "Mapa de competências"
+        },
+        {
+          "hash": "fd65a06",
+          "data": "2026-12-01T12:47:02-03:00",
+          "assunto": "Evolução: entrega 1 mantida como especificação"
+        },
+        {
+          "hash": "26d86ec",
+          "data": "2026-12-01T12:51:24-03:00",
+          "assunto": "Etapa 5: sequência de três lembretes"
+        },
+        {
+          "hash": "6ff221b",
+          "data": "2026-12-01T12:51:58-03:00",
+          "assunto": "Etapa 5: resposta ao lembrete 3"
+        },
+        {
+          "hash": "32717f2",
+          "data": "2026-12-01T12:53:15-03:00",
+          "assunto": "Teto: link como mensagem inicial e três lembretes"
+        },
+        {
+          "hash": "c9f39ba",
+          "data": "2026-12-01T12:54:05-03:00",
+          "assunto": "Etapa 5: texto fixo no lembrete 2"
+        }
+      ]
+    },
+    {
+      "versao": "v0.4.0",
+      "data": "2026-12-09T13:42:32-03:00",
+      "commit": "5e2d662",
+      "titulo": "Estudo de caso, parte 2: hipótese de IA, plano de validação, entrega 2 e lançamento",
+      "arquivos": 11,
+      "adicoes": 230,
+      "remocoes": 7,
+      "commits": [
+        {
+          "hash": "8ba30a0",
+          "data": "2026-12-09T12:49:56-03:00",
+          "assunto": "Etapa 6: hipótese de IA avaliada"
+        },
+        {
+          "hash": "842a375",
+          "data": "2026-12-09T13:25:00-03:00",
+          "assunto": "Etapa 7: plano de validação das hipóteses"
+        },
+        {
+          "hash": "aa11207",
+          "data": "2026-12-09T13:37:18-03:00",
+          "assunto": "Etapa 8: entrega 2 e roteiro"
+        },
+        {
+          "hash": "49d9262",
+          "data": "2026-12-09T13:42:13-03:00",
+          "assunto": "Etapa 9: plano de lançamento e riscos"
+        },
+        {
+          "hash": "5e2d662",
+          "data": "2026-12-09T13:42:32-03:00",
+          "assunto": "Revisão final de coerência"
+        }
+      ]
+    },
+    {
+      "versao": "v0.5.0",
+      "data": "2026-12-09T14:31:12-03:00",
+      "commit": "d20b9cc",
+      "titulo": "Design system e front completo, logo própria e modo demonstração",
+      "arquivos": 60,
+      "adicoes": 1639,
+      "remocoes": 948,
+      "commits": [
+        {
+          "hash": "c8d6632",
+          "data": "2026-12-09T13:48:35-03:00",
+          "assunto": "Fundamentos visuais a partir da referência de design"
+        },
+        {
+          "hash": "00475f1",
+          "data": "2026-12-09T13:51:15-03:00",
+          "assunto": "Design system: tokens, 13 componentes e vitrine a partir da referência"
+        },
+        {
+          "hash": "9da7bc1",
+          "data": "2026-12-09T13:53:19-03:00",
+          "assunto": "Frontend: navegação, login, formulários e automações no design system"
+        },
+        {
+          "hash": "108fe6b",
+          "data": "2026-12-09T13:55:33-03:00",
+          "assunto": "Logo própria e barra lateral no estilo do design system"
+        },
+        {
+          "hash": "1defaf3",
+          "data": "2026-12-09T13:59:54-03:00",
+          "assunto": "Frontend completo no design system"
+        },
+        {
+          "hash": "ee10192",
+          "data": "2026-12-09T14:02:24-03:00",
+          "assunto": "Modo demonstração para navegar localmente sem banco"
+        },
+        {
+          "hash": "719dabb",
+          "data": "2026-12-09T14:11:23-03:00",
+          "assunto": "Remove contador 29 e marca 29Tech do sistema público"
+        },
+        {
+          "hash": "0e158c9",
+          "data": "2026-12-09T14:12:23-03:00",
+          "assunto": "Tela de preparação personalizada no lugar do contador"
+        },
+        {
+          "hash": "d1f0e1c",
+          "data": "2026-12-09T14:17:04-03:00",
+          "assunto": "Menu lateral fixo e espaço no fim das páginas"
+        },
+        {
+          "hash": "2a91fef",
+          "data": "2026-12-09T14:19:17-03:00",
+          "assunto": "Lista de automações: botões de emoji e tags menores"
+        },
+        {
+          "hash": "31e685a",
+          "data": "2026-12-09T14:19:47-03:00",
+          "assunto": "Lista de automações: botões de ícone no padrão da seta"
+        },
+        {
+          "hash": "56f91cc",
+          "data": "2026-12-09T14:20:43-03:00",
+          "assunto": "Lista de automações compacta"
+        },
+        {
+          "hash": "ee58e52",
+          "data": "2026-12-09T14:21:28-03:00",
+          "assunto": "Lista de automações: densidade intermediária"
+        },
+        {
+          "hash": "f950d44",
+          "data": "2026-12-09T14:22:05-03:00",
+          "assunto": "Lista de formulários no mesmo padrão das automações"
+        },
+        {
+          "hash": "d20b9cc",
+          "data": "2026-12-09T14:31:12-03:00",
+          "assunto": "Dashboard: esconder blocos sem dados"
+        }
+      ]
+    },
+    {
+      "versao": "v0.6.0",
+      "data": "2026-12-09T15:26:50-03:00",
+      "commit": "a84e237",
+      "titulo": "Instalação assistida por agente, planilha pelo Apps Script e branding book",
+      "arquivos": 29,
+      "adicoes": 873,
+      "remocoes": 18,
+      "commits": [
+        {
+          "hash": "68e4c2d",
+          "data": "2026-12-09T14:43:27-03:00",
+          "assunto": "Guia de instalação, assistente de configuração e verificação"
+        },
+        {
+          "hash": "2469152",
+          "data": "2026-12-09T14:43:35-03:00",
+          "assunto": "INSTALL: trecho de demonstração"
+        },
+        {
+          "hash": "c2d2073",
+          "data": "2026-12-09T14:51:06-03:00",
+          "assunto": "Planilha, integração com Supabase e roteiro da Meta para instalação"
+        },
+        {
+          "hash": "5ece613",
+          "data": "2026-12-09T14:59:17-03:00",
+          "assunto": "Planilha criada pelo agente com clasp; usuário só aprova"
+        },
+        {
+          "hash": "9a4f6ad",
+          "data": "2026-12-09T15:00:47-03:00",
+          "assunto": "Regras de uso do Apps Script pronto e versão visível"
+        },
+        {
+          "hash": "12a7214",
+          "data": "2026-12-09T15:11:24-03:00",
+          "assunto": "Nova logo e branding book"
+        },
+        {
+          "hash": "feb2561",
+          "data": "2026-12-09T15:17:00-03:00",
+          "assunto": "Inclui .env.example no repositório"
+        },
+        {
+          "hash": "3f98f02",
+          "data": "2026-12-09T15:20:28-03:00",
+          "assunto": "Instalação assistida: o agente cria tudo, a pessoa só aprova"
+        },
+        {
+          "hash": "db36850",
+          "data": "2026-12-09T15:25:25-03:00",
+          "assunto": "Publicação na Vercel sem GitHub obrigatório"
+        },
+        {
+          "hash": "78a9617",
+          "data": "2026-12-09T15:26:31-03:00",
+          "assunto": "Instalação sem criar GitHub: publicação sempre da pasta local"
+        },
+        {
+          "hash": "a84e237",
+          "data": "2026-12-09T15:26:50-03:00",
+          "assunto": "Instalação: dono do repositório usa o existente"
+        }
+      ]
+    },
+    {
+      "versao": "v0.7.0",
+      "data": "2026-12-09T21:24:06-03:00",
+      "commit": "32dc091",
+      "titulo": "Primeira instalação real: correções de layout, laço de respostas, IA e hora da planilha",
+      "arquivos": 32,
+      "adicoes": 265,
+      "remocoes": 113,
+      "commits": [
+        {
+          "hash": "9ceb832",
+          "data": "2026-12-09T16:40:35-03:00",
+          "assunto": "Layout: menu lateral fixo com Sair sempre visível, rolagem na área principal; aviso de conexão some sozinho"
+        },
+        {
+          "hash": "d8d3e70",
+          "data": "2026-12-09T16:52:03-03:00",
+          "assunto": "Guia de instalação: correções do relatório da instalação real; planilha com texto puro em lead_id"
+        },
+        {
+          "hash": "381ee96",
+          "data": "2026-12-09T17:03:56-03:00",
+          "assunto": "Corrige pulo de tela ao clicar em toggle; troca menu nativo por lista compacta"
+        },
+        {
+          "hash": "b14ab8b",
+          "data": "2026-12-09T20:41:45-03:00",
+          "assunto": "Layout: volta à rolagem normal da página; Sair logo abaixo do menu, sem depender da altura da janela"
+        },
+        {
+          "hash": "df25fb8",
+          "data": "2026-12-09T20:53:21-03:00",
+          "assunto": "Feedback imediato ao toque: carregamento no menu, tela de loading nas rotas e botões de ação com estado de espera"
+        },
+        {
+          "hash": "e0c80c4",
+          "data": "2026-12-09T21:02:13-03:00",
+          "assunto": "IA: resposta pública gera uma única linha"
+        },
+        {
+          "hash": "d64bf51",
+          "data": "2026-12-09T21:08:06-03:00",
+          "assunto": "Chat de qualificação sem foto do atendente; remove o campo Link da foto do formulário"
+        },
+        {
+          "hash": "b3a7a27",
+          "data": "2026-12-09T21:17:24-03:00",
+          "assunto": "Corrige laço de respostas: ignora comentários da própria conta conectada"
+        },
+        {
+          "hash": "32dc091",
+          "data": "2026-12-09T21:24:06-03:00",
+          "assunto": "Planilha: hora no fuso de Brasília (servidor roda em UTC)"
+        }
+      ]
+    },
+    {
+      "versao": "v0.8.0",
+      "data": "2026-12-09T21:45:10-03:00",
+      "commit": "8f52eb8",
+      "titulo": "Integração com o Trello: um cartão por lead",
+      "arquivos": 10,
+      "adicoes": 177,
+      "remocoes": 1,
+      "commits": [
+        {
+          "hash": "0c85cf6",
+          "data": "2026-12-09T21:34:14-03:00",
+          "assunto": "Trello: script de conferência de chave, token e listas do quadro"
+        },
+        {
+          "hash": "2014089",
+          "data": "2026-12-09T21:40:23-03:00",
+          "assunto": "Trello: um cartão por lead (criado no comentário, atualizado ao concluir o formulário)"
+        },
+        {
+          "hash": "8f52eb8",
+          "data": "2026-12-09T21:45:10-03:00",
+          "assunto": "Documenta a integração com o Trello"
+        }
+      ]
+    },
+    {
+      "versao": "v0.9.0",
+      "data": "2026-12-09T21:58:41-03:00",
+      "commit": "613e54b",
+      "titulo": "README de produto, versionamento e rastros da evolução",
+      "arquivos": 6,
+      "adicoes": 412,
+      "remocoes": 37,
+      "commits": [
+        {
+          "hash": "aee4517",
+          "data": "2026-12-09T21:50:01-03:00",
+          "assunto": "README de produto: animação no topo, uso local e MCP, números do sistema anterior"
+        },
+        {
+          "hash": "613e54b",
+          "data": "2026-12-09T21:58:41-03:00",
+          "assunto": "README: índice, seções reorganizadas e animações (fluxo, arquitetura, instalação, números)"
+        }
+      ]
+    }
+  ]
+}
