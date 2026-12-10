@@ -140,6 +140,12 @@ export async function handleCommentChange(
   const fromId = value?.from?.id;
   if (!commentId || !fromId) return;
 
+  // Nunca reagir a comentário da própria conta: a resposta pública que o sistema posta
+  // chega de volta pelo webhook como um comentário novo e, com "Qualquer comentário"
+  // (ou palavra-chave repetida no texto), disparava outra resposta, em laço.
+  const { data: cfg } = await supabase.from("config").select("ig_user_id").eq("id", true).maybeSingle();
+  if (cfg?.ig_user_id && fromId === cfg.ig_user_id) return;
+
   const automations = await getActiveAutomations(
     supabase,
     "trigger_comment",
