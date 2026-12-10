@@ -10,7 +10,8 @@
     "setup": "node scripts/setup.mjs",
     "migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
     "check": "node scripts/check.mjs",
-    "test:sheets": "node integrations/google-sheets/test.mjs"
+    "test:sheets": "node integrations/google-sheets/test.mjs",
+    "trello:check": "node scripts/trello-check.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.8",
