@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t d">
+  <title id="t">comment-to-lead</title>
+  <desc id="d">Animação: comentário no Instagram, DM automática, chat de qualificação e lead no Trello e na planilha.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #292b2d; }
+    .light { font-weight: 300; }
+    .muted { fill: #6b6d70; }
+    .s1, .s2, .s3, .s4, .a1, .a2, .a3 { opacity: 0; }
+    .s1 { animation: s1 12s ease-in-out infinite; }
+    .s2 { animation: s2 12s ease-in-out infinite; }
+    .s3 { animation: s3 12s ease-in-out infinite; }
+    .s4 { animation: s4 12s ease-in-out infinite; }
+    .a1 { animation: a1 12s ease-in-out infinite; }
+    .a2 { animation: a2 12s ease-in-out infinite; }
+    .a3 { animation: a3 12s ease-in-out infinite; }
+    @keyframes s1 { 0%{opacity:0;transform:translateY(14px)} 6%,90%{opacity:1;transform:translateY(0)} 97%,100%{opacity:0;transform:translateY(0)} }
+    @keyframes s2 { 0%,18%{opacity:0;transform:translateY(14px)} 25%,90%{opacity:1;transform:translateY(0)} 97%,100%{opacity:0;transform:translateY(0)} }
+    @keyframes s3 { 0%,37%{opacity:0;transform:translateY(14px)} 44%,90%{opacity:1;transform:translateY(0)} 97%,100%{opacity:0;transform:translateY(0)} }
+    @keyframes s4 { 0%,56%{opacity:0;transform:translateY(14px)} 63%,90%{opacity:1;transform:translateY(0)} 97%,100%{opacity:0;transform:translateY(0)} }
+    @keyframes a1 { 0%,12%{opacity:0} 17%,90%{opacity:1} 97%,100%{opacity:0} }
+    @keyframes a2 { 0%,31%{opacity:0} 36%,90%{opacity:1} 97%,100%{opacity:0} }
+    @keyframes a3 { 0%,50%{opacity:0} 55%,90%{opacity:1} 97%,100%{opacity:0} }
+    .dot { animation: blink 1.2s ease-in-out infinite; }
+    .dot:nth-of-type(2) { animation-delay: .2s; } .dot:nth-of-type(3) { animation-delay: .4s; }
+    @keyframes blink { 0%,100%{opacity:.25} 50%{opacity:1} }
+    .tick { stroke-dasharray: 22; animation: draw 12s ease-in-out infinite; }
+    @keyframes draw { 0%,66%{stroke-dashoffset:22} 72%,90%{stroke-dashoffset:0} 97%,100%{stroke-dashoffset:22} }
+    @media (prefers-reduced-motion: reduce) { .s1,.s2,.s3,.s4,.a1,.a2,.a3{animation:none;opacity:1} .dot{animation:none} .tick{animation:none;stroke-dashoffset:0} }
+  </style>
+  <rect width="1200" height="400" rx="32" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="398" rx="31" fill="none" stroke="#e2e3ea" stroke-width="2"/>
+
+  <!-- marca -->
+  <g transform="translate(48 36)">
+    <path d="M33.32 12.89A14.5 14.5 0 1 0 33.32 35.11" fill="none" stroke="#4558c8" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="36.5" cy="24" r="4.6" fill="#ee5e37"/>
+  </g>
+  <text x="108" y="72" font-size="34" class="light">comment-to-lead</text>
+  <text x="48" y="124" font-size="20" class="light muted">Do comentário no Instagram ao lead qualificado, no seu Trello e na sua planilha.</text>
+
+  <!-- 1 comentário -->
+  <g class="s1">
+    <rect x="48" y="160" width="250" height="196" rx="32" fill="#d9b8f3"/>
+    <text x="72" y="196" font-size="15" class="light">1 · Comentário</text>
+    <rect x="72" y="214" width="202" height="46" rx="23" fill="#ffffff"/>
+    <text x="92" y="243" font-size="16">@maria  quero o guia</text>
+    <text x="72" y="294" font-size="14" class="light">Palavra-chave detectada</text>
+    <text x="72" y="318" font-size="14" class="light">no seu post</text>
+  </g>
+  <g class="a1"><path d="M302 258h22m-8-8l8 8-8 8" fill="none" stroke="#292b2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+  <!-- 2 DM -->
+  <g class="s2">
+    <rect x="330" y="160" width="250" height="196" rx="32" fill="#dff37d"/>
+    <text x="354" y="196" font-size="15" class="light">2 · DM automática</text>
+    <rect x="354" y="212" width="202" height="62" rx="24" fill="#ffffff"/>
+    <text x="372" y="238" font-size="14">Aqui está o material.</text>
+    <text x="372" y="258" font-size="14">Só me segue antes.</text>
+    <rect x="354" y="288" width="140" height="40" rx="20" fill="#292b2d"/>
+    <text x="378" y="313" font-size="14" style="fill:#fff">Já segui</text>
+  </g>
+  <g class="a2"><path d="M584 258h22m-8-8l8 8-8 8" fill="none" stroke="#292b2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+  <!-- 3 chat -->
+  <g class="s3">
+    <rect x="612" y="160" width="250" height="196" rx="32" fill="#4558c8"/>
+    <text x="636" y="196" font-size="15" class="light" style="fill:#fff">3 · Chat de qualificação</text>
+    <rect x="636" y="212" width="170" height="38" rx="19" fill="#ffffff"/>
+    <text x="652" y="236" font-size="14">Qual o seu nome?</text>
+    <rect x="722" y="260" width="116" height="38" rx="19" fill="#292b2d"/>
+    <text x="740" y="284" font-size="14" style="fill:#fff">Maria Souza</text>
+    <rect x="636" y="308" width="64" height="30" rx="15" fill="#ffffff"/>
+    <circle class="dot" cx="656" cy="323" r="3.5" fill="#292b2d"/><circle class="dot" cx="668" cy="323" r="3.5" fill="#292b2d"/><circle class="dot" cx="680" cy="323" r="3.5" fill="#292b2d"/>
+  </g>
+  <g class="a3"><path d="M866 258h22m-8-8l8 8-8 8" fill="none" stroke="#292b2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+  <!-- 4 lead -->
+  <g class="s4">
+    <rect x="894" y="160" width="258" height="196" rx="32" fill="#ee5e37"/>
+    <text x="918" y="196" font-size="15" class="light" style="fill:#000">4 · Lead no Trello e na planilha</text>
+    <rect x="918" y="214" width="210" height="62" rx="18" fill="#ffffff"/>
+    <text x="934" y="240" font-size="14">Maria Souza (@maria)</text>
+    <text x="934" y="260" font-size="13" class="light muted">Perfil Selecionado</text>
+    <rect x="918" y="288" width="210" height="44" rx="18" fill="#ffffff"/>
+    <circle cx="942" cy="310" r="12" fill="#dff37d"/>
+    <path class="tick" d="M936 310l5 5 9-10" fill="none" stroke="#292b2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="962" y="315" font-size="14">1 linha por lead</text>
+  </g>
+</svg>
