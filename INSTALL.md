@@ -211,6 +211,17 @@ Entre no painel, abra o *Dashboard* e use **Conectar Instagram**. Autorize a con
 
 **O agente cria a planilha e o script; o usuário só aprova.** Siga `integrations/google-sheets/README.md`: o agente usa o `clasp` para criar a planilha no Google Drive com o Apps Script ligado a ela, publicar e testar. O usuário ativa a API do Apps Script (um botão), aprova o login e autoriza o script uma vez. É opcional: sem planilha, os leads ficam no banco e no painel.
 
+### 7b. Trello (opcional)
+
+Um cartão por lead no quadro do pipeline: nasce quando a pessoa comenta (só com o @ do Instagram) e o **mesmo cartão** é atualizado, com nome, empresa, faturamento, e-mail, IA e WhatsApp, quando ela conclui o formulário. Sem duplicados; o vínculo fica em `contacts.trello_card_id`.
+
+1. Em `trello.com/power-ups/admin`, crie um aplicativo (sem Power-Up) e, na aba de autenticação, gere a **chave de API**. Gere também um **token** de leitura e escrita pelo link de autorização.
+2. Grave `TRELLO_API_KEY` e `TRELLO_TOKEN` no `.env.local` (o agente lê da tela e grava sem mostrar). Nunca no chat.
+3. Rode `npm run trello:check`: confere a chave, lista as listas do quadro (`TRELLO_BOARD_SHORTLINK` muda o quadro) e grava `TRELLO_BOARD_ID` e `TRELLO_LIST_ID` (lista "Perfil Selecionado"; `TRELLO_LIST_NAME` muda).
+4. Rode `npm run migrate` (cria a coluna), cadastre as quatro variáveis `TRELLO_*` na Vercel e publique de novo.
+
+Sem as variáveis, a integração fica desligada e o resto funciona normalmente.
+
 ### 8. Conferir tudo
 
 ```bash
