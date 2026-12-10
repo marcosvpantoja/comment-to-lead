@@ -12,7 +12,7 @@ export default function FunnelChat({
 }: {
   funnel: Pick<
     Funnel,
-    "id" | "name" | "destination_url" | "agent_name" | "agent_company" | "agent_photo_url"
+    "id" | "name" | "destination_url" | "agent_name" | "agent_company"
   >;
   contactId: string | null;
 }) {
@@ -21,7 +21,6 @@ export default function FunnelChat({
   const agent = {
     name: funnel.agent_name,
     company: funnel.agent_company,
-    photoUrl: funnel.agent_photo_url,
   };
 
   // O lead é gravado enquanto a tela de preparação roda. A navegação só

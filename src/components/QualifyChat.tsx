@@ -205,23 +205,6 @@ export default function QualifyChat({
     >
       <div className="flex h-full w-full max-w-lg flex-col overflow-hidden bg-surface sm:h-[80vh] sm:max-h-[680px] sm:rounded-[32px]">
         <div className="flex items-center gap-3 px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:pt-5">
-          <div className="relative h-11 w-11 shrink-0">
-            {agent.photoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- URL configurada por funil, domínio livre
-              <img
-                src={agent.photoUrl}
-                alt={agent.name ?? "Atendente"}
-                width={44}
-                height={44}
-                className="h-11 w-11 rounded-full object-cover"
-              />
-            ) : (
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--tone-blue)] text-base font-light text-white">
-                {(agent.name ?? "A").trim().charAt(0).toUpperCase()}
-              </span>
-            )}
-            <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-[var(--tone-lime)] ring-2 ring-white" />
-          </div>
           <div>
             <p className="text-base font-normal">{agent.name ?? "Atendimento"}</p>
             <p className="text-xs font-light text-foreground/50">

@@ -101,12 +101,9 @@ export async function getFunnelLeads(funnelId: string): Promise<FunnelLead[]> {
 function readAgent(formData: FormData) {
   const text = (key: string, max: number) =>
     String(formData.get(key) ?? "").trim().slice(0, max) || null;
-  const photo = text("agent_photo_url", 500);
-  if (photo && !isValidUrl(photo)) throw new Error("Informe um link de foto válido (http/https)");
   return {
     agent_name: text("agent_name", 60),
     agent_company: text("agent_company", 60),
-    agent_photo_url: photo,
   };
 }
 

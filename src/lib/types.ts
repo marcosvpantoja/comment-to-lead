@@ -97,7 +97,6 @@ export interface Funnel {
 export interface ChatAgent {
   name: string | null;
   company: string | null;
-  photoUrl: string | null;
 }
 
 export interface FunnelLeadAnswers {

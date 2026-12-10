@@ -62,16 +62,6 @@ export default function FunnelForm({
             placeholder="Ex: Sua Empresa"
           />
         </label>
-        <label className="flex flex-col gap-1.5">
-          <span className={labelClass}>Link da foto</span>
-          <input
-            name="agent_photo_url"
-            defaultValue={funnel?.agent_photo_url ?? ""}
-            type="url"
-            className={inputClass}
-            placeholder="https://.../foto.jpg"
-          />
-        </label>
       </Section>
 
       <SubmitButton
