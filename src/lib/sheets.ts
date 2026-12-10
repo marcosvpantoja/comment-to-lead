@@ -26,7 +26,7 @@ export async function pushLeadToSheets(payload: LeadSheetPayload) {
     await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...payload, data: new Date().toLocaleString("pt-BR") }),
+      body: JSON.stringify({ ...payload, data: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) }),
     });
   } catch (err) {
     console.error("Erro enviando lead pro Sheets:", err);
