@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { matchesKeyword } from "@/lib/match";
 import { pushLeadToSheets } from "@/lib/sheets";
+import { syncTrelloCard } from "@/lib/trello";
 import { DEFAULT_FOLLOW_GATE_TEXT, DEFAULT_OPTIN_BUTTON_LABEL } from "@/lib/automationDefaults";
 import type { Automation, Contact } from "@/lib/types";
 
@@ -165,6 +166,12 @@ export async function handleCommentChange(
       instagram: contact.username ? `@${contact.username}` : null,
       origem: matched.name,
     });
+    await syncTrelloCard(supabase, contact.id, {
+      lead_id: contact.id,
+      fase: "Automação",
+      instagram: contact.username ? `@${contact.username}` : null,
+      origem: matched.name,
+    });
   }
 
   // Resposta privada: fura a janela de 24h, 1 vez por comentário (índice único cuida do dedup).
@@ -292,6 +299,12 @@ export async function handleMessagingEvent(
 
   if (isNew) {
     await pushLeadToSheets({
+      lead_id: contact.id,
+      fase: "Automação",
+      instagram: contact.username ? `@${contact.username}` : null,
+      origem: matched.name,
+    });
+    await syncTrelloCard(supabase, contact.id, {
       lead_id: contact.id,
       fase: "Automação",
       instagram: contact.username ? `@${contact.username}` : null,

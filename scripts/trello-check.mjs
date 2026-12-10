@@ -31,7 +31,12 @@ try {
     writeFileSync(ENV, new RegExp(`^${k}=`, "m").test(t) ? t.replace(new RegExp(`^${k}=.*$`, "m"), `${k}=${v}`) : `${t.replace(/\n*$/, "\n")}${k}=${v}\n`);
   };
   setVar("TRELLO_BOARD_ID", board.id);
-  console.log("ok  TRELLO_BOARD_ID gravado no .env.local");
+  // Lista de entrada dos cartões: por padrão "Perfil Selecionado" (TRELLO_LIST_NAME muda).
+  const alvo = process.env.TRELLO_LIST_NAME || "Perfil Selecionado";
+  const lista = board.lists.find((l) => l.name.trim() === alvo);
+  if (!lista) throw new Error(`Lista "${alvo}" não existe no quadro`);
+  setVar("TRELLO_LIST_ID", lista.id);
+  console.log(`ok  TRELLO_BOARD_ID e TRELLO_LIST_ID (${alvo}) gravados no .env.local`);
 } catch (e) {
   console.error("Falhou:", e.message.replace(key, "<chave>").replace(token, "<token>"));
   process.exit(1);

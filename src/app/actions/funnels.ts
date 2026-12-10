@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase";
 import { isDemo, demoStore } from "@/lib/demo";
 import { pushLeadToSheets } from "@/lib/sheets";
+import { syncTrelloCard } from "@/lib/trello";
 import type { Funnel, FunnelLead, FunnelLeadAnswers } from "@/lib/types";
 
 function slugify(value: string) {
@@ -240,6 +241,19 @@ export async function submitFunnelLead(
   if (error) console.error("Erro salvando lead do formulário:", error.message);
 
   await pushLeadToSheets({
+    lead_id: linkedContactId ?? lead?.id ?? `${funnelId}:${answers.whatsapp || answers.email || answers.nome}`,
+    fase: "Formulário",
+    nome: answers.nome,
+    empresa: answers.empresa,
+    faturamento: answers.faturamento,
+    email: answers.email,
+    ia: answers.ia,
+    whatsapp: answers.whatsapp,
+    instagram: contactUsername ? `@${contactUsername}` : null,
+    agendamento: "Sem agendamento",
+    origem: funnelName,
+  });
+  await syncTrelloCard(supabase, linkedContactId, {
     lead_id: linkedContactId ?? lead?.id ?? `${funnelId}:${answers.whatsapp || answers.email || answers.nome}`,
     fase: "Formulário",
     nome: answers.nome,

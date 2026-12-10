@@ -53,6 +53,7 @@ export interface Contact {
   first_contact_at: string;
   last_user_reply_at: string | null;
   last_automation_id: string | null;
+  trello_card_id?: string | null;
 }
 
 export type QueueKind =

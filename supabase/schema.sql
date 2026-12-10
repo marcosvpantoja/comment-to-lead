@@ -120,6 +120,8 @@ create table if not exists contacts (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+-- Cartão do Trello deste contato (um por pessoa). Opcional: só preenchido com Trello ligado.
+alter table contacts add column if not exists trello_card_id text;
 
 -- ---------------------------------------------------------------------
 -- queue: fila de envio com trava atômica
