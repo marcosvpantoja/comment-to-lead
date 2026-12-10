@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Instalação assistida por agente</title>
+  <desc id="d">Um agente recebe o pedido de instalar e vai marcando cada etapa: Supabase, Vercel, agendador, Meta, planilha, Trello e a conferência final.</desc>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #eff0f6; font-size: 18px; }
+    .dim { fill: #9a9ca3; }
+    .ok { fill: #dff37d; }
+    .row { opacity: 0; }
+    .r1{animation:row 14s infinite;animation-delay:0s}
+    .r2{animation:row 14s infinite;animation-delay:1.3s}.r3{animation:row 14s infinite;animation-delay:2.4s}.r4{animation:row 14s infinite;animation-delay:3.5s}
+    .r5{animation:row 14s infinite;animation-delay:4.6s}.r6{animation:row 14s infinite;animation-delay:5.7s}.r7{animation:row 14s infinite;animation-delay:6.8s}.r8{animation:row 14s infinite;animation-delay:8.2s}
+    @keyframes row { 0%{opacity:0;transform:translateX(-8px)} 3%,88%{opacity:1;transform:translateX(0)} 96%,100%{opacity:0} }
+    .type { animation: type 14s steps(70,end) infinite; }
+    @keyframes type { 0%{clip-path:inset(0 100% 0 0)} 6%,92%{clip-path:inset(0 0 0 0)} 98%,100%{clip-path:inset(0 100% 0 0)} }
+    .caret { animation: blink 1s steps(1) infinite; } @keyframes blink { 50%{opacity:0} }
+    @media (prefers-reduced-motion: reduce) { .row,.type,.caret{animation:none;opacity:1;clip-path:none} }
+  </style>
+  <rect width="1200" height="420" rx="32" fill="#292b2d"/>
+  <circle cx="44" cy="38" r="7" fill="#ee5e37"/><circle cx="68" cy="38" r="7" fill="#dff37d"/><circle cx="92" cy="38" r="7" fill="#d9b8f3"/>
+  <g class="type"><text x="40" y="92"><tspan class="dim">$</tspan> Instale o comment-to-lead seguindo o INSTALL.md</text></g>
+  <rect class="caret" x="760" y="76" width="10" height="20" fill="#eff0f6"/>
+  <g class="row r1"><text x="40" y="140"><tspan class="ok">✓</tspan> Supabase: projeto novo criado e esquema aplicado</text></g>
+  <g class="row r2"><text x="40" y="172"><tspan class="ok">✓</tspan> Vercel: app publicado e variáveis cadastradas</text></g>
+  <g class="row r3"><text x="40" y="204"><tspan class="ok">✓</tspan> Agendador: 2 tarefas ativas</text></g>
+  <g class="row r4"><text x="40" y="236"><tspan class="ok">✓</tspan> Meta: webhook validado (comments, messages)</text></g>
+  <g class="row r5"><text x="40" y="268"><tspan class="ok">✓</tspan> Planilha: script publicado e testado</text></g>
+  <g class="row r6"><text x="40" y="300"><tspan class="ok">✓</tspan> Trello: um cartão por lead (opcional)</text></g>
+  <g class="row r7"><text x="40" y="332"><tspan class="dim">→</tspan> Você: login, segundo fator, aprovar permissões</text></g>
+  <g class="row r8"><text x="40" y="380"><tspan class="dim">$</tspan> npm run check <tspan class="ok">Tudo certo.</tspan></text></g>
+</svg>

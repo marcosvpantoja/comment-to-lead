@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d">
+  <title id="t">Números do sistema anterior</title>
+  <desc id="d">Contatos e leads por mês, de julho a novembro de 2026: 92, 493, 522, 295 e 660 contatos; 52, 84, 26 e 70 leads de agosto a novembro.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #292b2d; }
+    .axis { stroke: #e2e3ea; stroke-width: 2; } .m { font-size: 16px; text-anchor: middle; fill: #6b6d70; } .v { font-size: 15px; text-anchor: middle; font-weight: 500; }
+    .bar { transform-box: fill-box; transform-origin: bottom; animation: grow 9s cubic-bezier(.2,.8,.2,1) infinite; }
+    .c1{animation-delay:0s}.l1{animation-delay:.1s}.c2{animation-delay:.25s}.l2{animation-delay:.35s}.c3{animation-delay:.5s}.l3{animation-delay:.6s}.c4{animation-delay:.75s}.l4{animation-delay:.85s}.c5{animation-delay:1s}.l5{animation-delay:1.1s}
+    @keyframes grow { 0%{transform:scaleY(0)} 12%,88%{transform:scaleY(1)} 96%,100%{transform:scaleY(0)} }
+    .val { animation: fade 9s infinite; } @keyframes fade { 0%,8%{opacity:0} 16%,88%{opacity:1} 96%,100%{opacity:0} }
+    .card { animation: pop 9s infinite; opacity: 0; } .k1{animation-delay:1.4s}.k2{animation-delay:1.7s}.k3{animation-delay:2s}
+    @keyframes pop { 0%{opacity:0;transform:translateX(12px)} 8%,88%{opacity:1;transform:translateX(0)} 96%,100%{opacity:0} }
+    @media (prefers-reduced-motion: reduce) { .bar,.val,.card{animation:none;opacity:1;transform:none} }
+  </style>
+  <rect width="1200" height="420" rx="32" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="418" rx="31" fill="none" stroke="#e2e3ea" stroke-width="2"/>
+  <text x="48" y="58" font-size="26" style="font-weight:300">Contatos e leads por mês</text>
+  <rect x="48" y="78" width="14" height="14" rx="4" fill="#4558c8"/><text x="70" y="90" font-size="15">contatos no Instagram</text>
+  <rect x="250" y="78" width="14" height="14" rx="4" fill="#ee5e37"/><text x="272" y="90" font-size="15">leads no chat</text>
+  <line class="axis" x1="48" y1="350" x2="760" y2="350"/>
+  <!-- escala: 700 contatos = 220 px -->
+  <g>
+    <rect class="bar c1" x="72"  y="321" width="52" height="29" rx="10" fill="#4558c8"/><text class="v val" x="98" y="313">92</text>
+    <text class="v val" x="150" y="343" style="font-weight:300;fill:#6b6d70;font-size:13px">n/d</text>
+    <text class="m" x="124" y="378">jul</text>
+
+    <rect class="bar c2" x="200" y="195" width="52" height="155" rx="10" fill="#4558c8"/><text class="v val" x="226" y="187">493</text>
+    <rect class="bar l2" x="256" y="333" width="52" height="17" rx="8" fill="#ee5e37"/><text class="v val" x="282" y="325">52</text>
+    <text class="m" x="254" y="378">ago</text>
+
+    <rect class="bar c3" x="328" y="186" width="52" height="164" rx="10" fill="#4558c8"/><text class="v val" x="354" y="178">522</text>
+    <rect class="bar l3" x="384" y="324" width="52" height="26" rx="8" fill="#ee5e37"/><text class="v val" x="410" y="316">84</text>
+    <text class="m" x="382" y="378">set</text>
+
+    <rect class="bar c4" x="456" y="257" width="52" height="93" rx="10" fill="#4558c8"/><text class="v val" x="482" y="249">295</text>
+    <rect class="bar l4" x="512" y="342" width="52" height="8" rx="4" fill="#ee5e37"/><text class="v val" x="538" y="334">26</text>
+    <text class="m" x="510" y="378">out</text>
+
+    <rect class="bar c5" x="584" y="142" width="52" height="208" rx="10" fill="#4558c8"/><text class="v val" x="610" y="134">660</text>
+    <rect class="bar l5" x="640" y="328" width="52" height="22" rx="8" fill="#ee5e37"/><text class="v val" x="666" y="320">70</text>
+    <text class="m" x="638" y="378">nov*</text>
+  </g>
+  <text x="48" y="406" font-size="13" style="fill:#6b6d70">* novembro parcial · fonte: docs/etapas/00-diagnostico.md · agregados, sem dado pessoal</text>
+
+  <g class="card k1"><rect x="800" y="110" width="352" height="64" rx="24" fill="#d9b8f3"/><text x="824" y="140" font-size="26" style="font-weight:500">2.062</text><text x="824" y="162" font-size="14">contatos no Instagram, jul a nov</text></g>
+  <g class="card k2"><rect x="800" y="190" width="352" height="64" rx="24" fill="#dff37d"/><text x="824" y="220" font-size="26" style="font-weight:500">232</text><text x="824" y="242" font-size="14">leads · cerca de 10% dos contatos · ~2 por dia</text></g>
+  <g class="card k3"><rect x="800" y="270" width="352" height="64" rx="24" fill="#4558c8"/><text x="824" y="300" font-size="26" style="font-weight:500;fill:#fff">96%</text><text x="824" y="322" font-size="14" style="fill:#fff">dos leads vêm de um único funil (223 de 232)</text></g>
+</svg>

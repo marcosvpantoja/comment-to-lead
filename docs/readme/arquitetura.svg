@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Arquitetura</title>
+  <desc id="d">A Meta envia o webhook ao app na Vercel, que grava no Supabase, envia DMs de volta pela Meta e replica o lead na planilha e no Trello.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #292b2d; }
+    .t1 { font-size: 22px; font-weight: 500; } .t2 { font-size: 15px; font-weight: 300; } .lab { font-size: 14px; fill: #6b6d70; font-weight: 300; }
+    .flow { fill: none; stroke: #292b2d; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 3 11; animation: flow 1.2s linear infinite; }
+    .flow.r { animation-direction: reverse; }
+    @keyframes flow { to { stroke-dashoffset: -28; } }
+    .head { fill: #292b2d; }
+    .bob { animation: bob 4s ease-in-out infinite; } .bob2 { animation: bob 4s ease-in-out infinite; animation-delay: -1.3s } .bob3 { animation: bob 4s ease-in-out infinite; animation-delay: -2.6s }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    @media (prefers-reduced-motion: reduce) { .flow,.bob,.bob2,.bob3{animation:none} }
+  </style>
+  <rect width="1200" height="440" rx="32" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="438" rx="31" fill="none" stroke="#e2e3ea" stroke-width="2"/>
+
+  <!-- setas (atrás das caixas) -->
+  <path class="flow" d="M250 175 H395"/><polygon class="head" points="395,168 407,175 395,182"/>
+  <path class="flow r" d="M407 235 H262"/><polygon class="head" points="262,228 250,235 262,242"/>
+  <path class="flow" d="M690 150 H775"/><polygon class="head" points="775,143 787,150 775,157"/>
+  <path class="flow r" d="M787 190 H702"/><polygon class="head" points="702,183 690,190 702,197"/>
+  <path class="flow" d="M600 290 V325 H775"/><polygon class="head" points="775,318 787,325 775,332"/>
+  <path class="flow" d="M600 290 V385 H985"/><polygon class="head" points="985,378 997,385 985,392"/>
+
+  <text class="lab" x="260" y="160">comentário, mensagem</text>
+  <text class="lab" x="268" y="262">DM, resposta pública</text>
+  <text class="lab" x="708" y="140">lê e grava</text>
+  <text class="lab" x="700" y="214">a cada minuto</text>
+
+  <g class="bob">
+    <rect class="box" x="40" y="130" width="210" height="150" rx="32" fill="#d9b8f3"/>
+    <text class="t1" x="64" y="186">Instagram</text><text class="t2" x="64" y="214">e API da Meta</text><text class="t2" x="64" y="238">webhook · OAuth</text>
+  </g>
+  <g class="bob2">
+    <rect class="box" x="410" y="110" width="280" height="180" rx="32" fill="#4558c8"/>
+    <text class="t1" x="436" y="166" style="fill:#fff">App na Vercel</text><text class="t2" x="436" y="196" style="fill:#fff">Next.js · painel</text><text class="t2" x="436" y="220" style="fill:#fff">webhook · formulário em chat</text><text class="t2" x="436" y="244" style="fill:#fff">IA opcional (Groq)</text>
+  </g>
+  <g class="bob3">
+    <rect class="box" x="790" y="100" width="240" height="120" rx="32" fill="#dff37d"/>
+    <text class="t1" x="814" y="150">Supabase</text><text class="t2" x="814" y="178">banco · fila de envio</text><text class="t2" x="814" y="200">agendador (pg_cron)</text>
+  </g>
+  <g class="bob">
+    <rect class="box" x="790" y="290" width="200" height="70" rx="28" fill="#ffffff" stroke="#e2e3ea" stroke-width="2"/>
+    <text class="t1" x="814" y="332" style="font-size:20px">Planilha do Google</text>
+  </g>
+  <g class="bob2">
+    <rect class="box" x="1000" y="350" width="170" height="70" rx="28" fill="#ee5e37"/>
+    <text class="t1" x="1024" y="392" style="font-size:20px;fill:#000">Trello</text>
+  </g>
+</svg>

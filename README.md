@@ -2,11 +2,26 @@
   <img src="docs/readme/hero.svg" alt="comment-to-lead: do comentário no Instagram ao lead qualificado" width="100%">
 </p>
 
-# comment-to-lead
+<p align="center"><b>Automação de Instagram que leva uma pessoa do comentário ao lead qualificado.</b><br>
+Para uso local, instalado por você e pronto para ser operado por agentes (MCP).</p>
 
-Automação de Instagram que leva uma pessoa **do comentário ao lead qualificado**: ela comenta uma palavra-chave, recebe uma DM, preenche um formulário em formato de chat, libera o material, e o lead cai na sua planilha e no seu Trello.
+| Para quê | Como roda | Estado |
+|---|---|---|
+| Responder comentários e DMs, qualificar em um chat e enviar o lead à planilha e ao Trello | Sua cópia: Supabase + Vercel + seu Instagram profissional | Em uso. Instalação testada de ponta a ponta |
 
-## Para uso local, já pronto para agentes (MCP)
+## Índice
+
+1. [O que é](#o-que-é)
+2. [Como funciona](#como-funciona)
+3. [Telas](#telas)
+4. [Arquitetura](#arquitetura)
+5. [Instalar](#instalar)
+6. [O que se conecta](#o-que-se-conecta)
+7. [Números do sistema anterior](#números-do-sistema-anterior)
+8. [Estado e limites](#estado-e-limites)
+9. [Estudo de caso](#estudo-de-caso)
+
+## O que é
 
 - **É a sua cópia, não um serviço.** Cada pessoa instala o próprio sistema: banco no seu projeto Supabase, app na sua conta da Vercel, ligado ao seu Instagram profissional. Nada passa por servidor de terceiros e não há conta compartilhada.
 - **Projetado para ser instalado e operado por um agente.** O guia foi escrito para agentes que usam ferramentas **MCP** (Supabase, Vercel, Google Sheets, GitHub) e linhas de comando. O agente cria os recursos, lê as chaves e as grava; você só entra nas contas, passa pelo segundo fator e aprova permissões. Segredos nunca passam pelo chat.
@@ -14,11 +29,13 @@ Automação de Instagram que leva uma pessoa **do comentário ao lead qualificad
 
 ## Como funciona
 
-1. A pessoa comenta uma palavra-chave no seu post (ou responde a um story, ou manda DM).
-2. Recebe uma DM pedindo para seguir a conta, com um botão. O toque abre a janela de 24 horas da Meta.
-3. O sistema envia o link do formulário e até três lembretes, em horários que você define.
-4. O formulário abre em formato de chat, dentro do Instagram. O material só é liberado depois dele.
-5. O lead vira uma linha na planilha e **um cartão no Trello**, criado no comentário e atualizado quando o formulário é concluído.
+<p align="center"><img src="docs/readme/fluxo.svg" alt="Cinco etapas: comentário, DM, link e lembretes, chat e lead" width="100%"></p>
+
+1. A pessoa **comenta** uma palavra-chave no seu post (ou responde a um story, ou manda DM).
+2. Recebe uma **DM** pedindo para seguir a conta, com um botão. O toque abre a janela de 24 horas da Meta.
+3. O sistema envia o **link e até três lembretes**, em horários que você define.
+4. O formulário abre em formato de **chat**, dentro do Instagram. O material só é liberado depois dele.
+5. O **lead** vira uma linha na planilha e um cartão no Trello, criado no comentário e atualizado quando o formulário é concluído.
 
 ## Telas
 
@@ -28,13 +45,29 @@ Automação de Instagram que leva uma pessoa **do comentário ao lead qualificad
 | **Formulários** | **Chat de qualificação** |
 | ![Formulários](docs/design/tela-formularios.png) | ![Chat](docs/design/tela-chat.png) |
 
+## Arquitetura
+
+<p align="center"><img src="docs/readme/arquitetura.svg" alt="Instagram e Meta, app na Vercel, Supabase, planilha e Trello" width="100%"></p>
+
+| Peça | O que faz |
+|---|---|
+| **Meta (Instagram)** | Envia os comentários e mensagens por webhook; recebe as DMs e respostas públicas |
+| **App na Vercel** | Next.js: webhook, painel, formulário em chat e botão "Escrever com IA" |
+| **Supabase** | Banco, fila de envio com trava e agendador (`pg_cron`) que dispara o envio a cada minuto |
+| **Planilha** | Uma linha por lead, atualizada ao concluir o formulário |
+| **Trello** | Um cartão por lead no seu quadro |
+
+O diagrama completo, com as dez decisões de arquitetura, está em [`docs/etapas/03-arquitetura.md`](docs/etapas/03-arquitetura.md).
+
 ## Instalar
 
-O caminho recomendado é pedir ao seu agente (Claude Code ou outro com acesso ao terminal e ao navegador):
+<p align="center"><img src="docs/readme/instalacao.svg" alt="Agente instalando: Supabase, Vercel, agendador, Meta, planilha e Trello" width="100%"></p>
+
+**Recomendado: peça ao seu agente** (Claude Code ou outro com acesso ao terminal e ao navegador):
 
 > Instale o comment-to-lead seguindo a seção "Instalação assistida por agente" do `INSTALL.md`.
 
-Para só experimentar, sem configurar nada (dados fictícios, em memória):
+**Só para experimentar**, sem configurar nada (dados fictícios, em memória):
 
 ```bash
 git clone https://github.com/marcosvpantoja/comment-to-lead.git
@@ -44,7 +77,23 @@ npm run setup
 npm run dev
 ```
 
-O passo a passo completo, com o que cada ferramenta faz e onde a pessoa precisa agir, está em [`INSTALL.md`](INSTALL.md). Depois de instalar, `npm run check -- --app <endereço> --meta` confere tudo.
+<details>
+<summary>Comandos do projeto</summary>
+
+| Comando | O que faz |
+|---|---|
+| `npm run setup` | Cria o `.env.local` e gera os segredos |
+| `npm run dev` | Roda localmente (modo demonstração se não houver banco) |
+| `npm run migrate` | Aplica o esquema no seu banco |
+| `npm run check` | Confere variáveis, banco, agendador, planilha e, com `--app <endereço> --meta`, o app e a Meta |
+| `npm run trello:check` | Confere a chave do Trello e grava o quadro e a lista |
+| `npm run test:sheets` | Testa o envio de um lead à planilha |
+
+</details>
+
+O passo a passo completo, com o que cada ferramenta faz e onde a pessoa precisa agir, está em [`INSTALL.md`](INSTALL.md).
+
+**Primeiro uso:** em *Formulários*, crie um formulário com o link do material; em *Automações*, crie uma automação com a palavra-chave e o link do formulário; comente a palavra-chave em um post, **de outra conta**.
 
 ## O que se conecta
 
@@ -59,7 +108,9 @@ O passo a passo completo, com o que cada ferramenta faz e onde a pessoa precisa 
 
 ## Números do sistema anterior
 
-O sistema vem de um uso real: a [29Tech](https://vintenove.com) o usa para atrair PMEs com conteúdo. Estes são os números agregados, sem nenhum dado pessoal, de julho a novembro de 2026:
+O sistema vem de um uso real: a [29Tech](https://vintenove.com) o usa para atrair PMEs com conteúdo. Os números abaixo são agregados, sem nenhum dado pessoal, de julho a novembro de 2026.
+
+<p align="center"><img src="docs/readme/numeros.svg" alt="Contatos e leads por mês, de julho a novembro de 2026" width="100%"></p>
 
 | Mês | Contatos no Instagram | Leads no chat |
 |---|---|---|
@@ -72,20 +123,39 @@ O sistema vem de um uso real: a [29Tech](https://vintenove.com) o usa para atrai
 
 - **Conversão:** cerca de 10% dos contatos viram lead (210 dos 232 leads têm origem rastreada em um contato do Instagram).
 - **Volume:** cerca de dois leads por dia.
-- **Concentração:** 96% dos leads (223 de 232) vêm de um único funil, o que sugere que o tema do material pesa mais do que o desenho do chat. É uma hipótese ainda a validar.
+- **Concentração:** 96% dos leads (223 de 232) vêm de um único funil. Isso sugere que o tema do material pesa mais do que o desenho do chat, mas é uma hipótese ainda a validar.
 
-**O que o sistema antigo não media** (e portanto não há número):
+<details>
+<summary><b>O que o sistema anterior não media</b> (taxa de resposta, abandono, uso da IA)</summary>
 
-- **Taxa de resposta dos leads à abordagem do time.** A abordagem acontece fora do sistema, e não existia registro da resposta. A métrica principal do estudo de caso depende disso e ficou sem valor.
+Estes itens **não têm número**, e o README não inventa nenhum:
+
+- **Taxa de resposta dos leads à abordagem do time.** A abordagem acontece fora do sistema, e não existia registro da resposta. A métrica principal do estudo de caso depende disso.
 - **Abandono do formulário.** O lead só era gravado quando o chat terminava, então não há taxa de conclusão nem abandono por pergunta.
 - **Contatos inválidos.** Não havia validação de contato no servidor.
-- **Uso da IA.** O botão "Escrever com IA" só gera texto para o campo, e o sistema não registra quantas vezes foi usado nem quanto do texto foi aproveitado. Já a IA que **classificaria as respostas ao lembrete** é só uma hipótese avaliada em `docs/etapas/06-hipotese-ia.md`, com critérios de sucesso que são palpites, e não foi construída.
+- **Uso da IA.** O botão "Escrever com IA" só gera texto para o campo, e o sistema não registra quantas vezes foi usado nem quanto do texto foi aproveitado. Já a IA que **classificaria as respostas ao lembrete** é só uma hipótese avaliada em [`docs/etapas/06-hipotese-ia.md`](docs/etapas/06-hipotese-ia.md), com critérios de sucesso que são palpites, e não foi construída.
 
-Os números e as lacunas estão detalhados em [`docs/etapas/00-diagnostico.md`](docs/etapas/00-diagnostico.md) e [`docs/etapas/01-metricas.md`](docs/etapas/01-metricas.md).
+Detalhes em [`docs/etapas/00-diagnostico.md`](docs/etapas/00-diagnostico.md) e [`docs/etapas/01-metricas.md`](docs/etapas/01-metricas.md).
+
+</details>
+
+## Estado e limites
+
+| | Estado |
+|---|---|
+| Código em `src/` e `supabase/` | **Em uso.** Next.js, Supabase, webhooks da Meta, painel, formulários em chat, planilha, Trello |
+| Instalação assistida por agente | **Testada de ponta a ponta** em uma instalação real. O app da Meta em modo de desenvolvimento com contas de terceiros **não foi testado** |
+| Entrega 1 (sessões, lembretes condicionais, painel de abandono) | **Não implementada.** Está especificada. Hoje os lembretes saem mesmo para quem já concluiu o formulário |
+| Documentos em `docs/` | **Escritos.** Diagnóstico, persona, métricas, estratégia, arquitetura, histórias e design |
+
+- **Evidência pequena.** Cerca de 2.000 contatos e 232 leads, com 96% em um único funil. As personas vêm de relato do dono do produto, sem entrevistas.
+- **Sem metas.** As metas das métricas só serão fixadas depois de quatro semanas de medição.
+- **Meta.** Automação de comentários e DMs exige cuidado: uma restrição de conta é difícil de reverter. O guia manda parar e relatar, e não improvisar, quando a Meta recusa algo.
+- **Segurança.** O painel usa uma senha única, sem limite de tentativas, e o segredo do agendador vai na URL. As dívidas técnicas estão em `docs/etapas/03-arquitetura.md` e em `INSTALL.md`.
 
 ## Estudo de caso
 
-O repositório também documenta o raciocínio de produto, arquitetura e design para evoluir o sistema. Cada mudança de rumo está registrada com o que era antes, o que ficou, o motivo e a fonte, em [`docs/evolucao.md`](docs/evolucao.md).
+O repositório também documenta o raciocínio de produto, arquitetura e design para evoluir o sistema. Cada mudança de rumo está registrada com o que era antes, o que ficou, o motivo e a fonte, em [`docs/evolucao.md`](docs/evolucao.md). A primeira versão era a Central de Funis, preservada na tag `v0-central-de-funis`.
 
 <details>
 <summary>Ordem de leitura</summary>
@@ -105,23 +175,3 @@ O repositório também documenta o raciocínio de produto, arquitetura e design 
 13. [`docs/design/design-system.md`](docs/design/design-system.md) e [`docs/branding/branding-book.md`](docs/branding/branding-book.md): design system e marca.
 
 </details>
-
-## O que está pronto e o que é plano
-
-| | Estado |
-|---|---|
-| Código em `src/` e `supabase/` | **Em uso.** Next.js, Supabase, webhooks da Meta, painel, formulários em chat, planilha, Trello |
-| Instalação assistida por agente | **Testada de ponta a ponta** em uma instalação real. Os passos da Meta ainda pedem cuidado: o app em modo de desenvolvimento com contas de terceiros **não foi testado** |
-| Entrega 1 (sessões, lembretes condicionais, painel de abandono) | **Não implementada.** Está especificada, ainda não construída. Hoje os lembretes saem mesmo para quem já concluiu o formulário |
-| Documentos em `docs/` | **Escritos.** Diagnóstico, persona, métricas, estratégia, arquitetura, histórias e design |
-
-## Limites
-
-- **Evidência pequena.** Cerca de 2.000 contatos e 232 leads, com 96% em um único funil. As personas vêm de relato do dono do produto, sem entrevistas.
-- **Sem metas.** As metas das métricas só serão fixadas depois de quatro semanas de medição.
-- **Meta.** Automação de comentários e DMs exige cuidado: uma restrição de conta é difícil de reverter. O guia manda parar e relatar, e não improvisar, quando a Meta recusa algo.
-- **Segurança.** O painel usa uma senha única, sem limite de tentativas, e o segredo do agendador vai na URL. As dívidas técnicas conhecidas estão em `docs/etapas/03-arquitetura.md` e em `INSTALL.md`.
-
-## Histórico
-
-A primeira versão era a Central de Funis, só com o formulário de qualificação, preservada na tag `v0-central-de-funis`. A versão atual é a automação de Instagram completa, que a sucedeu.

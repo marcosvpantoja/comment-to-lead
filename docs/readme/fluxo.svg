@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="t d">
+  <title id="t">Como funciona</title>
+  <desc id="d">Cinco etapas: comentário, DM, link e lembretes, chat de qualificação e lead na planilha e no Trello.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #292b2d; text-anchor: middle; }
+    .sub { fill: #6b6d70; font-weight: 300; }
+    .track { stroke: #e2e3ea; stroke-width: 6; stroke-linecap: round; }
+    .prog { stroke: #4558c8; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 960; animation: prog 10s ease-in-out infinite; }
+    @keyframes prog { 0%{stroke-dashoffset:960} 80%,92%{stroke-dashoffset:0} 100%{stroke-dashoffset:960} }
+    .n circle { fill: #eff0f6; stroke: #e2e3ea; stroke-width: 2; }
+    .n1 circle { animation: on 10s infinite; animation-delay: 0s }
+    .n2 circle { animation: on 10s infinite; animation-delay: 1.6s }
+    .n3 circle { animation: on 10s infinite; animation-delay: 3.2s }
+    .n4 circle { animation: on 10s infinite; animation-delay: 4.8s }
+    .n5 circle { animation: on 10s infinite; animation-delay: 6.4s }
+    @keyframes on { 0%,3%{fill:#eff0f6} 6%,86%{fill:#4558c8;stroke:#4558c8} 94%,100%{fill:#eff0f6} }
+    .n text.num { font-size: 22px; font-weight: 500; }
+    .lbl { font-size: 20px; font-weight: 500; }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 10s infinite; opacity: 0; fill: none; stroke: #4558c8; stroke-width: 3; }
+    .p1{animation-delay:0s}.p2{animation-delay:1.6s}.p3{animation-delay:3.2s}.p4{animation-delay:4.8s}.p5{animation-delay:6.4s}
+    @keyframes pulse { 0%{opacity:.7;transform:scale(1)} 9%{opacity:0;transform:scale(1.7)} 100%{opacity:0;transform:scale(1.7)} }
+    @media (prefers-reduced-motion: reduce) { .prog{animation:none;stroke-dashoffset:0} .n circle{animation:none;fill:#4558c8;stroke:#4558c8} .pulse{animation:none} }
+  </style>
+  <rect width="1200" height="260" rx="32" fill="#ffffff"/>
+  <rect x="1" y="1" width="1198" height="258" rx="31" fill="none" stroke="#e2e3ea" stroke-width="2"/>
+  <line class="track" x1="140" y1="95" x2="1060" y2="95"/>
+  <line class="prog" x1="140" y1="95" x2="1060" y2="95"/>
+  <g class="n n1"><circle cx="140" cy="95" r="34"/><text class="num" x="140" y="103" style="fill:#fff">1</text></g>
+  <g class="n n2"><circle cx="370" cy="95" r="34"/><text class="num" x="370" y="103" style="fill:#fff">2</text></g>
+  <g class="n n3"><circle cx="600" cy="95" r="34"/><text class="num" x="600" y="103" style="fill:#fff">3</text></g>
+  <g class="n n4"><circle cx="830" cy="95" r="34"/><text class="num" x="830" y="103" style="fill:#fff">4</text></g>
+  <g class="n n5"><circle cx="1060" cy="95" r="34"/><text class="num" x="1060" y="103" style="fill:#fff">5</text></g>
+  <circle class="pulse p1" cx="140" cy="95" r="34"/><circle class="pulse p2" cx="370" cy="95" r="34"/><circle class="pulse p3" cx="600" cy="95" r="34"/><circle class="pulse p4" cx="830" cy="95" r="34"/><circle class="pulse p5" cx="1060" cy="95" r="34"/>
+  <text class="lbl" x="140" y="168">Comentário</text><text class="sub" x="140" y="196" font-size="16">palavra-chave no post</text>
+  <text class="lbl" x="370" y="168">DM automática</text><text class="sub" x="370" y="196" font-size="16">pede para seguir</text>
+  <text class="lbl" x="600" y="168">Link e lembretes</text><text class="sub" x="600" y="196" font-size="16">até três lembretes</text>
+  <text class="lbl" x="830" y="168">Chat</text><text class="sub" x="830" y="196" font-size="16">formulário no Instagram</text>
+  <text class="lbl" x="1060" y="168">Lead</text><text class="sub" x="1060" y="196" font-size="16">planilha e Trello</text>
+</svg>
